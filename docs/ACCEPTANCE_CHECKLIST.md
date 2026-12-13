@@ -60,6 +60,8 @@ Status values:
 
 ## Database and Security
 
+Phase 03 has an unapplied migration. Keep database items open pending [real session evidence](TEST_REPORT.md). See the [requirement mapping](../_plans/database-foundation-and-security.md#requirement-traceability).
+
 - [ ] Required departments table exists
 - [ ] Required profiles table exists
 - [ ] Required use_cases table exists

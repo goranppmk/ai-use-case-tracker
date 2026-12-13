@@ -4,7 +4,7 @@ AI Use-Case Tracker is an educational web application for the AI Implementers Ac
 
 ## Current Project State
 
-Phase 02 provides a public introduction at `/` and a recovery page for unknown paths. Employee and manager workflows, authentication and database services are future work. See [project status](docs/PROJECT_STATUS.md) for verification and approval details.
+Phase 02 provides a public introduction at `/` and a recovery page for unknown paths. Phase 03 adds an unapplied database migration and local tests. Authentication UI and employee and manager workflows remain future work. See [project status](docs/PROJECT_STATUS.md).
 
 ## Official Requirements
 
@@ -75,6 +75,10 @@ npm exec -- vite preview
 ```
 
 Repeat the browser checks at the printed preview URL (normally http://localhost:4173/). Confirm that `dist/_redirects` contains `/* /index.html 200`. Stop with Ctrl+C. On a clean checkout, `git status --short` should remain empty.
+
+## Local database checks
+
+The frontend requires no database. The separate local tests require a working Docker-compatible Linux runtime and the isolation checks in the [operator guide](docs/SECURITY.md). Use the locked Supabase CLI 3.6.0 and supabase-js 2.120.0 development dependencies. In each verified disposable copy, run `npm ci`, then `npm exec -- supabase start` with output suppressed to apply the migration on first startup. Inspect the catalog before `npm run test:db -- setup`. Complete the operator checks and promotion before `npm run test:db -- verify`. Follow the cleanup procedure before `npm exec -- supabase stop`. See [verification evidence](docs/TEST_REPORT.md).
 
 ## Workflow
 

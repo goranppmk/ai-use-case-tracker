@@ -64,7 +64,11 @@ Use stable and compatible dependency versions.
 
 Prefer simple, maintainable solutions over unnecessary architectural complexity.
 
-Use free-tier services only unless the project owner explicitly approves additional costs.
+### Mandatory zero-cost policy for all current and future phases
+
+Additional project cost must be exactly $0. Use only open-source tools and free service plans. Use Supabase Free, Netlify Free and only the included free GitHub Actions allowance. Never add payment methods, activate paid services, subscriptions or trials requiring payment details, enable paid usage or overages, purchase software, licenses, storage or computing resources, or upgrade Windows for this project.
+
+Stop before any potentially chargeable action. If free capacity is unavailable, exhausted or unconfirmed, stop and propose a free alternative. Never modify billing settings. No larger runners, automatic retries or paid storage. Verify sufficient included quota and enforced prevention of charges before every run. Require explicit owner authorization for commit, push and workflow execution. Treat a triggering push as execution.
 
 ## 5. Project Structure
 
@@ -485,6 +489,8 @@ Local commands from the repository root:
 Ensure the required scripts exist before instructing the user to execute them.
 
 Keep this section and README.md synchronized with the actual project configuration.
+
+Phase 03 adds local PostgreSQL 17 configuration and transactional migrations in supabase/, offline choices in docs/registration-departments.json and separate Node integration tests in tests/database/. Follow docs/SECURITY.md for isolation, private inputs and operator checkpoints. In each clean disposable copy run npm ci, npm exec -- supabase start with output suppressed, npm run test:db -- setup, then npm run test:db -- verify after administrative checks and promotion. Reconcile fixtures before npm exec -- supabase stop. The frontend remains credential-free.
 
 ## 18. Deployment Rules
 
