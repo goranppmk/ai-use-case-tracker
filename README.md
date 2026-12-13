@@ -4,9 +4,7 @@ AI Use-Case Tracker is an educational web application for the AI Implementers Ac
 
 ## Current Project State
 
-This repository is at **Phase 01 — Project Bootstrap completed**.
-
-The initial documentation and specification-driven development workflow are prepared, and the project is initialized on GitHub with `main`. Application source code, database infrastructure, authentication, and deployment have not been implemented yet. Phase 02 must not start without explicit approval.
+Phase 02 provides a public introduction at `/` and a recovery page for unknown paths. Employee and manager workflows, authentication and database services are future work. See [project status](docs/PROJECT_STATUS.md) for verification and approval details.
 
 ## Official Requirements
 
@@ -35,11 +33,15 @@ The approved target stack is:
 - `AGENTS.md` — project instructions
 - `.env.example` — required frontend environment variable names
 
-Additional application directories will be added during later approved phases.
+- `src/main.tsx` and `src/App.tsx` — React entry and pathname selection
+- `src/pages/` — home and missing-page content
+- `src/components/Layout.tsx` and `src/styles.css` — shared landmarks, footer and Tailwind theme
+- `public/_redirects` — future Netlify fallback copied to `dist/` by Vite
+- `tests/` — Vitest and Testing Library checks using jsdom
 
 ## Environment Variables
 
-Copy `.env.example` only after the application environment is initialized:
+No environment file or account is needed. Both variables are optional and unused in Phase 02.
 
 - `VITE_SUPABASE_URL`
 - `VITE_SUPABASE_ANON_KEY`
@@ -48,7 +50,31 @@ Never commit real environment values or the Supabase service-role key.
 
 ## Development Commands
 
-Development commands are not documented as operational until the application project and package scripts have been created. No React or Vite project exists at this stage.
+Use Git, registry access, [Node.js 26.15.0 LTS](https://nodejs.org/en/blog/release/v26.15.0) and npm 11.21.3. Checked 2026-12-13 against [Vite](https://vite.dev/guide/), [Vitest](https://vitest.dev/guide/) and [Netlify build settings](https://docs.netlify.com/build/configure-builds/manage-dependencies/). The root `.nvmrc` selects the build runtime. Hosting remains unverified.
+
+From the repository root on the feature revision being reviewed, run these commands. On Windows use `npm.cmd` if PowerShell blocks npm scripts. If Node is missing from PATH, reopen the terminal after installation.
+
+```sh
+node -v
+npm -v
+npm ci
+npm ls
+npm run dev
+```
+
+Use `npm ci` for a clean locked install. It replaces installed modules. Use `npm install` when intentionally resolving dependencies and review both package files together.
+
+Open the printed local URL (normally http://localhost:5173/). Visit `/missing/page`, refresh, follow Return home and try Back and Forward. Tab to the footer. Opening the repository requires GitHub access. Stop the server with Ctrl+C, then run the following commands.
+
+```sh
+npm test
+npm run lint
+npm run typecheck
+npm run build
+npm exec -- vite preview
+```
+
+Repeat the browser checks at the printed preview URL (normally http://localhost:4173/). Confirm that `dist/_redirects` contains `/* /index.html 200`. Stop with Ctrl+C. On a clean checkout, `git status --short` should remain empty.
 
 ## Workflow
 
