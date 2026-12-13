@@ -1,0 +1,57 @@
+name: Phase 03 isolated database verification
+on:
+  push:
+    branches: [feature/database-foundation-and-security]
+    paths: [.github/workflows/database-verification.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase03-database
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: >-
+      github.repository == 'goranppmk/ai-use-case-tracker' &&
+      github.actor == 'goranppmk' &&
+      github.run_attempt == '1' &&
+      !github.event.forced && !github.event.deleted &&
+      github.event.head_commit.message == 'ci: authorize Phase 03 database verification' &&
+      vars.PHASE03_APPROVED_SHA != '' &&
+      vars.PHASE03_APPROVED_SHA == github.sha
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      DO_NOT_TRACK: '1'
+      npm_config_fetch_retries: '0'
+      npm_config_audit: 'false'
+      npm_config_fund: 'false'
+    steps:
+      - name: Start clock and fetch only the approved revision
+        env:
+          READ_TOKEN: ${{ github.token }}
+        run: |
+          echo "DEADLINE=$(( $(date +%s) + 2280 ))" >> "$GITHUB_ENV"
+          git init -q
+          auth=$(printf 'x-access-token:%s' "$READ_TOKEN" | base64 -w0)
+          GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.extraHeader GIT_CONFIG_VALUE_0="Authorization: Basic $auth" \
+            git fetch -q --depth=1 --no-tags "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '26.15.0'
+      - name: Run both independent local builds
+        run: |
+          budget=$(( DEADLINE - $(date +%s) ))
+          test "$budget" -gt 0
+          timeout -k 10s "${budget}s" bash tests/database/ci.sh verify
+      - name: Stop any remaining disposable stacks
+        if: always()
+        timeout-minutes: 5
+        run: |
+          if test -f tests/database/ci.sh; then
+            bash tests/database/ci.sh cleanup
+          fi
