@@ -2,21 +2,30 @@
 
 ## Current Phase
 
-Phase 01 — Project Bootstrap
+Phase 01 — Project Bootstrap completed. Phase 02 has not started.
 
 ## Status
 
-Phase 01 is in progress.
+Ready for explicit Phase 02 approval.
 
 ## Completed
 
-- Official project specification inspected
+- Official project specification inspected and preserved
 - Codex project instructions inspected
 - Specification and implementation plan templates inspected
 - Three Codex development skills inspected
 - Codex equivalents documented for Claude Code-specific assignment terminology
-- Specification template filename capitalization correction in progress
-- Bootstrap scope approved by the project owner
+- Specification template renamed to `_specs/template.md`
+- README, `.gitignore`, `.env.example`, status documentation, and acceptance checklist created
+- Git initialized with `main` as the default branch
+- Git identity configured
+- Initial bootstrap commit created
+- Node.js LTS and npm installed
+- GitHub CLI installed
+- GitHub CLI authenticated
+- Private GitHub repository `goranppmk/ai-use-case-tracker` created
+- `origin` remote configured and `main` pushed
+- Local and remote `main` verified at the same commit
 
 ## Not Started
 
@@ -28,15 +37,15 @@ Phase 01 is in progress.
 - Dashboard
 - Sample data
 - Netlify deployment
-- Pull requests and feature branches
+- Feature branches and pull requests
 
 ## Current Branch
 
-Not yet initialized.
+`main`
 
 ## Current Feature
 
-None. Project bootstrap only.
+None. Project bootstrap complete.
 
 ## Specifications and Plans
 
@@ -46,11 +55,11 @@ None. Project bootstrap only.
 
 ## Known Issues
 
-- Node.js and npm are not currently available through PATH.
-- GitHub CLI is not currently installed.
-- The project is not yet a Git repository.
-- GitHub repository and remote are not yet created.
+- No Supabase project or credentials are configured.
+- No Netlify project or deployment is configured.
+- The application-specific dashboard skill will be created only in Phase 08.
+- Supabase CLI and Netlify CLI are intentionally not installed yet.
 
 ## Next Recommended Action
 
-Complete and verify project bootstrap, then obtain explicit approval before starting Phase 02 and creating the first feature specification.
+Wait for explicit approval before starting Phase 02 and the first feature specification workflow.

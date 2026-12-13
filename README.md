@@ -4,9 +4,9 @@ AI Use-Case Tracker is an educational web application for the AI Implementers Ac
 
 ## Current Project State
 
-This repository is at **Phase 01 — Project Bootstrap**.
+This repository is at **Phase 01 — Project Bootstrap completed**.
 
-The initial documentation and specification-driven development workflow are prepared. Application source code, database infrastructure, authentication, and deployment have not been implemented yet.
+The initial documentation and specification-driven development workflow are prepared, and the project is initialized on GitHub with `main`. Application source code, database infrastructure, authentication, and deployment have not been implemented yet. Phase 02 must not start without explicit approval.
 
 ## Official Requirements
 
