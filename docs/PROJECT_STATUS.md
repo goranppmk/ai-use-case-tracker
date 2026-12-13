@@ -1,14 +1,46 @@
 # Project Status
 
-## Current Phase
+## Verification evidence — 2026-12-13
 
-Phase 01 — Project Bootstrap completed. Phase 02 has not started.
+Phase 01 bootstrap remains intact. Phase 02 is locally implemented on `feature/application-foundation`. The owner approved [the specification](../_specs/application-foundation.md) and [the implementation plan](../_plans/application-foundation.md). On 2026-12-13 the owner confirmed successful development and production preview checks, home appearance, missing-page behavior, Return home navigation and access to the correct private repository through the footer. The owner explicitly approved implementation, commits, push and a pull request to main. Merge approval is separate.
 
-## Status
+| Scenario | Result | Evidence |
+|---|---|---|
+| TC-01 | Verified | Node 26.15.0 LTS and npm 11.21.3 via session PATH. Strict clean install passed in a working-tree snapshot. The detached checkout also passed with both dependency files unchanged. |
+| TC-02 | Verified locally | Vite development and production preview on ports 5270–5273 and 4270–4273 respectively, in order of absent, both blank, URL only and key only. All eight served both views. No page exceptions, console errors, HTTP errors or external page requests during local navigation. |
+| TC-03 | Verified locally | Direct entry and reload on home, /missing/page and encoded markup with an external-looking next parameter. No reflected probe or external redirect. Enter on Return home, Back and Forward restored the expected headings. All six inspected output directories contained the sole rule `/* /index.html 200`. |
+| TC-04 | Verified | Automated heading, purpose and footer checks passed. Enter triggered the exact GitHub URL in both snapshot servers, intercepted before transmission. `gh repo view goranppmk/ai-use-case-tracker --json url,visibility` confirmed the matching private URL. The owner confirmed successful access through the link. |
+| TC-05 | Verified by automation | Isolated headless Chrome 158.0.8127.109 with temporary Playwright Core under ignored build/browser02. Both views at 320 and 1280 CSS px with 100% and 200% root font size. No horizontal overflow or clipping detected. One h1 and banner, main and contentinfo landmarks. Tab, Shift+Tab, Enter and solid 3px focus checked. Lowest measured text contrast on white was 6.70 to 1. |
+| TC-06 | Verified | Five Vitest cases passed, zero failed or skipped. Lint, type checking and production build exited zero without credentials. |
+| TC-07 | Verified within scan scope | Git excluded .env, .env.local and .env.production. Only the blank .env.example was tracked among environment files. Reviewed code and command output and scanned tracked and candidate files and generated outputs for common credential formats and dummy settings. No matches. Pattern checks cannot exclude every possible secret. |
+| TC-08 | Verified | README rehearsal passed in build/verify02 including dev and preview on 127.0.0.1 ports 5173 and 4173. The separate committed checkout passed the README sequence below. |
 
-Ready for explicit Phase 02 approval.
+### Reproduction and limitations
 
-## Completed
+The original shell lacked Node on PATH. In PowerShell use `$env:Path = "C:\Program Files\nodejs;" + $env:Path` for that session if needed. See the [README](../README.md) for runtime sources and setup.
+
+Copied `git ls-files --cached --others --exclude-standard` entries into an empty ignored directory before updating this report. No local settings or installed packages were copied. Ran `node -v`, `npm.cmd -v`, `npm.cmd ci --engine-strict --strict-peer-deps --prefer-offline`, `npm.cmd ls`, `npm.cmd run test`, `npm.cmd run lint`, `npm.cmd run typecheck`, `npm.cmd run build`, `npm.cmd run dev -- --host 127.0.0.1 --port 5173 --strictPort` and `npm.cmd exec -- vite preview --host 127.0.0.1 --port 4173 --strictPort`. All 17 direct versions matched the plan. `Get-FileHash package*.json` matched the originals before and after installation.
+
+- package.json SHA-256 — `21F3CCFBD348D6AD759E13438B25BFBAFE26BAF4281BAFB4E37E4BCA3E66D71A`
+- package-lock.json SHA-256 — `6313FDE1220D32D895190B7AF93F7C8A5B93AB3F0C5646B2F6BE9735C3B7F796`
+
+The first layout probe flagged 2px of heading ink beyond the line box at 320px and 200%. The follow-up measured visible overflow and separation from the next element. The ink remained visible without overlap. No application or committed test changes were needed. Browser checks were automated. The owner also completed the manual checks listed above. The eight earlier matrix servers were stopped after testing. No project dependency was added for browser testing.
+
+### Next action
+
+The next decision is owner review of the pull request targeting main. Do not merge without explicit approval. No deployment, Supabase changes or Phase 03 work is included.
+
+### Committed checkout evidence
+
+On 2026-12-13 a clean detached worktree at `e2da18b584195599a8f1f573e7607b0f7eb1eb0d` passed TC-01 and TC-08. All Phase 02 checks are accounted for in the [traceability table](../_plans/application-foundation.md#requirement-traceability) covering 11 functional requirements, 3 security requirements, 7 acceptance criteria and 8 scenarios.
+
+- Ran `git worktree add --detach <new-directory> <SHA>`, verified HEAD and clean status, and checked for absent local environment files and node_modules. Both Supabase variables were unset.
+- Ran `npm.cmd ci --strict-peer-deps --engine-strict --prefer-offline`, `npm.cmd ls`, `npm.cmd test`, `npm.cmd run lint`, `npm.cmd run typecheck` and `npm.cmd run build`. All exited zero. Five tests passed. The production fallback matched exactly. The tracked file and build scan found no credential patterns.
+- Compared SHA-256 hashes before and after installation within the checkout. Both files were unchanged and `git diff --exit-code HEAD -- package.json package-lock.json` passed.
+- Ran `npm.cmd run dev -- --strictPort --host 127.0.0.1 --port 5411` and `npm.cmd exec -- vite preview --strictPort --host 127.0.0.1 --port 4411`. Isolated Chrome verified styled home, footer focus and URL, nested route reload, Return home, Back and Forward. No external requests or console, page or HTTP errors occurred. Final `git status --porcelain` was empty.
+- Repeat this verification on every later branch tip before publication. The pull request records the exact final SHA to avoid changing that SHA by editing this file.
+
+## Phase 01 history
 
 - Official project specification inspected and preserved
 - Codex project instructions inspected
@@ -26,40 +58,3 @@ Ready for explicit Phase 02 approval.
 - Private GitHub repository `goranppmk/ai-use-case-tracker` created
 - `origin` remote configured and `main` pushed
 - Local and remote `main` verified at the same commit
-
-## Not Started
-
-- React/Vite application initialization
-- Supabase project and database schema
-- Authentication
-- Employee use case functionality
-- Manager review functionality
-- Dashboard
-- Sample data
-- Netlify deployment
-- Feature branches and pull requests
-
-## Current Branch
-
-`main`
-
-## Current Feature
-
-None. Project bootstrap complete.
-
-## Specifications and Plans
-
-- Specification template: `_specs/template.md`
-- Implementation plan template: `_plans/template.md`
-- No feature specification or implementation plan has been approved yet.
-
-## Known Issues
-
-- No Supabase project or credentials are configured.
-- No Netlify project or deployment is configured.
-- The application-specific dashboard skill will be created only in Phase 08.
-- Supabase CLI and Netlify CLI are intentionally not installed yet.
-
-## Next Recommended Action
-
-Wait for explicit approval before starting Phase 02 and the first feature specification workflow.

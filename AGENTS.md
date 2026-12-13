@@ -468,9 +468,14 @@ Once the application is initialized, establish and document the actual commands 
 - Linting.
 - Database migration and verification.
 
-Expected npm commands include:
+Phase 02 uses Node.js 26.15.0 and npm 11.21.3. Keep pathname selection in `src/App.tsx`, page content in `src/pages/`, shared landmarks in `src/components/Layout.tsx` and Tailwind conventions in `src/styles.css`. No environment file or database commands are needed for this phase.
+
+Local commands from the repository root:
 
 - `npm install`
+- `npm ci` for a clean locked install
+- `npm ls` for dependency verification
+- `npm exec -- vite preview` after building
 - `npm run dev`
 - `npm run build`
 - `npm test`

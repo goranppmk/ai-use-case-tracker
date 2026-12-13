@@ -1,0 +1,42 @@
+@import "tailwindcss" source("./");
+
+@theme {
+  --color-ink: #0f172a;
+  --color-secondary: #475569;
+  --color-link: #1d4ed8;
+  --color-hover: #1e40af;
+  --spacing: 0.25rem;
+}
+
+@layer base {
+  body {
+    @apply bg-white font-sans text-base leading-normal text-ink;
+    overflow-wrap: anywhere;
+  }
+
+  h1 {
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
+    @apply font-bold leading-tight tracking-tight;
+  }
+
+  p {
+    @apply mx-auto mt-4 max-w-[65ch] text-secondary;
+  }
+
+  a {
+    @apply font-medium text-link underline underline-offset-4;
+  }
+
+  a:hover {
+    @apply text-hover;
+  }
+
+  a:focus-visible {
+    outline: 3px solid var(--color-link);
+    outline-offset: 3px;
+  }
+}
+
+.container-inner {
+  @apply mx-auto w-full max-w-5xl px-4 md:px-8;
+}
