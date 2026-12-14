@@ -8,6 +8,9 @@ export DOCKER_HOST=unix:///var/run/docker.sock
 unset DOCKER_CONTEXT
 root="$RUNNER_TEMP/phase03-$GITHUB_RUN_ID"
 
+gate="$PWD/tests/database/gate.ts"
+event() { node "$gate" "$1" "$2" "$3"; }
+
 check_absent() {
   local containers volumes
   containers=$(docker ps -aq --filter "name=_tracker-local-$1$")
@@ -16,6 +19,7 @@ check_absent() {
 }
 
 stop_stack() (
+  trap 'event "$2" teardown FAIL' ERR
   cd "$1"
   [[ -f .started ]] || exit 0
   grep -Fxq "project_id = \"tracker-local-$2\"" supabase/config.toml
@@ -23,6 +27,7 @@ stop_stack() (
   node_modules/.bin/supabase stop --no-backup >/dev/null 2>&1
   check_absent "$2"
   mv .started .stopped
+  event "$2" teardown PASS
   printf '{"copy":"%s","cleanup":"stack_removed"}\n' "$2"
 )
 
@@ -41,13 +46,17 @@ npm install --prefix "$root/tools" --ignore-scripts --no-save npm@11.21.3
 export PATH="$root/tools/node_modules/.bin:$PATH"
 [[ $(npm -v) == 11.21.3 ]]
 docker version --format '{{.Server.Version}}'
+failed=0
 for copy in a b; do
-  echo "Preparing clean copy $copy"
+  stage=isolation
+  trap 'event "$copy" "$stage" FAIL' ERR
   dir="$root/$copy"
   mkdir "$dir"
-  git archive HEAD package.json package-lock.json tests/database docs/registration-departments.json \
-    supabase/config.toml supabase/migrations | tar -x -C "$dir"
+  git archive HEAD package.json package-lock.json tests docs src public index.html \
+    tsconfig.json vite.config.ts eslint.config.js supabase/config.toml supabase/migrations | tar -x -C "$dir"
+  trap - ERR
   (
+    trap 'event "$copy" "$stage" FAIL' ERR
     cd "$dir"
     if [[ $copy == b ]]; then
       sed -i -e 's/tracker-local-a/tracker-local-b/' -e 's/5432\([0-3]\)/5442\1/g' supabase/config.toml
@@ -56,16 +65,42 @@ for copy in a b; do
     [[ ! -e supabase/.temp && ! -e .supabase ]]
     check_absent "$copy"
     ss -Hlnt > .listeners
-    if grep -Eq ':54[34]2[0-3] ' .listeners; then exit 1; fi
+    if grep -Eq ':54[34]2[0-3] ' .listeners; then event "$copy" isolation FAIL; exit 1; fi
+    event "$copy" isolation PASS
+    stage=migration
     sha256sum supabase/migrations/*.sql > migration.sha
     if [[ $copy == b ]]; then cmp migration.sha "$root/a/migration.sha"; fi
-    npm ci
+    event "$copy" migration PASS
+    stage=install
+    npm ci >/dev/null 2>&1
     [[ $(node_modules/.bin/supabase --version) == 3.6.0 ]]
+    event "$copy" install PASS
+    stage=verification
+    node "$gate" "$copy" quality
+    stage=start
     touch .started
     node_modules/.bin/supabase start >/dev/null 2>&1
-    node tests/database/ci.ts "$copy"
+    event "$copy" start PASS
+    if ! node tests/database/ci.ts "$copy"; then
+      touch .failed
+    fi
   )
+  trap - ERR
+  if [[ ! -f "$dir/.reconciled" ]]; then
+    printf '{"copy":"%s","cleanup":"fixture_reconciliation_unconfirmed"}\n' "$copy"
+    touch "$dir/.failed"
+  fi
   stop_stack "$dir" "$copy"
+  if [[ -f "$dir/.failed" ]]; then
+    failed=1
+    event "$copy" verification FAIL || true
+  fi
 done
-cmp "$root/a/evidence.json" "$root/b/evidence.json"
+if ((failed)); then
+  event both comparison BLOCKED
+  exit 1
+fi
+cd "$root"
+node "$gate" both compare
+cmp a/evidence.json b/evidence.json
 echo "Both schema inventories, seeds and API outcomes match."

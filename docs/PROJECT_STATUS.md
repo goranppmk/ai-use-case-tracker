@@ -2,6 +2,10 @@
 
 ## Current status on 2026-12-14
 
+Phase 03 Step 5 remains open on feature/database-foundation-and-security at c2740eb. The second run failed during real API verification in A. B never started. The approval variable and A stack were removed. The owner authorized local diagnostic changes only. The uncommitted candidate passed 29 diagnostic tests and five application tests. No new run or hosted work. See [results and quota ledger](TEST_REPORT.md). Await owner review before any commit, push or third controlled execution.
+
+### Previous investigation
+
 [Run 49177652100](https://github.com/goranppmk/ai-use-case-tracker/actions/runs/49177652100) failed in build A at TC-03 on bb9b540 after the TC-01 checks. Build B never started. Stack teardown succeeded, fixture reconciliation was incomplete and PHASE03_APPROVED_SHA was removed. The owner approved local investigation and corrections. A reproducible SDK error-code handling defect was corrected locally. The historical failure point remains unknown. Eight diagnostic tests and five application tests passed. Step 5 remains open. See [investigation](TEST_REPORT.md). Await explicit approval for commits, push, temporary SHA and a new controlled run after a fresh free-allowance check.
 
 ### Preflight before the first push

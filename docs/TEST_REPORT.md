@@ -1,5 +1,60 @@
 # Phase 03 verification report
 
+## Third execution preflight
+
+The owner approved one controlled feature push and run. The earlier gate checked counts and test groups but assigned sequential IDs. Stable IDs now include scenario, stream, role and operation. The reviewed list in tests/database/assertions.txt expands each observer snapshot into ten checks. It requires 4,256 IDs per copy and four shared comparisons. The independent audit requires a unique start and a matching terminal result with the expected contract. Any missing, repeated, interrupted or unsuccessful mandatory record fails verification. A private temporary stream is filtered before publication and removed on shell exit.
+
+The diagnostic command below passed 30/30 including equal-count substitution, duplicate, missing, blocked and missing-start cases. The same five application tests, type checks, lint, build, actionlint, Bash and whitespace checks passed. The baseline migration and security controls are unchanged. The owner-confirmed free quota and enforced zero additional cost apply with four cumulative minutes recorded before this execution.
+
+## Local diagnostic revision after run 49399956067
+
+Reviewed the 115-line job log with `gh run view 49399956067 --log`, migration, catalog, rollback SQL, workflow, shell, operator, probes and diagnostic handling. The process wrapper used piped output and extracted a safe child result only for setup. Its exit assertion discarded the verification streams. The probe catch discarded the exception and used a shared progress label. The operator printed only the phase. Evidence was written only after full cleanup. The log cannot distinguish an assertion failure, a child exit or an incomplete verification marker. No specific database authorization defect was established.
+
+The revision runs the probe with Node directly. Descriptor 3 carries synchronous JSON events separately from captured stdout and stderr. Only internal labels, bounded counts, approved codes and outcome categories are reported. The operator keeps the earlier TC-03 fallback. START and final events carry per-stream progress. A START without a corresponding result identifies an interrupted assertion. A hard kill before the first event can only be localized to the enclosing stage. No raw response, SQL error text, email, token, request path or UUID is needed.
+
+| Scenario | Evidence and dependency |
+| --- | --- |
+| TC-01 | Isolation, gateway, authentication settings, version, seeds, catalog, role and grant checks gate writes. Independent catalog checks accumulate failures. |
+| TC-02 | Three rollback-only duplicate probes check the named PK and actual SQLSTATE. API validation checks denial and independent snapshots. |
+| TC-03 | Eleven signups, response, session, profile and inventory checks. Signup persistence remains pending until operator reconciliation. |
+| TC-04 | Matched promotion, six fresh logins, separate observers, profile identities and roles, metadata and role-write attempts. |
+| TC-05 | Anonymous and invalid-token requests, department and profile access, RPC and visibility. |
+| TC-06 | Five creations, exact row shapes, owner edits, feedback, deletes and observer reads. |
+| TC-07 | Cross-owner queries, embeds, ownership changes and foreign writes. |
+| TC-08 | Protected fields, direct helpers, schemas, batch and mixed writes. |
+| TC-09 | Manager authors, filters, allowed reviews and forbidden edits. |
+| TC-10 | Creation equality, increasing timestamps and forged fields. |
+| TC-11 | Per-copy dependency, regression, diagnostic, lint, type, build, pattern scan and fallback checks. Manual navigation and external log review remain separate. |
+| TC-12 | Owner cleanup, matched administrative cleanup, teardown, migration hashes and comparison of catalog, limits, setup and verification evidence. Hosted and post-merge evidence remain out of scope. |
+
+The API gate requires 164 denial probes and 18 updates plus explicit creation, deletion, session, schema and filter counts. A digest covers normalized assertion outcomes. Independent read failures and unexpected denial responses remain failures even after successful cleanup. Unknown state, role mismatches, transport errors and rate limits stop dependent work. Unreached groups receive prerequisite records. The second archive may proceed after a failed probe only after verified stack removal and fresh isolation checks. Infrastructure failure can stop both builds. Missing comparison evidence fails the job.
+
+### Local results
+
+- `node --test tests/database/diagnostics.test.ts tests/database/report.test.ts` passed 29/29. Synthetic tests exercised the twelve reporting categories, wrong signup code, login rejection, two independent denial mismatches, changed persisted role, abrupt exit 17, unexpected exceptions, missing evidence, comparison and redaction. The offline traversal reached 164 independent denial snapshots plus three metadata comparisons. No simulated response counts as real authorization evidence.
+- `npm.cmd test` passed 5/5. `npm.cmd run typecheck`, `npm.cmd run lint`, `npm.cmd run build`, `build/phase03-lint/actionlint.exe .github/workflows/database-verification.yml`, Git Bash `bash -n tests/database/ci.sh` and `git diff --check` passed. Git reported Windows line-ending warnings. The local quality gate was also exercised with `node tests/database/gate.ts a quality`.
+- No changes to the migration, database permissions, RLS, application or dependency versions. No actual SQL, Docker stack, hosted resource, push or workflow execution for this revision. Step 5 remains open. The cumulative runner estimate remains four minutes.
+
+## Second controlled execution, 2026-12-14
+
+The owner verified free compute and storage, no active payment method and no competing workflows. One exact-SHA push to feature/database-foundation-and-security triggered [run 49399956067](https://github.com/goranppmk/ai-use-case-tracker/actions/runs/49399956067) at c2740eb3b49b87daee53bc308f44b670c67ed850. Attempt 1 failed. PHASE03_APPROVED_SHA was set, read back and deleted after job start. The variable list was empty afterward.
+
+Job 152046747153 ran 21:41:54–21:43:18 UTC. A completed 11 setup probes and administrative promotion. Real API verification exited 1 without a verified count or individual failure details. B and cross-copy comparison never ran. Cleanup reported fixture_reconciliation_unconfirmed followed by stack_removed. The script verified absence of matching containers and volumes after stopping A without backup. Individual record cleanup remains unverified.
+
+Checked with gh run list --commit, gh api (job status), gh run view 49399956067 --log and gh variable list --json name. Next proposed change pending approval is sanitized per-probe diagnostics for verify.
+
+### Free allowance tracking
+
+Reserve 2 whole standard Linux minutes each for runs 49177652100 (80 seconds) and 49399956067 (84 seconds), 4 total across these runs. Only the second occurred after the latest owner check. No artifact upload or cache save step. This is a usage estimate, not a billing statement. Accept recent owner evidence and deduct intervening usage conservatively. Reconfirm if capacity becomes uncertain, the billing cycle changes or payment settings change. Require sufficient free compute and storage, enforced zero additional cost and fresh explicit execution approval before each run.
+
+## Second controlled execution preflight, 2026-12-14
+
+Reviewed all nine files against remote feature head bb9b540. Candidate c2740eb3b49b87daee53bc308f44b670c67ed850 retains the negative tests and database policies. Remote and local main matched c262180dbd4b32e7e833eb63943596641a848660. The repository variable list was empty.
+
+Repeated the diagnostic suite (8/8), application suite (5/5), typecheck, lint, build, actionlint, Bash syntax and Git whitespace checks listed below. No real registrations or database tests ran during preflight.
+
+The billing API returned HTTP 404 with insufficient scope. Reserve 45 standard Linux minutes at $0.006/minute ($0.27 included usage) after accounting for other pending usage. Confirm free capacity, storage and enforced overage prevention before setting the variable or pushing. No runner started. Step 5 remains open.
+
 ## Local TC-03 investigation, 2026-12-14
 
 **Evidence.** The retained job output reached TC-03 after the Auth settings request, GraphQL check, rate configuration and catalog assertions. The npm child output and the failing assertion were discarded. Exit 1 identifies a failed stage only. The first failing registration index, HTTP status, database error and account counts cannot be recovered from this log.

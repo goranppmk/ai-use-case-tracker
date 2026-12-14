@@ -89,18 +89,25 @@ export class Trace {
     } catch { this.fields.actual = 'invalid_response' }
   }
   rejection(result: {error: {status?: number, code?: string, message: string} | null,
-    data:{user:unknown,session:unknown}}) {
+    data:{user:unknown,session:unknown}}, step:(id:string,fn:()=>void)=>void=(_,fn)=>fn()) {
     this.fields.assertion = 'rejectionStatus'
     assert.equal(this.fields.httpStatus,500)
     assert.equal(result.error?.status,500)
     // auth-js 2.120.0 drops the code on 500. Require it on the same wire response.
-    this.check('rejectionCode')
-    assert.equal(this.fields.authCode,'unexpected_failure')
-    if (result.error.code !== undefined) assert.equal(result.error.code,'unexpected_failure')
-    this.check('rejectionMessage')
-    assert.match(result.error.message,/database error saving new user/i)
-    this.check('rejectionIdentity')
-    if (result.data.user || result.data.session) this.fields.actual = 'unexpected_identity'
-    assert(!result.data.user && !result.data.session)
+    const error=result.error
+    step('unexpected_failure',()=>{
+      this.check('rejectionCode')
+      assert.equal(this.fields.authCode,'unexpected_failure')
+      if (error.code !== undefined) assert.equal(error.code,'unexpected_failure')
+    })
+    step('database rejection message',()=>{
+      this.check('rejectionMessage')
+      assert.match(error.message,/database error saving new user/i)
+    })
+    step('no identity',()=>{
+      this.check('rejectionIdentity')
+      if (result.data.user || result.data.session) this.fields.actual = 'unexpected_identity'
+      assert(!result.data.user && !result.data.session)
+    })
   }
 }
