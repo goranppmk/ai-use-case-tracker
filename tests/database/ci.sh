@@ -23,12 +23,13 @@ stop_stack() (
   node_modules/.bin/supabase stop --no-backup >/dev/null 2>&1
   check_absent "$2"
   mv .started .stopped
+  printf '{"copy":"%s","cleanup":"stack_removed"}\n' "$2"
 )
 
 if [[ $1 == cleanup ]]; then
   for copy in a b; do
     if [[ -f "$root/$copy/.started" ]]; then
-      echo "Interrupted build $copy. Fixture reconciliation incomplete."
+      printf '{"copy":"%s","cleanup":"fixture_reconciliation_unconfirmed"}\n' "$copy"
       stop_stack "$root/$copy" "$copy"
     fi
   done

@@ -2,6 +2,10 @@
 
 ## Current status on 2026-12-14
 
+[Run 49177652100](https://github.com/goranppmk/ai-use-case-tracker/actions/runs/49177652100) failed in build A at TC-03 on bb9b540 after the TC-01 checks. Build B never started. Stack teardown succeeded, fixture reconciliation was incomplete and PHASE03_APPROVED_SHA was removed. The owner approved local investigation and corrections. A reproducible SDK error-code handling defect was corrected locally. The historical failure point remains unknown. Eight diagnostic tests and five application tests passed. Step 5 remains open. See [investigation](TEST_REPORT.md). Await explicit approval for commits, push, temporary SHA and a new controlled run after a fresh free-allowance check.
+
+### Preflight before the first push
+
 The owner confirmed GitHub Free, $12 remaining compute, unused included storage and no payment method. The owner authorized local commits, temporary PHASE03_APPROVED_SHA, one feature push, one verification run and cleanup. The 45-minute standard Linux maximum at $0.006/minute uses up to $0.27 of included compute. The local Phase 02 checks passed again. Execution results are pending at this commit. Do not rerun without fresh approval. Step 6, merge and Phase 04 remain blocked.
 
 ## Previous status on 2026-12-13

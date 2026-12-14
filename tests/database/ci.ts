@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { randomBytes } from 'node:crypto'
 import { spawnSync } from 'node:child_process'
+import { childFailure, diagnostic, Trace } from './diagnostics.ts'
 import { readFileSync, writeFileSync, unlinkSync } from 'node:fs'
 import choices from '../../docs/registration-departments.json' with { type: 'json' }
 
@@ -11,16 +12,26 @@ const run = randomBytes(12).toString('hex')
 const inventory = '.supabase/run-' + run + '.log'
 const file = (path: string) => readFileSync(path, 'utf8')
 let phase = 'isolation'
+const trace = new Trace()
+let setupFailure: ReturnType<typeof diagnostic> | undefined
 
 function command(bin: string, args: string[], input = '', env = process.env) {
   const result = spawnSync(bin, args, { input, encoding: 'utf8', env, stdio: 'pipe' })
   // Never surface raw CLI output, SQL errors, credentials or inventories.
+  if (result.status !== 0 && phase === 'TC-03') {
+    if (bin === 'npm') setupFailure = childFailure(result.stderr ?? '',result.status)
+    else {
+      trace.fields.actual = 'database_error'
+      trace.fields.exitCode = result.status
+      trace.fields.sqlstate = result.stderr?.match(/^ERROR:\s+([A-Z0-9]{5}):/m)?.[1]
+    }
+  }
   assert.equal(result.status, 0)
   return result.stdout.trim()
 }
 function sql(input: string) {
   return command('docker', ['exec', '-i', 'supabase_db_' + project,
-    'psql', '-XqAt', '-v', 'ON_ERROR_STOP=1', '-U', 'postgres', '-d', 'postgres'], input)
+    'psql', '-XqAt', '-v', 'ON_ERROR_STOP=1', '-v', 'VERBOSITY=verbose', '-U', 'postgres', '-d', 'postgres'], input)
 }
 function rows(query: string) {
   return sql('select coalesce(json_agg(t), \'[]\') from (' + query + ') t;')
@@ -41,6 +52,10 @@ async function main() {
   const probe = (stage: string) => {
     const output = command('npm', ['run','--silent','test:db','--',stage], '', env)
     const count = output.match(/completed (\d+) counted probes/)
+    if (stage === 'setup') {
+      trace.check('setupExit',11,Number(count?.[1]))
+      assert.equal(Number(count?.[1]),11)
+    }
     assert(count && Number(count[1]) > 0)
     console.log(copy, stage, count[1], 'counted probes')
     return output
@@ -90,12 +105,28 @@ async function main() {
     assert.deepEqual(grants.map(e => e.item).sort(), allowed.map(c => 'authenticated.use_cases.'+c).sort())
   }
 
-  phase = 'TC-03 setup and reconciliation'
+  phase = 'TC-03'
+  trace.start('privileges')
+  assert.equal(sql(`select p.prosecdef and p.proowner = 'tracker_signup'::regrole
+    and has_schema_privilege(p.proowner,'public','USAGE')
+    and has_column_privilege(p.proowner,'public.profiles','id','INSERT')
+    and has_column_privilege(p.proowner,'public.profiles','full_name','INSERT')
+    and has_column_privilege(p.proowner,'public.profiles','department_id','INSERT')
+    and not has_column_privilege(p.proowner,'public.profiles','role','INSERT')
+    from pg_proc p join pg_trigger t on t.tgfoid=p.oid
+    where p.oid='tracker_private.register_profile()'::regprocedure
+    and t.tgrelid='auth.users'::regclass and t.tgname='tracker_registration';`),'t')
+  trace.start('setupExit')
   const setup = probe('setup')
+  trace.start('ready')
+  trace.fields.actual = 'inventory_error'
   const log = file(inventory)
   assert(log.endsWith('ready\n'))
-  assert.deepEqual([...log.matchAll(/^attempt (\d+)$/gm)].map(m => +m[1]), Array.from({length:11},(_,i) => i))
+  const attempts = [...log.matchAll(/^attempt (\d+)$/gm)].map(m => +m[1])
+  trace.check('attempts',11,attempts.length)
+  assert.deepEqual(attempts, Array.from({length:11},(_,i) => i))
   const ids = [0,1,2].map(i => {
+    trace.start('identity',i)
     const id = log.split('\n').find(line => line.startsWith('user '+i+' '))?.split(' ')[2]
     assert(id && /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(id))
     return id
@@ -103,10 +134,16 @@ async function main() {
   const accounts = 'select id,email from auth.users order by email'
   const profiles = 'select p.* from profiles p join auth.users u on u.id=p.id order by u.email'
   const expected = ids.map((id,i) => ({ id, email: 'fixture-'+run+'-'+i+'@example.com' }))
-  assert.deepEqual(JSON.parse(rows(accounts)), expected)
+  trace.start('accounts')
+  const users = JSON.parse(rows(accounts))
+  trace.check('accounts',3,users.length)
+  assert.deepEqual(users, expected)
+  trace.start('profiles')
   const before = JSON.parse(rows(profiles))
+  trace.check('profiles',3,before.length)
   assert.equal(before.length,3)
   for (const [i,id] of ids.entries()) {
+    trace.start('employee',i)
     assert.deepEqual(before[i], { id, role:'employee', department_id:choices[0].id,
       full_name:i === 2 ? 'Review Sample' : 'Shared Sample', created_at:before[i].created_at })
   }
@@ -140,6 +177,7 @@ async function main() {
 }
 
 main().catch(() => {
-  console.error('Verification blocked at', phase)
+  if (phase === 'TC-03') console.error(JSON.stringify(setupFailure ?? diagnostic(trace.fields)))
+  else console.error('Verification blocked at', phase)
   process.exitCode = 1
 })

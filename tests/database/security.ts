@@ -3,6 +3,7 @@ import { createHmac, randomUUID } from 'node:crypto'
 import { existsSync, readFileSync, appendFileSync, mkdirSync } from 'node:fs'
 import { setTimeout as delay } from 'node:timers/promises'
 import { createClient } from '@supabase/supabase-js'
+import { diagnostic, prefix, Trace } from './diagnostics.ts'
 import choices from '../../docs/registration-departments.json' with { type: 'json' }
 
 type Row = Record<string, string | number | null>
@@ -12,6 +13,8 @@ const key = env.DB_TEST_KEY ?? ''
 const run = env.DB_TEST_RUN ?? ''
 const secret = env.DB_TEST_SECRET ?? ''
 const stage = process.argv[2]
+const trace = new Trace()
+trace.start('configuration')
 const inventory = '.supabase/run-' + run + '.log'
 const department_id = choices[0].id
 const stale = randomUUID()
@@ -41,6 +44,11 @@ async function limited(input: RequestInfo | URL, init?: RequestInit) {
   assert.equal(new URL(input instanceof Request ? input.url : String(input)).origin, url)
   for (let attempt = 0; ; attempt++) {
     const response = await fetch(input, { ...init, redirect: 'error', signal: AbortSignal.timeout(15000) })
+      .catch(error => {
+        trace.fields.actual = error?.name === 'TimeoutError' ? 'timeout' : 'transport'
+        throw error
+      })
+    if (stage === 'setup') await trace.observe(response)
     if (response.status !== 429) return response
     const seconds = Number(response.headers.get('retry-after') ?? 2 ** attempt)
     if (env.GITHUB_ACTIONS === 'true' || attempt >= 2 || !(seconds >= 0 && seconds <= 60) || String(input).includes('/signup')) {
@@ -63,6 +71,7 @@ function credentials(index: number) {
 const name = (i: number) => i === 2 ? 'Review Sample' : 'Shared Sample'
 const record = (value: string) => appendFileSync(inventory, value + '\n', { mode: 0o600 })
 async function setup() {
+  trace.start('inventoryWrite')
   mkdirSync('.supabase', { recursive: true, mode: 0o700 })
   record('setup')
   const valid = { full_name: name(0), department_id }
@@ -74,27 +83,34 @@ async function setup() {
     const c = client()
     const data = i < 3 ? { full_name: ' ' + name(i) + ' ', department_id, role: 'manager',
       id: stale, created_at: '2000-01-01' } : invalid[i - 3]
+    trace.start('inventoryWrite',i)
     record('attempt ' + i)
+    trace.start(i < 3 ? 'session' : 'rejectionStatus',i)
     const result = await c.auth.signUp({ ...credentials(i), options: { data } })
     if (i >= 3) {
-      assert.equal(result.error?.status, 500)
-      assert.equal(result.error?.code, 'unexpected_failure')
-      assert.match(result.error.message, /database error saving new user/i)
-      assert(!result.data.user && !result.data.session)
+      trace.rejection(result)
     } else {
       const user = result.data.user
+      if (!result.error && !result.data.session) trace.fields.actual = 'no_session'
       assert(user && result.data.session && !result.error)
+      trace.start('inventoryWrite',i)
       record('user ' + i + ' ' + user.id)
+      trace.start('profileResponse',i)
       const rows = await read(result.data.session.access_token, 'profiles')
+      trace.check('profileCount',1,rows.length)
       assert.equal(rows.length, 1)
+      trace.check('profileTime')
       assert(Math.abs(Date.parse(String(rows[0].created_at)) - Date.parse(user.created_at)) < 5000)
+      trace.check('profileFields')
       assert.deepEqual(rows[0], { id: user.id, full_name: name(i), department_id,
         role: 'employee', created_at: rows[0].created_at })
+      trace.start('signOut',i)
       assert(!(await c.auth.signOut({ scope: 'local' })).error)
     }
     console.log(current, i < 3 ? 'employee' : 'signup rejected - inventory check required')
     checks++
   }
+  trace.start('inventoryWrite')
   record('ready')
 }
 
@@ -112,6 +128,7 @@ async function request(token: string, path: string, method = 'GET', body?: unkno
 async function read(token: string, path: string, method = 'GET', body?: unknown): Promise<Row[]> {
   const { status, data, count } = await request(token, path, method, body)
   assert(status >= 200 && status < 300 && Array.isArray(data))
+  if (stage === 'setup') trace.check('profileRange',data.length,Number(count))
   if (method === 'GET') assert.equal(Number(count), data.length)
   return data
 }
@@ -324,6 +341,7 @@ async function main() {
   console.log(stage, 'completed', checks, 'counted probes. Operator checks still required.')
 }
 main().catch(() => {
-  console.error('Blocked or failed at', current, 'after', checks, 'counted probes')
+  if (stage === 'setup') console.error(prefix + JSON.stringify(diagnostic(trace.fields)))
+  else console.error('Blocked or failed at', current, 'after', checks, 'counted probes')
   process.exitCode = 1
 })

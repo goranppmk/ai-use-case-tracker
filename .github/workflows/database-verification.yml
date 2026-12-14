@@ -52,6 +52,10 @@ jobs:
         if: always()
         timeout-minutes: 5
         run: |
+          trap 'echo "{\"cleanup\":\"stack_removal_unconfirmed\"}"' ERR
           if test -f tests/database/ci.sh; then
             bash tests/database/ci.sh cleanup
+          else
+            echo '{"cleanup":"helper_unavailable"}'
+            exit 1
           fi

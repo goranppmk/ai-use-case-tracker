@@ -1,4 +1,31 @@
-# Phase 03 local checkpoint, 2026-12-13
+# Phase 03 verification report
+
+## Local TC-03 investigation, 2026-12-14
+
+**Evidence.** The retained job output reached TC-03 after the Auth settings request, GraphQL check, rate configuration and catalog assertions. The npm child output and the failing assertion were discarded. Exit 1 identifies a failed stage only. The first failing registration index, HTTP status, database error and account counts cannot be recovered from this log.
+
+**Confirmed defect.** In the pinned @supabase/auth-js 2.120.0, handleError in src/lib/fetch.ts converts HTTP 500 to AuthRetryableFetchError before extracting the Auth code. Its constructor in src/lib/errors.ts sets code to undefined. A single synthetic response through the installed SDK reproduced status 500 with the original message and no SDK code. The prior negative test would fail on the first such expected rejection (attempt 3) even if the server sent unexpected_failure. The log cannot establish whether attempt 3 was reached.
+
+**Correction.** Inspect a clone of the same failed HTTP response, retain only approved codes, require both HTTP and SDK status 500, exact unexpected_failure, consistent SDK code if provided, the database rejection message and neither user nor session. Retain all 11 attempts, inventory checks, real sessions, promotion, negative tests and two isolated builds. No extra HTTP request, database change or retry. The operator now checks the exact trigger binding, definer owner, public schema usage, required profile insert grants and absence of role insert rights before signup.
+
+**Other evidence and uncertainty.**
+
+- The settings assertions required email registration and automatic confirmation, disabled anonymous sign-in and a working local gateway. A settings response does not prove signup readiness. The fictional addresses use example.com. No per-address rejection or HTTP 429 was recorded. Rate configuration alone cannot establish that a limit was hit.
+- The runner accepts local loopback ports and the matching unlinked project, restricts fetch origins, rejects redirects and requires a publishable key or anon JWT. The old log cannot prove the child validated the key or reached the API. Distinct local projects and ports remain unchanged.
+- The migration binds an after-insert Auth trigger to a fixed-search-path function owned by tracker_signup. It ignores role metadata, requires string fields and a UUID, trims names and relies on the nonblank check and department foreign key. Employee default and row policy remain mandatory. TC-01 verified the initial five department pairs and aggregate catalog checks. Neither a trigger defect nor an effective privilege failure was established.
+- Reconciliation requires ordered attempts 0–10, three recorded Auth UUIDs matched by email, three employee profiles and no extras. A setup error stops before promotion. A missing inventory, a record mismatch or a child process failure was indistinguishable in the old output.
+
+**Diagnostics.** TC-03 emits fixed assertion and operation labels, attempt and fixture role, expected and observed outcome, bounded counts, HTTP status, allowlisted Auth and SQLSTATE codes, category and child exit code when available. Unknown values remain null. The parent rebuilds the record from permitted fields and discards raw output. Cleanup is pending until separate stack events report removal or uncertainty. A removed stack does not establish fixture reconciliation.
+
+**Local checks.** `npm.cmd ls @supabase/auth-js` confirmed the pinned SDK. `node --test tests/database/diagnostics.test.ts` passed 8/8 including a real failing subprocess with invalid configuration, synthetic SDK responses, rejection invariants, count mismatches and redaction. `npm.cmd test` passed 5/5. No skipped tests. `npm.cmd run typecheck`, `npm.cmd run lint`, `npm.cmd run build`, `build/phase03-lint/actionlint.exe .github/workflows/database-verification.yml`, Git Bash `bash -n tests/database/ci.sh`, `node --check tests/database/ci.ts` and `git diff --check` passed. Checked both TOML variants, trigger guards and redirect. A credential-pattern scan flagged none of 45 candidate files or four build files.
+
+No workflow, migration, real Auth signup, database authorization check, promotion or stack cleanup ran during this investigation. The next approved run must verify both clean builds. Step 6 remains blocked.
+
+## First controlled CI run, 2026-12-14 (Europe/Skopje)
+
+[Job 151282781849](https://github.com/goranppmk/ai-use-case-tracker/actions/runs/49177652100/job/151282781849) ran once on bb9b5405820798fe5e4faa0d3be1bc323e3b6352 for 80 seconds. The SHA check, Node setup, first stack startup, Auth/gateway checks and automated TC-01 assertions completed. The helper reported TC-03 setup and reconciliation failure, exit 1. Its error handler suppresses subprocess output and assertion details. The failing signup or inventory assertion cannot be identified from this evidence. No TC-02 duplicate check, administrative promotion, verify stage, build B or cross-build comparison completed.
+
+The cleanup step reported incomplete fixture reconciliation and successfully stopped the isolated stack. Repository variable count after deletion was zero. Remote main remained c262180dbd4b32e7e833eb63943596641a848660. No retry or hosted operation. Actual metered usage was not independently retrieved. Recommend safe stage identifiers and assertion categories before requesting a new run.
 
 ## Final preflight, 2026-12-14
 
