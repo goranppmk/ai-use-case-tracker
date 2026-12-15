@@ -1,6 +1,6 @@
 # Database security and local verification
 
-Phase 03 is awaiting execution. Use only dedicated disposable local environments. The frontend does not connect to Supabase.
+The foundation is deployed and verified. For local mutation tests follow the isolation procedure below. Use only dedicated disposable local environments. The frontend does not connect to Supabase.
 
 ## Access model
 
@@ -14,7 +14,7 @@ Phase 03 is awaiting execution. Use only dedicated disposable local environments
 
 Anonymous clients have no access to these objects. Registration uses [offline choices](registration-departments.json). Keep IDs and names synchronized with migrations. On stale selection refresh choices and ask for a new choice. Never silently substitute. An Auth insert triggers validated employee creation. Only the name and department are consumed. Later metadata has no effect on rights.
 
-Row policies restrict visibility and require a current profile. Column grants prevent supplying IDs, timestamps, ownership or initial reviews. UPDATE OF checks the target list even for unchanged values. Any forbidden field rejects the statement. The final trigger maintains server time. The two definer owners cannot log in and have distinct signup and lookup permissions. The invoker RPC accepts no identity argument. Keep tracker_private outside exposed schemas. Check effective privileges and memberships as well as direct grants. Review [function security](https://supabase.com/docs/guides/database/functions) and [trigger semantics](https://www.postgresql.org/docs/current/sql-createtrigger.html).
+Row policies restrict visibility and require a current profile. Column grants prevent supplying IDs, timestamps, ownership or initial reviews. UPDATE OF checks the target list even for unchanged values. Any forbidden field rejects the statement. The final trigger maintains server time. The two custom roles cannot log in and have distinct signup and lookup permissions. The invoker RPC accepts no identity argument. Keep tracker_private outside exposed schemas. Check effective privileges and memberships as well as direct grants. Review [function security](https://supabase.com/docs/guides/database/functions) and [trigger semantics](https://www.postgresql.org/docs/current/sql-createtrigger.html).
 
 ## Local protocol
 
@@ -35,10 +35,10 @@ After successful owner cleanup the helper reverses promotion, removes only match
 
 ## Hosted boundary
 
-Step 6 remains unauthorized. The runner rejects hosted URLs. A later approved hosted run requires separate target validation and fresh identities. Confirm a dedicated empty Free project, region, operator permissions, project reference, migration history, dry run, schema exposure and Auth settings before requesting live migration approval. Never place database credentials in commands, frontend assets or reports.
+Step 6 setup and preview were authorized under the [hosted protocol](HOSTED_VERIFICATION.md). The owner subsequently authorized only migration 20261213000100, now applied and verified. The owner subsequently authorized controlled hosted testing and cleanup of only the verified fixtures. Dashboard promotion was performed by the owner. Hosted verification and cleanup are complete. The local runner rejects hosted URLs. A later approved hosted run requires separate target validation and fresh identities. Confirm a dedicated empty Free project, region, operator permissions, project reference, migration history, dry run, schema exposure and Auth settings before requesting live migration approval. Never place database credentials in commands, frontend assets or reports.
 
 ### Private identity boundary (Phase 03)
 
-The foundation migration is still unpublished and has only run in disposable copies. Rebuild both from the corrected version. Never replace a migration already applied to a persistent database. Follow [Supabase option 1](https://supabase.com/kb/troubleshooting/permission-errors-when-granting-custom-roles-access-to-the-auth-schema-9e32e7). The migration checks the creating role is postgres with schema usage and uid execution. It needs no grant option on auth. Only the zero-argument current_user_id function runs as postgres for this lookup. It returns auth.uid() with an empty search path. Only tracker_lookup receives execution besides the owner. No private schema is served. Absent identity yields NULL, which cannot match the manager predicate. Invalid UUID input fails closed.
+The corrected migration passed in both disposable copies before hosted application. See the [investigation](PHASE_03_CLOSURE.md). Never replace a migration already applied to a persistent database. Follow [Supabase option 1](https://supabase.com/kb/troubleshooting/permission-errors-when-granting-custom-roles-access-to-the-auth-schema-9e32e7). The migration checks the creating role is postgres with schema usage and uid execution. It needs no grant option on auth. Only the zero-argument current_user_id function runs as postgres for this lookup. It returns auth.uid() with an empty search path. Only tracker_lookup receives execution besides the owner. No private schema is served. Absent identity yields NULL, which cannot match the manager predicate. Invalid UUID input fails closed.
 
 The lookup still runs as tracker_lookup and checks profiles.role and existing use_cases under its original column grants and RLS. Direct auth usage is now a forbidden privilege. The replacement assertion verifies isolation alongside helper ACLs, real employee and manager calls and denial of direct API access. Separate rollback-only SQL tests check missing, malformed and known subject behavior. They do not replace the real API tests.

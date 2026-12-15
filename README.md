@@ -4,7 +4,7 @@ AI Use-Case Tracker is an educational web application for the AI Implementers Ac
 
 ## Current Project State
 
-Phase 02 provides a public introduction at `/` and a recovery page for unknown paths. Phase 03 adds an unapplied database migration and local tests. Authentication UI and employee and manager workflows remain future work. See [project status](docs/PROJECT_STATUS.md).
+Phase 02 provides a public introduction at `/` and a recovery page for unknown paths. Phase 03 adds a versioned database migration verified in two clean CI environments and on the dedicated Supabase Free project. Authentication UI and employee and manager workflows remain future work. See [project status](docs/PROJECT_STATUS.md).
 
 ## Official Requirements
 
@@ -88,4 +88,4 @@ The bootstrap commit is an explicitly approved exception to the normal feature b
 
 ## Deployment
 
-Supabase and Netlify projects have not been created in this bootstrap phase.
+Supabase is configured. Netlify deployment is pending. See the [Phase 03 review](docs/PHASE_03_CLOSURE.md), [requirements matrix](docs/PHASE_03_TRACEABILITY.md) and [hosted record](docs/HOSTED_VERIFICATION.md). Do not reapply the foundation migration.

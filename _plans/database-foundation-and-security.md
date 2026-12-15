@@ -1,5 +1,7 @@
 # Implementation Plan for Database Foundation and Security
 
+**Step 7 review, 2026-12-15.** Checkmarks record technical verification within Phase 03. See the [evidence matrix](../docs/PHASE_03_TRACEABILITY.md) and [closure gates](../docs/PHASE_03_CLOSURE.md). The approved scope is unchanged. Earlier execution instructions are historical. Frontend workflows and formal closure remain pending.
+
 Branch: feature/database-foundation-and-security
 
 Specification: _specs/database-foundation-and-security.md
@@ -15,6 +17,8 @@ Stop before any potentially chargeable action. If free resources are unavailable
 Rebuild Phase 03 from versioned migrations and prove database enforcement with real Supabase sessions locally and on one dedicated Free project. Keep the frontend unchanged. Exclude deployment, permanent demo accounts, business samples and optional features.
 
 ## Current State
+
+Planning baseline before implementation. See the review record above for current results.
 
 PR #1 is merged. The specification, original plan and amended CI preparation are approved as of 2026-12-13. Phase 03 migration and test files are local candidates. The frontend remains credential-free. No stack has run.
 
@@ -86,48 +90,48 @@ Progress on 2026-12-13 is recorded in the [test report](../docs/TEST_REPORT.md).
 - [x] Compare migration department literals with the offline JSON.
 - [x] Repeat credential-free frontend regression checks and record results.
 - [x] Prepare the isolated CI configurations and administrative verification locally.
-- [ ] Confirm free capacity and execution approval before validating Steps 2–4 against PostgreSQL.
-- [ ] Run Step 5 twice and compare local results. Stop before Step 6.
+- [x] Confirm free capacity and execution approval before validating Steps 2–4 against PostgreSQL.
+- [x] Run Step 5 twice and compare local results. Stop before Step 6.
 
 ### Step 1 — Prepare isolated environments
 
-- [ ] Check branch, approvals, baseline and exclusions. Verify versions, lock tools, configure local services and confirm hosted prerequisites.
+- [x] Check branch, approvals, baseline and exclusions. Verify versions, lock tools, configure local services and confirm hosted prerequisites.
 - Related requirements: FR-01, SEC-08.
 - Expected outcome — Reproducible tooling with separate local and hosted targets.
 
 ### Step 2 — Define the model
 
-- [ ] Draft the transaction, keys, checks, indexes, defaults, department rows and matching JSON. Keep access closed until Step 4.
+- [x] Draft the transaction, keys, checks, indexes, defaults, department rows and matching JSON. Keep access closed until Step 4.
 - Related requirements: FR-02, FR-03, FR-04, FR-06, FR-07, FR-08, FR-09, FR-12.
 - Expected outcome — Deterministic data model and registration contract.
 
 ### Step 3 — Bind registration to profiles
 
-- [ ] Add transactional profile creation, validate metadata and document administrative promotion.
+- [x] Add transactional profile creation, validate metadata and document administrative promotion.
 - Related requirements: FR-04, FR-05, FR-06, SEC-03.
 - Expected outcome — Each successful signup has one employee profile.
 
 ### Step 4 — Enforce access
 
-- [ ] Complete the same migration with grants, policies, author lookup, write guards and timestamp maintenance. Review every exposed path before application.
+- [x] Complete the same migration with grants, policies, author lookup, write guards and timestamp maintenance. Review every exposed path before application.
 - Related requirements: FR-09, FR-10, FR-11, FR-12, SEC-01 through SEC-07.
 - Expected outcome — Only permitted rows and fields can change.
 
 ### Step 5 — Prove two local builds
 
-- [ ] Create the runner and catalog checks. Execute the local protocol twice and compare results before hosted application.
+- [x] Create the runner and catalog checks. Execute the local protocol twice and compare results before hosted application.
 - Related requirements: FR-10 through FR-12, SEC-01 through SEC-08.
 - Expected outcome — Two equivalent clean builds with repeatable authorization evidence.
 
 ### Step 6 — Verify the hosted project
 
-- [ ] After authorization create and configure the dedicated project, verify target and review pending migration. Obtain explicit live migration approval, apply once and repeat API checks with fresh identities.
+- [x] After authorization create and configure the dedicated project, verify target and review pending migration. Obtain explicit live migration approval, apply once and repeat API checks with fresh identities.
 - Related requirements: FR-01, FR-05, FR-11, FR-12, SEC-01 through SEC-08.
 - Expected outcome — Separate hosted evidence and confirmed fixture cleanup.
 
 ### Step 7 — Verify regression and document closure
 
-- [ ] Run credential-free regression checks. Record Phase 02 PR #1, full merge hash above, synchronized main and successful post-merge checks with verified evidence. Distinguish earlier detached tests and new reruns. Report missing evidence explicitly. Record Phase 03 branch, spec, plan, approvals, commands, results, gaps and next action.
+- [x] Run credential-free regression checks. Record Phase 02 PR #1, full merge hash above, synchronized main and successful post-merge checks with verified evidence. Distinguish earlier detached tests and new reruns. Report missing evidence explicitly. Record Phase 03 branch, spec, plan, approvals, commands, results, gaps and next action.
 - Related requirements: FR-13, SEC-08.
 - Expected outcome — Accurate review package with no deployment or UI claims.
 
@@ -263,14 +267,16 @@ Stop on discrepancies. Correct unapplied work on the branch and repeat both clea
 
 ## Definition of Done
 
-- [ ] FR-01 through FR-13 and SEC-01 through SEC-08 verified.
-- [ ] AC-01 through AC-08 supported by passing TC-01 through TC-12 including all edge cases.
-- [ ] Two clean local runs and independent hosted verification documented, fixtures removed.
-- [ ] Phase 02 functionality and tests preserved, closure recorded and documentation synchronized.
-- [ ] No exposed secrets or unresolved security failures.
-- [ ] Ready for owner implementation review. Commit, push, pull request and merge remain separate approval steps.
+- [x] FR-01 through FR-13 and SEC-01 through SEC-08 verified.
+- [x] AC-01 through AC-08 supported by passing TC-01 through TC-12 including all edge cases.
+- [x] Two clean local runs and independent hosted verification documented, fixtures removed.
+- [x] Phase 02 functionality and tests preserved, closure recorded and documentation synchronized.
+- [x] No exposed secrets or unresolved security failures.
+- [x] Ready for owner implementation review. Commit, push, pull request and merge remain separate approval steps.
 
 ## Open Questions
+
+Historical approval questions at planning time. The owner subsequently approved controlled executions and hosted steps individually. Those permissions have been consumed.
 
 1. Can the owner confirm sufficient free capacity, effective spending blocks and no chargeable downstream triggers?
 2. Will the owner separately authorize commit, temporary repository variable management, push and one execution?

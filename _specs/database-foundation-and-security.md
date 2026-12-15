@@ -1,5 +1,7 @@
 # Spec for Database Foundation and Security
 
+**Step 7 review, 2026-12-15.** Checkmarks record technical verification within Phase 03. See the [evidence matrix](../docs/PHASE_03_TRACEABILITY.md) and [closure gates](../docs/PHASE_03_CLOSURE.md). The approved scope is unchanged. Earlier execution instructions are historical. Frontend workflows and formal closure remain pending.
+
 Branch: feature/database-foundation-and-security
 
 ## Summary
@@ -56,18 +58,18 @@ Phase 03 establishes the Supabase database for AI Use-Case Tracker. The database
 
 ## Acceptance Criteria
 
-- [ ] AC-01: The dedicated project is free-tier and configured as documented. Two clean migration applications in isolated environments or separate clean runs yield equivalent application schemas, initial choices and security behavior (TC-01, TC-12).
-- [ ] AC-02: All three tables match FR-02 through FR-09. Valid values persist, invalid data cannot persist and timestamps follow the specified lifecycle (TC-02, TC-06, TC-10).
-- [ ] AC-03: Valid sign-up produces exactly one employee profile. Invalid details cannot create an incomplete usable account. Only administrative promotion grants manager rights (TC-03, TC-04).
-- [ ] AC-04: RLS is enabled on all tables. Department selection works before login without anonymous table reads. Anonymous access, unauthorized profile access and department changes fail (TC-01, TC-03, TC-05).
-- [ ] AC-05: Two employees independently complete their own case lifecycle and cannot discover or modify each other's data, transfer ownership or alter protected fields (TC-06 through TC-08).
-- [ ] AC-06: Managers can review all cases with correct authors and filters, retain own-case capabilities and cannot modify other authors' business fields or delete their records (TC-08 through TC-10).
-- [ ] AC-07: Real API checks demonstrate positive and negative outcomes with no unauthorized persisted changes. Evidence is reproducible, redacted and covers the rebuilt database (TC-03 through TC-12).
-- [ ] AC-08: Setup and security documentation, Phase 02 closure and Phase 03 status are accurate. No secrets are exposed and the existing frontend checks still pass without credentials (TC-11, TC-12).
+- [x] AC-01: The dedicated project is free-tier and configured as documented. Two clean migration applications in isolated environments or separate clean runs yield equivalent application schemas, initial choices and security behavior (TC-01, TC-12).
+- [x] AC-02: All three tables match FR-02 through FR-09. Valid values persist, invalid data cannot persist and timestamps follow the specified lifecycle (TC-02, TC-06, TC-10).
+- [x] AC-03: Valid sign-up produces exactly one employee profile. Invalid details cannot create an incomplete usable account. Only administrative promotion grants manager rights (TC-03, TC-04).
+- [x] AC-04: RLS is enabled on all tables. Department selection works before login without anonymous table reads. Anonymous access, unauthorized profile access and department changes fail (TC-01, TC-03, TC-05).
+- [x] AC-05: Two employees independently complete their own case lifecycle and cannot discover or modify each other's data, transfer ownership or alter protected fields (TC-06 through TC-08).
+- [x] AC-06: Managers can review all cases with correct authors and filters, retain own-case capabilities and cannot modify other authors' business fields or delete their records (TC-08 through TC-10).
+- [x] AC-07: Real API checks demonstrate positive and negative outcomes with no unauthorized persisted changes. Evidence is reproducible, redacted and covers the rebuilt database (TC-03 through TC-12).
+- [x] AC-08: Setup and security documentation, Phase 02 closure and Phase 03 status are accurate. No secrets are exposed and the existing frontend checks still pass without credentials (TC-11, TC-12).
 
 ## Open Questions
 
-None. The protected-column comparison and sign-up choice mechanism are reserved for plan review.
+None. The approved plan addressed protected columns and the registration choice mechanism.
 
 ## Testing Guidelines
 

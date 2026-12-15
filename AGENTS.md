@@ -492,6 +492,8 @@ Keep this section and README.md synchronized with the actual project configurati
 
 Phase 03 adds local PostgreSQL 17 configuration and transactional migrations in supabase/, offline choices in docs/registration-departments.json and separate Node integration tests in tests/database/. Follow docs/SECURITY.md for isolation, private inputs and operator checkpoints. In each clean disposable copy run npm ci, npm exec -- supabase start with output suppressed, npm run test:db -- setup, then npm run test:db -- verify after administrative checks and promotion. Reconcile fixtures before npm exec -- supabase stop. The frontend remains credential-free.
 
+Run offline diagnostics with node --test tests/database/diagnostics.test.ts tests/database/report.test.ts. The hosted foundation is applied. See docs/HOSTED_VERIFICATION.md and docs/PHASE_03_TRACEABILITY.md. For authorized hosted catalog reads use the locked CLI with db query --remote=<verified-ref> --read-only --file tests/database/catalog.sql. Avoid multiline arguments through Windows command shims. Never redirect the local runner to hosted services. Historical approvals do not authorize reruns.
+
 ## 18. Deployment Rules
 
 Use Netlify for frontend hosting and Supabase for backend services.

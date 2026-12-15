@@ -1,5 +1,122 @@
 # Phase 03 verification report
 
+## Step 7 regression and read-only review, 2026-12-15
+
+**Passed for technical review.** See the [matrix](PHASE_03_TRACEABILITY.md) and [closure gates](PHASE_03_CLOSURE.md). Entries below Step 7 record earlier checkpoints. Previous failures, permissions and pending actions are historical.
+
+### Local regression
+
+Clean git archive of b206c1622897a64bf3925687187f0aad9d8fd18b in build/closure03 without frontend settings. Step 7 documentation reviewed separately. Node 26.15.0 and npm 11.21.3. Commands from the extracted root on Windows:
+
+~~~text
+npm.cmd ci --no-audit --no-fund --prefer-offline
+npm.cmd ls
+npm.cmd test
+node --test tests/database/diagnostics.test.ts tests/database/report.test.ts
+npm.cmd run typecheck
+npm.cmd run lint
+npm.cmd run build
+node ../verify03.mjs
+~~~
+
+209 packages installed. Dependency tree valid. Application 5/5 and database diagnostics/reporting 31/31 passed. TypeScript, ESLint and production build passed (19 modules). The local Chrome harness is an ignored operator aid. In Vite development (5411) and production preview (4411), the home heading, keyboard focus and footer destination, direct nested unknown path and reload, Return home and history Back/Forward passed without external calls or console/HTTP errors. Built _redirects contains exactly `/* /index.html 200`. Local fallback only.
+
+From the repository root, build/phase03-lint/actionlint.exe .github/workflows/database-verification.yml and Git Bash bash -n tests/database/ci.sh passed. Reviewed git diff main, git diff --check main, untracked documents, git check-ignore and blank .env.example. Local pattern scan covered tracked and candidate content, branch revisions, clean distribution and available assertion evidence for key formats, credential-bearing URLs and populated frontend variables. No detected credentials across 53 repository candidates, 87 distinct branch blobs and 12 build or evidence files. Pattern checks cannot rule out every secret format.
+
+### Final hosted snapshot
+
+CLI 3.6.0 orgs list and projects list confirmed AI Use-Case Tracker / ai-use-case-tracker, ljeazwtczjdmlegroeha, healthy Frankfurt eu-central-1, PostgreSQL 17.12. Free Nano is based on owner Dashboard confirmation for that reference. CLI inventory does not independently attest billing. No billable operation, CI execution or fixture creation.
+
+Used explicit --remote=ljeazwtczjdmlegroeha for db query --read-only against migration history, catalog, privilege predicates and counts, including --file tests/database/catalog.sql. Only 20261213000100_foundation.sql is applied. SHA-256 847B3668178A196C0E04544883A6640DEF0502CD762C57BB11FF8884791294FE matches the CI file. All 60 recorded statements match in order after stripping separators and surrounding whitespace. The checksum is of the source file.
+
+- Public settings GET confirmed email/password signup enabled, auto-confirm enabled and anonymous sign-in disabled. Data API serves public alone. Requests for auth, graphql_public and tracker_private returned 406/PGRST106. Anonymous departments returned 401. GraphQL returned 404.
+- Three postgres-owned RLS tables, 18 columns, ten policies, 16 constraints, eight indexes, four enabled triggers and five application functions matched expectations. All 19 read-only RPC predicates passed. No unexpected privilege changes.
+- No anonymous table grants. Authenticated clients may SELECT each table and DELETE use_cases subject to policies. INSERT permits title, problem, ai_tool, department_id and hours_saved_per_week. UPDATE also permits status and manager_comment subject to review guards. The invoker case_authors RPC has no caller-supplied identity.
+- tracker_signup inserts only profiles.id, full_name and department_id. tracker_lookup reads profiles.id, full_name, role and use_cases.user_id. Both are restricted NOLOGIN, NOINHERIT, NOBYPASSRLS roles with no direct auth schema usage or authenticated membership.
+- [Original seeds](registration-departments.json) matched by UUID and name (Production, Quality, Logistics, Finance, HR). Auth users, profiles, use_cases, sessions and unrevoked refresh tokens each counted zero.
+- db advisors --type all --level info reported zero security findings and seven auth_rls_initplan warnings. The four earlier unused-index observations did not recur. No changes made.
+
+## Step 6 hosted verification and cleanup, 2026-12-15
+
+The owner authorized testing on the dedicated Free project ljeazwtczjdmlegroeha, manually promoted only the fictional candidate and confirmed the change. Administrative reads independently matched the private inventory, employee/employee/manager roles and zero cases or sessions. All 60 stored migration statements matched the tested source apart from statement separators and surrounding whitespace. No schema, migration, policy, index or frontend edits. No paid resource or Actions run. Additional cost $0.
+
+The isolated hosted harness ran setup once and verify once via Node with private stdin. Ordinary API tests used only the public publishable key and real user sessions. Admin CLI queries were separate. The harness checked the fixed HTTPS origin instead of the CI loopback configuration. No automatic retries. A clean archive ran npm ci, node tests/database/gate.ts a quality (including npm ls, five app tests, lint, typecheck, build, diagnostic tests, scans and SPA fallback) and node ../verify03.mjs (Chrome dev and preview navigation, footer and reload). TC-11 here covers only the approved Step 6 regression scope.
+
+| Test | Automated hosted | Other applicable passes | CI only |
+| --- | ---: | ---: | ---: |
+| TC-01 | 0 | 47 | 10 |
+| TC-02 | 396 | 1 | 4 |
+| TC-03 | 74 | 17 | 5 |
+| TC-04 | 504 | 5 | 5 |
+| TC-05 | 577 | 0 | 0 |
+| TC-06 | 82 | 0 | 0 |
+| TC-07 | 525 | 0 | 0 |
+| TC-08 | 972 | 0 | 0 |
+| TC-09 | 616 | 0 | 0 |
+| TC-10 | 424 | 0 | 0 |
+| TC-11 | 0 | 12 | 0 |
+| TC-12 | 25 | 11 | 5 |
+| Total | 4,195 | 93 | 29 |
+
+### Evidence and scope
+
+- 74 setup and 4,121 verification results had unique matching starts and terminals. 4,195 PASS, zero FAIL, BLOCKED or NOT RUN. This is assertion coverage, not the number of HTTP calls. Six distinct logins, five creations, 18 edits/reviews, four filter combinations, two forbidden schema checks, ten successful author reads and five owner deletions. Three valid and eight rejected registrations were reconciled. The two employees shared a name and department. The manager could review foreign rows but could not change foreign business fields, transfer ownership or delete them.
+- All 165 denial snapshots matched independently, including 11 filtered HTTP 200 outcomes with empty rows and zero count. Three separate metadata attempts left profile roles unchanged. Anonymous, invalid-session and private RPC checks passed. All authorization evidence was collected before administrative removal.
+- CI run 49605699566 contains 4,313 IDs per environment and four shared comparisons (8,630 results). The per-ID crosswalk in ignored build/hosted-assertions.csv covers 4,317 distinct IDs. Both baselines matched all 4,195 recorded statuses, HTTP values, codes and persistence states. Six configuration contract labels differed for hosted stage, target and publishable-key validation. No business assertion was relaxed.
+- The other 93 are operator-reviewed evidence mappings, not additional API test emissions. They comprise 79 catalog, configuration, process and reconciliation checks, two owner promotion checks and 12 local quality checks. Total applicable PASS 4,288, FAIL 0, BLOCKED 0, NOT RUN 0. The other 29 IDs are inapplicable here: 7 CI startup/runtime, 3 disposable identity SQL simulations, 4 rollback-only duplicate constraint checks, 10 local configuration checks, 1 stack teardown and 4 two-copy comparisons. No hosted resets or simulated authentication. The separate hosted comparison used the recorded CI contracts, catalog expectations and real outcomes.
+- CLI 3.6.0 migration list, config diff, logs, db query --read-only (including tests/database/catalog.sql and 19 RPC privilege predicates), public API probes and db advisors --type all --level info supplied operator evidence. The local crosswalk was reconciled using node build/hosted-check/audit.mjs --final. Its operator evidence was entered from observed checks. No passwords, tokens, fixture emails or account UUIDs are required for that comparison.
+
+### Cleanup and deferred performance
+
+All five inventoried cases were removed by their owners. All six sessions signed out. Two initial administrative commands failed before mutation. A controlled two-column SELECT confirmed the Windows CLI shim received only the first line of a multiline argument. Use a single-line statement or a reviewed file on Windows. After fresh reconciliation, guarded single-line commands demoted exactly the temporary manager and removed only the three accounts matched by UUID and email digest. Returned IDs matched the inventory. Final read-only checks confirmed zero Auth users, sessions, unrevoked refresh tokens, profiles and cases. All five department IDs and names matched the original file. The private inventory and Windows-encrypted password seed were removed.
+
+Security advisor returned no security findings. Defer the seven Auth RLS Initialization Plan warnings listed in the migration report. The four original unused-index notices are also deferred for workload review and were absent from the final scan. No index or policy was changed. Step 6 is ready for review. Step 7 and Phase 04 have not started.
+
+## Step 6 hosted migration, 2026-12-15
+
+The owner authorized exactly 20261213000100_foundation.sql on ai-use-case-tracker (ljeazwtczjdmlegroeha). Owner-confirmed Free Nano. Frankfurt, ACTIVE_HEALTHY, PostgreSQL 17.12. No paid actions or CI execution. Only public exposed. Email and registration enabled, automatic confirmation enabled, anonymous sign-ins disabled. Preflight found no public relations or routines, Auth users, tracker roles, private schema or remote versions. Both copies matched Git b206c1622897a64bf3925687187f0aad9d8fd18b and SHA-256 847B3668178A196C0E04544883A6640DEF0502CD762C57BB11FF8884791294FE.
+
+Supabase CLI 3.6.0 used the isolated workdir and explicit --remote=ljeazwtczjdmlegroeha. Repeated migration list and db push --dry-run --skip-vault showed only the authorized file. Rechecked history and hash, then ran db push --skip-vault --yes once. Exit 0. Both histories now contain exactly 20261213000100. No extra seed or role files. Never reapply the foundation file.
+
+- db query --read-only --file tests/database/catalog.sql and targeted SELECT checks confirmed 3 postgres-owned RLS tables, 18 columns, 10 policies, 16 validated constraints, 8 valid ready indexes, 5 fixed-path functions and 4 enabled triggers (tracker_registration, a_business, b_review, z_timestamp). All five department UUID/name pairs matched registration-departments.json. Zero Auth users, sessions, profiles and cases.
+- No anon table or column grants. Authenticated has SELECT on three tables, DELETE on use_cases, INSERT on five business fields and UPDATE on those plus status and manager_comment, subject to RLS and triggers. No residual client TRUNCATE, TRIGGER, REFERENCES or MAINTAIN. Restricted roles cannot log in, inherit, bypass RLS, replicate, create roles or databases, or access auth directly. Signup has only the three profile insert columns. Lookup reads profiles.id/full_name/role and use_cases.user_id.
+- Public invoker and private tracker_lookup definer case_authors permit authenticated execution. The latter checks the stored manager role and existing case authors. Only postgres and tracker_lookup can execute the postgres-owned private UUID definer. Anonymous GET returned 401 for all tables and case_authors. The public identity route returned 404. Private, auth and graphql_public schema requests returned 406 PGRST106.
+- issues --type all --severity info and db advisors --type all --level info reported no security or health findings. Seven performance warnings concern repeated Auth evaluations in departments_read, profile_read, active_profile, case_read, case_insert, case_delete and case_update. Four unused-index notices concern profiles_department, cases_by_author, cases_department and cases_status. No policy or index changes made.
+- Authenticated employee/manager API behavior, actual registration, promotion, persisted-state checks and cleanup remain untested on hosted infrastructure. Await separate approval.
+
+## Step 6 hosted preview, 2026-12-15
+
+Owner-provisioned Free Nano project ai-use-case-tracker, ljeazwtczjdmlegroeha, eu-central-1. CLI 3.6.0 reported one project, ACTIVE_HEALTHY, build 17.12.0.002. Organization inventory does not return billing tier. Owner Dashboard evidence supplies the Free plan. No billing changes or new Actions runs.
+
+Used orgs list, projects list, isolated config validate/diff, config push (only auth.email.enable_confirmations changed from true to false), config diff again, db query --read-only, migration list, db push --dry-run --skip-vault and migration list again. All hosted commands targeted --remote=ljeazwtczjdmlegroeha where supported. No remote migration version before or after. Only 20261213000100_foundation.sql pending, no extra roles or seeds files. Hash and Git blob match b206c16. The SQL file itself defines the application roles and seeds. CLI issues completed security, performance and health checks with zero findings. Dashboard UI messages were not directly observed.
+
+See [hosted verification evidence](HOSTED_VERIFICATION.md) for permissions, API differences and remaining gates. No fixture creation, live migration, credential files or frontend changes.
+
+## Fifth controlled execution, 2026-12-15
+
+[Run 49605699566](https://github.com/goranppmk/ai-use-case-tracker/actions/runs/49605699566), job 152760903243, attempt 1, revision b206c1622897a64bf3925687187f0aad9d8fd18b passed. One feature push and one execution. Main remained c262180dbd4b32e7e833eb63943596641a848660. The temporary variable was deleted after startup and the empty list rechecked. No artifacts. The 17:42:20 to 17:44:53 UTC job used 153 seconds. Reserve three included minutes, twelve cumulative, zero additional cost.
+
+Local checks passed with node --test tests/database/*.test.ts (31), npm run typecheck, npm run lint and node tests/database/gate.ts a quality and b quality (npm ls, five Vitest tests per copy, lint, typecheck, build, diagnostics, credential scans and fallback). Git Bash -n tests/database/ci.sh, build/phase03-lint/actionlint.exe, git diff --check and PowerShell credential scanning across 54 files passed. No pending owner runs before push.
+
+| Test | A passed | B passed | Shared passed |
+| --- | ---: | ---: | ---: |
+| TC-01 | 57 | 57 | 0 |
+| TC-02 | 401 | 401 | 0 |
+| TC-03 | 96 | 96 | 0 |
+| TC-04 | 514 | 514 | 0 |
+| TC-05 | 577 | 577 | 0 |
+| TC-06 | 82 | 82 | 0 |
+| TC-07 | 525 | 525 | 0 |
+| TC-08 | 972 | 972 | 0 |
+| TC-09 | 616 | 616 | 0 |
+| TC-10 | 424 | 424 | 0 |
+| TC-11 | 12 | 12 | 0 |
+| TC-12 | 37 | 37 | 4 |
+
+All 8,630 unique assertion IDs and contracts independently reconciled against the manifest from ignored build/results-49605699566.jsonl. Zero failed, blocked or missing. Verified with gh run list --commit, gh run view 49605699566 --log, job and artifact metadata, gh variable list and git ls-remote.
+
+Both migrations ran as non-superuser postgres with auth USAGE and no grant option. All 22 RPC boundary checks per copy passed. Direct auth access stayed denied for tracker_lookup. All 20 authenticated author reads returned HTTP 200 with correct counts and rows. Anonymous denial (42501), forged argument and direct helper route denial (PGRST202), private schema exclusion (PGRST106), empty and malformed subject handling passed. All 330 denial snapshots were unchanged. Catalog, limits, setup and verification evidence matched. Both stacks were removed after owner deletions, demotion, fixture removal, empty users/profiles/cases/sessions, seed checks and inventory removal. Step 5 passed. No hosted verification or Step 6 authorization.
+
 ## Fifth controlled preflight, 2026-12-15
 
 The owner approved the private UUID helper, conditional commit, temporary SHA, feature push and one execution. Historical fourth-run results and status are included. See SECURITY.md for the privilege boundary. The manifest requires 4,313 results per environment plus four shared comparisons. Each copy requires 165 denials including a direct identity RPC attempt, 183 counted verification probes and an author-list check when the first employee loses their last case. The prior nine minutes plus the 45-minute limit reserve 54 included minutes ($0.324 against the previously confirmed $12 with no payment method). No hosted changes.
