@@ -1,5 +1,37 @@
 # Project Status
 
+## Current status on 2026-12-15
+
+Phase 03 Step 7 was accepted by the owner on feature/database-foundation-and-security. The owner approved the implementation, final documentation commit, feature push and PR creation. [Specification](../_specs/database-foundation-and-security.md) and [plan](../_plans/database-foundation-and-security.md) approved. CI passed 8,630 checks and the hosted comparison passed 4,288 applicable checks. Cleanup verified again. Seven performance warnings remain deferred. [Review packet](PHASE_03_CLOSURE.md) | [Matrix](PHASE_03_TRACEABILITY.md) | [Results](TEST_REPORT.md).
+
+Phase 02 closed through [PR #1](https://github.com/goranppmk/ai-use-case-tracker/pull/1) at c262180dbd4b32e7e833eb63943596641a848660. Local and remote main match. Phase 03 still requires PR review, explicit merge approval, merge and verification of updated main. No Phase 04 work or deployment.
+
+## Historical checkpoints
+
+Earlier restrictions, failures and next actions below describe their respective dates. Current status takes precedence.
+
+## Fourth execution
+
+Phase 03 Step 5 blocked on feature/database-foundation-and-security at d540ffb. The authorized fourth run 49603351919 failed in both copies because tracker_lookup lacks effective USAGE on auth. Cleanup and SHA removal confirmed. Nine cumulative minutes reserved. See [verification ledger](TEST_REPORT.md). Investigate why the existing grant is ineffective before proposing a correction. No retry or Step 6 authorized.
+
+## Previous status on 2026-12-14
+
+Phase 03 Step 5 remains blocked on feature/database-foundation-and-security at 7d7df1f. The owner approved one third controlled run. Run 49404361121 failed. Seven author RPC reads returned 403 in A. A cleanup passed. B failed its diagnostic subprocess before database startup. The SHA variable was removed. See [results and quota ledger](TEST_REPORT.md). No retry, correction, Step 6, merge or Phase 04. Await explicit owner approval.
+
+### Previous investigation
+
+[Run 49177652100](https://github.com/goranppmk/ai-use-case-tracker/actions/runs/49177652100) failed in build A at TC-03 on bb9b540 after the TC-01 checks. Build B never started. Stack teardown succeeded, fixture reconciliation was incomplete and PHASE03_APPROVED_SHA was removed. The owner approved local investigation and corrections. A reproducible SDK error-code handling defect was corrected locally. The historical failure point remains unknown. Eight diagnostic tests and five application tests passed. Step 5 remains open. See [investigation](TEST_REPORT.md). Await explicit approval for commits, push, temporary SHA and a new controlled run after a fresh free-allowance check.
+
+### Preflight before the first push
+
+The owner confirmed GitHub Free, $12 remaining compute, unused included storage and no payment method. The owner authorized local commits, temporary PHASE03_APPROVED_SHA, one feature push, one verification run and cleanup. The 45-minute standard Linux maximum at $0.006/minute uses up to $0.27 of included compute. The local Phase 02 checks passed again. Execution results are pending at this commit. Do not rerun without fresh approval. Step 6, merge and Phase 04 remain blocked.
+
+## Previous status on 2026-12-13
+
+Phase 02 closed through owner-approved [PR #1](https://github.com/goranppmk/ai-use-case-tracker/pull/1). HEAD, main and the local origin/main reference match c262180dbd4b32e7e833eb63943596641a848660. The merge tree matches parent 0faa1049c29ab67106fafd192aa1170ab390e732. The local closure record build/phase-02-closure-c262180.md confirms synchronized main, successful post-merge clean install, dependency checks, five tests, lint, type checking, build, fallback, credential scan and Chrome dev and preview checks. Earlier detached results below are historical. No remote refresh was performed during Phase 03.
+
+Phase 03 on feature/database-foundation-and-security has owner approval for the [specification](../_specs/database-foundation-and-security.md), [amended plan](../_plans/database-foundation-and-security.md) and local CI preparation. Windows 10 Pro 20H2 remains unsupported for the reviewed container options. Two isolated local Supabase builds on a standard GitHub runner are prepared only. No database or workflow has started. See [local results](TEST_REPORT.md) and [operator guide](SECURITY.md). Require evidence of zero cost and separate owner approvals for commit, repository variable management, push and a single execution. No remote changes, hosted setup, Step 6, Phase 04 or implementation acceptance.
+
 ## Verification evidence — 2026-12-13
 
 Phase 01 bootstrap remains intact. Phase 02 is locally implemented on `feature/application-foundation`. The owner approved [the specification](../_specs/application-foundation.md) and [the implementation plan](../_plans/application-foundation.md). On 2026-12-13 the owner confirmed successful development and production preview checks, home appearance, missing-page behavior, Return home navigation and access to the correct private repository through the footer. The owner explicitly approved implementation, commits, push and a pull request to main. Merge approval is separate.
@@ -26,7 +58,7 @@ Copied `git ls-files --cached --others --exclude-standard` entries into an empty
 
 The first layout probe flagged 2px of heading ink beyond the line box at 320px and 200%. The follow-up measured visible overflow and separation from the next element. The ink remained visible without overlap. No application or committed test changes were needed. Browser checks were automated. The owner also completed the manual checks listed above. The eight earlier matrix servers were stopped after testing. No project dependency was added for browser testing.
 
-### Next action
+### Historical pre-merge checkpoint
 
 The next decision is owner review of the pull request targeting main. Do not merge without explicit approval. No deployment, Supabase changes or Phase 03 work is included.
 

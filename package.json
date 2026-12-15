@@ -10,7 +10,8 @@
     "build": "vite build",
     "test": "vitest run",
     "lint": "eslint . --max-warnings 0",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit && tsc -p tests/database --noEmit",
+    "test:db": "node tests/database/security.ts"
   },
   "dependencies": {
     "react": "19.3.1",
@@ -18,6 +19,7 @@
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
+    "@supabase/supabase-js": "2.120.0",
     "@tailwindcss/vite": "4.3.5",
     "@testing-library/dom": "10.4.2",
     "@testing-library/react": "16.3.3",
@@ -27,6 +29,7 @@
     "@vitejs/plugin-react": "6.3.1",
     "eslint": "10.17.0",
     "jsdom": "31.3.0",
+    "supabase": "3.6.0",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
     "typescript-eslint": "8.75.0",

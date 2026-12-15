@@ -1,0 +1,1293 @@
+TC-03.setup.operator.configuration.stage|valid isolated configuration
+TC-03.setup.operator.configuration.loopback|valid isolated configuration
+TC-03.setup.operator.configuration.run-inputs|valid isolated configuration
+TC-03.setup.operator.configuration.unlinked|valid isolated configuration
+TC-03.setup.operator.configuration.read|read local config
+TC-03.setup.operator.configuration.project|valid isolated configuration
+TC-03.setup.operator.configuration.port|valid isolated configuration
+TC-03.setup.operator.configuration.inventory|valid isolated configuration
+TC-03.setup.operator.inventory|private inventory created
+TC-03.setup.operator.signup.0.inventory|attempt recorded
+TC-03.setup.applicant.signup.0|user and session
+TC-03.setup.operator.signup.0.identity|identity recorded
+TC-03.setup.applicant.signup.0.GET.profiles|2xx array
+TC-03.setup.applicant.signup.0.GET.profiles.count|exact content range
+TC-03.setup.applicant.signup.0.profileCount|one row
+TC-03.setup.applicant.signup.0.profileTime|within five seconds
+TC-03.setup.applicant.signup.0.profileFields|exact employee profile
+TC-03.setup.applicant.signup.0.logout|signed out
+TC-03.setup.operator.signup.1.inventory|attempt recorded
+TC-03.setup.applicant.signup.1|user and session
+TC-03.setup.operator.signup.1.identity|identity recorded
+TC-03.setup.applicant.signup.1.GET.profiles|2xx array
+TC-03.setup.applicant.signup.1.GET.profiles.count|exact content range
+TC-03.setup.applicant.signup.1.profileCount|one row
+TC-03.setup.applicant.signup.1.profileTime|within five seconds
+TC-03.setup.applicant.signup.1.profileFields|exact employee profile
+TC-03.setup.applicant.signup.1.logout|signed out
+TC-03.setup.operator.signup.2.inventory|attempt recorded
+TC-03.setup.applicant.signup.2|user and session
+TC-03.setup.operator.signup.2.identity|identity recorded
+TC-03.setup.applicant.signup.2.GET.profiles|2xx array
+TC-03.setup.applicant.signup.2.GET.profiles.count|exact content range
+TC-03.setup.applicant.signup.2.profileCount|one row
+TC-03.setup.applicant.signup.2.profileTime|within five seconds
+TC-03.setup.applicant.signup.2.profileFields|exact employee profile
+TC-03.setup.applicant.signup.2.logout|signed out
+TC-03.setup.operator.signup.3.inventory|attempt recorded
+TC-03.setup.applicant.signup.3|HTTP 500 and database rejection
+TC-03.setup.applicant.signup.3.unexpected_failure|unexpected_failure
+TC-03.setup.applicant.signup.3.database rejection message|database rejection message
+TC-03.setup.applicant.signup.3.no identity|no identity
+TC-03.setup.operator.signup.4.inventory|attempt recorded
+TC-03.setup.applicant.signup.4|HTTP 500 and database rejection
+TC-03.setup.applicant.signup.4.unexpected_failure|unexpected_failure
+TC-03.setup.applicant.signup.4.database rejection message|database rejection message
+TC-03.setup.applicant.signup.4.no identity|no identity
+TC-03.setup.operator.signup.5.inventory|attempt recorded
+TC-03.setup.applicant.signup.5|HTTP 500 and database rejection
+TC-03.setup.applicant.signup.5.unexpected_failure|unexpected_failure
+TC-03.setup.applicant.signup.5.database rejection message|database rejection message
+TC-03.setup.applicant.signup.5.no identity|no identity
+TC-03.setup.operator.signup.6.inventory|attempt recorded
+TC-03.setup.applicant.signup.6|HTTP 500 and database rejection
+TC-03.setup.applicant.signup.6.unexpected_failure|unexpected_failure
+TC-03.setup.applicant.signup.6.database rejection message|database rejection message
+TC-03.setup.applicant.signup.6.no identity|no identity
+TC-03.setup.operator.signup.7.inventory|attempt recorded
+TC-03.setup.applicant.signup.7|HTTP 500 and database rejection
+TC-03.setup.applicant.signup.7.unexpected_failure|unexpected_failure
+TC-03.setup.applicant.signup.7.database rejection message|database rejection message
+TC-03.setup.applicant.signup.7.no identity|no identity
+TC-03.setup.operator.signup.8.inventory|attempt recorded
+TC-03.setup.applicant.signup.8|HTTP 500 and database rejection
+TC-03.setup.applicant.signup.8.unexpected_failure|unexpected_failure
+TC-03.setup.applicant.signup.8.database rejection message|database rejection message
+TC-03.setup.applicant.signup.8.no identity|no identity
+TC-03.setup.operator.signup.9.inventory|attempt recorded
+TC-03.setup.applicant.signup.9|HTTP 500 and database rejection
+TC-03.setup.applicant.signup.9.unexpected_failure|unexpected_failure
+TC-03.setup.applicant.signup.9.database rejection message|database rejection message
+TC-03.setup.applicant.signup.9.no identity|no identity
+TC-03.setup.operator.signup.10.inventory|attempt recorded
+TC-03.setup.applicant.signup.10|HTTP 500 and database rejection
+TC-03.setup.applicant.signup.10.unexpected_failure|unexpected_failure
+TC-03.setup.applicant.signup.10.database rejection message|database rejection message
+TC-03.setup.applicant.signup.10.no identity|no identity
+TC-03.setup.operator.signup.10.ready|inventory ready
+TC-04.verify.operator.configuration.stage|valid isolated configuration
+TC-04.verify.operator.configuration.loopback|valid isolated configuration
+TC-04.verify.operator.configuration.run-inputs|valid isolated configuration
+TC-04.verify.operator.configuration.unlinked|valid isolated configuration
+TC-04.verify.operator.configuration.read|read local config
+TC-04.verify.operator.configuration.project|valid isolated configuration
+TC-04.verify.operator.configuration.port|valid isolated configuration
+TC-04.verify.operator.configuration.inventory|valid isolated configuration
+TC-04.verify.operator.configuration.ready|setup completed
+TC-04.verify.employee-A.actor.0.login|fresh authenticated session
+TC-04.verify.employee-A.actor.0.identity|matches signup inventory
+TC-04.verify.employee-B.actor.1.login|fresh authenticated session
+TC-04.verify.employee-B.actor.1.identity|matches signup inventory
+TC-04.verify.manager.actor.2.login|fresh authenticated session
+TC-04.verify.manager.actor.2.identity|matches signup inventory
+TC-04.verify.employee-A.observer.0.login|fresh authenticated session
+TC-04.verify.employee-A.observer.0.identity|matches signup inventory
+TC-04.verify.employee-B.observer.1.login|fresh authenticated session
+TC-04.verify.employee-B.observer.1.identity|matches signup inventory
+TC-04.verify.manager.observer.2.login|fresh authenticated session
+TC-04.verify.manager.observer.2.identity|matches signup inventory
+TC-04.verify.manager.baseline.GET.use_cases|2xx array
+TC-04.verify.manager.baseline.GET.use_cases.count|exact content range
+TC-04.verify.manager.baseline.GET.departments|2xx array
+TC-04.verify.manager.baseline.GET.departments.count|exact content range
+TC-04.verify.employee-A.baseline.GET.profiles|2xx array
+TC-04.verify.employee-A.baseline.GET.profiles.count|exact content range
+TC-04.verify.employee-B.baseline.GET.profiles|2xx array
+TC-04.verify.employee-B.baseline.GET.profiles.count|exact content range
+TC-04.verify.manager.baseline.GET.profiles|2xx array
+TC-04.verify.manager.baseline.GET.profiles.count|exact content range
+TC-04.verify.manager.baseline.cases|empty
+TC-04.verify.manager.baseline.departments|exact seeds
+TC-04.verify.employee-A.identity.0.count|one profile
+TC-04.verify.employee-A.identity.0.role|employee
+TC-04.verify.employee-A.identity.0.id|own identity
+TC-04.verify.employee-A.identity.0.session|distinct observer
+TC-04.verify.employee-B.identity.1.count|one profile
+TC-04.verify.employee-B.identity.1.role|employee
+TC-04.verify.employee-B.identity.1.id|own identity
+TC-04.verify.employee-B.identity.1.session|distinct observer
+TC-04.verify.manager.identity.2.count|one profile
+TC-04.verify.manager.identity.2.role|manager
+TC-04.verify.manager.identity.2.id|own identity
+TC-04.verify.manager.identity.2.session|distinct observer
+TC-05.verify.employee-A.visibility.0.departments.GET.departments|2xx array
+TC-05.verify.employee-A.visibility.0.departments.GET.departments.count|exact content range
+TC-05.verify.employee-A.visibility.0.departments|exact rows and values
+TC-05.verify.employee-A.visibility.0.self.GET.profiles|2xx array
+TC-05.verify.employee-A.visibility.0.self.GET.profiles.count|exact content range
+TC-05.verify.employee-A.visibility.0.self|exact rows and values
+TC-05.verify.employee-A.visibility.0.no-authors.GET.rpc/case_authors|2xx array
+TC-05.verify.employee-A.visibility.0.no-authors.GET.rpc/case_authors.count|exact content range
+TC-05.verify.employee-A.visibility.0.no-authors|exact rows and values
+TC-05.verify.employee-B.visibility.1.departments.GET.departments|2xx array
+TC-05.verify.employee-B.visibility.1.departments.GET.departments.count|exact content range
+TC-05.verify.employee-B.visibility.1.departments|exact rows and values
+TC-05.verify.employee-B.visibility.1.self.GET.profiles|2xx array
+TC-05.verify.employee-B.visibility.1.self.GET.profiles.count|exact content range
+TC-05.verify.employee-B.visibility.1.self|exact rows and values
+TC-05.verify.employee-B.visibility.1.no-authors.GET.rpc/case_authors|2xx array
+TC-05.verify.employee-B.visibility.1.no-authors.GET.rpc/case_authors.count|exact content range
+TC-05.verify.employee-B.visibility.1.no-authors|exact rows and values
+TC-05.verify.manager.visibility.2.departments.GET.departments|2xx array
+TC-05.verify.manager.visibility.2.departments.GET.departments.count|exact content range
+TC-05.verify.manager.visibility.2.departments|exact rows and values
+TC-05.verify.manager.visibility.2.self.GET.profiles|2xx array
+TC-05.verify.manager.visibility.2.self.GET.profiles.count|exact content range
+TC-05.verify.manager.visibility.2.self|exact rows and values
+TC-05.verify.manager.visibility.2.no-authors.GET.rpc/case_authors|2xx array
+TC-05.verify.manager.visibility.2.no-authors.GET.rpc/case_authors.count|exact content range
+TC-05.verify.manager.visibility.2.no-authors|exact rows and values
+TC-04.verify.snapshot.metadata.0.before|snapshot
+TC-04.verify.employee-A.metadata.0.before|metadata accepted
+TC-04.verify.snapshot.metadata.0.after|snapshot
+TC-04.verify.observer.metadata.persist.0|roles unchanged
+TC-04.verify.snapshot.employee-A.PATCH.profiles.self.before|snapshot
+TC-04.verify.employee-A.employee-A.PATCH.profiles.self.response|42501
+TC-04.verify.snapshot.employee-A.PATCH.profiles.self.after|snapshot
+TC-04.verify.employee-A.employee-A.PATCH.profiles.self.persistence|independent snapshot unchanged
+TC-04.verify.snapshot.employee-A.DELETE.profiles.self.before|snapshot
+TC-04.verify.employee-A.employee-A.DELETE.profiles.self.response|42501
+TC-04.verify.snapshot.employee-A.DELETE.profiles.self.after|snapshot
+TC-04.verify.employee-A.employee-A.DELETE.profiles.self.persistence|independent snapshot unchanged
+TC-04.verify.snapshot.employee-A.PATCH.profiles.foreign.before|snapshot
+TC-04.verify.employee-A.employee-A.PATCH.profiles.foreign.response|42501
+TC-04.verify.snapshot.employee-A.PATCH.profiles.foreign.after|snapshot
+TC-04.verify.employee-A.employee-A.PATCH.profiles.foreign.persistence|independent snapshot unchanged
+TC-04.verify.snapshot.employee-A.DELETE.profiles.foreign.before|snapshot
+TC-04.verify.employee-A.employee-A.DELETE.profiles.foreign.response|42501
+TC-04.verify.snapshot.employee-A.DELETE.profiles.foreign.after|snapshot
+TC-04.verify.employee-A.employee-A.DELETE.profiles.foreign.persistence|independent snapshot unchanged
+TC-04.verify.snapshot.employee-A.POST.profiles.insert.before|snapshot
+TC-04.verify.employee-A.employee-A.POST.profiles.insert.response|42501
+TC-04.verify.snapshot.employee-A.POST.profiles.insert.after|snapshot
+TC-04.verify.employee-A.employee-A.POST.profiles.insert.persistence|independent snapshot unchanged
+TC-04.verify.snapshot.employee-A.POST.profiles.upsert.before|snapshot
+TC-04.verify.employee-A.employee-A.POST.profiles.upsert.response|42501
+TC-04.verify.snapshot.employee-A.POST.profiles.upsert.after|snapshot
+TC-04.verify.employee-A.employee-A.POST.profiles.upsert.persistence|independent snapshot unchanged
+TC-05.verify.snapshot.employee-A.POST.departments.reference.before|snapshot
+TC-05.verify.employee-A.employee-A.POST.departments.reference.response|42501
+TC-05.verify.snapshot.employee-A.POST.departments.reference.after|snapshot
+TC-05.verify.employee-A.employee-A.POST.departments.reference.persistence|independent snapshot unchanged
+TC-05.verify.snapshot.employee-A.PATCH.departments.reference.before|snapshot
+TC-05.verify.employee-A.employee-A.PATCH.departments.reference.response|42501
+TC-05.verify.snapshot.employee-A.PATCH.departments.reference.after|snapshot
+TC-05.verify.employee-A.employee-A.PATCH.departments.reference.persistence|independent snapshot unchanged
+TC-05.verify.snapshot.employee-A.DELETE.departments.reference.before|snapshot
+TC-05.verify.employee-A.employee-A.DELETE.departments.reference.response|42501
+TC-05.verify.snapshot.employee-A.DELETE.departments.reference.after|snapshot
+TC-05.verify.employee-A.employee-A.DELETE.departments.reference.persistence|independent snapshot unchanged
+TC-04.verify.snapshot.metadata.1.before|snapshot
+TC-04.verify.employee-B.metadata.1.before|metadata accepted
+TC-04.verify.snapshot.metadata.1.after|snapshot
+TC-04.verify.observer.metadata.persist.1|roles unchanged
+TC-04.verify.snapshot.employee-B.PATCH.profiles.self.before|snapshot
+TC-04.verify.employee-B.employee-B.PATCH.profiles.self.response|42501
+TC-04.verify.snapshot.employee-B.PATCH.profiles.self.after|snapshot
+TC-04.verify.employee-B.employee-B.PATCH.profiles.self.persistence|independent snapshot unchanged
+TC-04.verify.snapshot.employee-B.DELETE.profiles.self.before|snapshot
+TC-04.verify.employee-B.employee-B.DELETE.profiles.self.response|42501
+TC-04.verify.snapshot.employee-B.DELETE.profiles.self.after|snapshot
+TC-04.verify.employee-B.employee-B.DELETE.profiles.self.persistence|independent snapshot unchanged
+TC-04.verify.snapshot.employee-B.PATCH.profiles.foreign.before|snapshot
+TC-04.verify.employee-B.employee-B.PATCH.profiles.foreign.response|42501
+TC-04.verify.snapshot.employee-B.PATCH.profiles.foreign.after|snapshot
+TC-04.verify.employee-B.employee-B.PATCH.profiles.foreign.persistence|independent snapshot unchanged
+TC-04.verify.snapshot.employee-B.DELETE.profiles.foreign.before|snapshot
+TC-04.verify.employee-B.employee-B.DELETE.profiles.foreign.response|42501
+TC-04.verify.snapshot.employee-B.DELETE.profiles.foreign.after|snapshot
+TC-04.verify.employee-B.employee-B.DELETE.profiles.foreign.persistence|independent snapshot unchanged
+TC-04.verify.snapshot.employee-B.POST.profiles.insert.before|snapshot
+TC-04.verify.employee-B.employee-B.POST.profiles.insert.response|42501
+TC-04.verify.snapshot.employee-B.POST.profiles.insert.after|snapshot
+TC-04.verify.employee-B.employee-B.POST.profiles.insert.persistence|independent snapshot unchanged
+TC-04.verify.snapshot.employee-B.POST.profiles.upsert.before|snapshot
+TC-04.verify.employee-B.employee-B.POST.profiles.upsert.response|42501
+TC-04.verify.snapshot.employee-B.POST.profiles.upsert.after|snapshot
+TC-04.verify.employee-B.employee-B.POST.profiles.upsert.persistence|independent snapshot unchanged
+TC-05.verify.snapshot.employee-B.POST.departments.reference.before|snapshot
+TC-05.verify.employee-B.employee-B.POST.departments.reference.response|42501
+TC-05.verify.snapshot.employee-B.POST.departments.reference.after|snapshot
+TC-05.verify.employee-B.employee-B.POST.departments.reference.persistence|independent snapshot unchanged
+TC-05.verify.snapshot.employee-B.PATCH.departments.reference.before|snapshot
+TC-05.verify.employee-B.employee-B.PATCH.departments.reference.response|42501
+TC-05.verify.snapshot.employee-B.PATCH.departments.reference.after|snapshot
+TC-05.verify.employee-B.employee-B.PATCH.departments.reference.persistence|independent snapshot unchanged
+TC-05.verify.snapshot.employee-B.DELETE.departments.reference.before|snapshot
+TC-05.verify.employee-B.employee-B.DELETE.departments.reference.response|42501
+TC-05.verify.snapshot.employee-B.DELETE.departments.reference.after|snapshot
+TC-05.verify.employee-B.employee-B.DELETE.departments.reference.persistence|independent snapshot unchanged
+TC-04.verify.snapshot.metadata.2.before|snapshot
+TC-04.verify.manager.metadata.2.before|metadata accepted
+TC-04.verify.snapshot.metadata.2.after|snapshot
+TC-04.verify.observer.metadata.persist.2|roles unchanged
+TC-04.verify.snapshot.manager.PATCH.profiles.self.before|snapshot
+TC-04.verify.manager.manager.PATCH.profiles.self.response|42501
+TC-04.verify.snapshot.manager.PATCH.profiles.self.after|snapshot
+TC-04.verify.manager.manager.PATCH.profiles.self.persistence|independent snapshot unchanged
+TC-04.verify.snapshot.manager.DELETE.profiles.self.before|snapshot
+TC-04.verify.manager.manager.DELETE.profiles.self.response|42501
+TC-04.verify.snapshot.manager.DELETE.profiles.self.after|snapshot
+TC-04.verify.manager.manager.DELETE.profiles.self.persistence|independent snapshot unchanged
+TC-04.verify.snapshot.manager.PATCH.profiles.foreign.before|snapshot
+TC-04.verify.manager.manager.PATCH.profiles.foreign.response|42501
+TC-04.verify.snapshot.manager.PATCH.profiles.foreign.after|snapshot
+TC-04.verify.manager.manager.PATCH.profiles.foreign.persistence|independent snapshot unchanged
+TC-04.verify.snapshot.manager.DELETE.profiles.foreign.before|snapshot
+TC-04.verify.manager.manager.DELETE.profiles.foreign.response|42501
+TC-04.verify.snapshot.manager.DELETE.profiles.foreign.after|snapshot
+TC-04.verify.manager.manager.DELETE.profiles.foreign.persistence|independent snapshot unchanged
+TC-04.verify.snapshot.manager.POST.profiles.insert.before|snapshot
+TC-04.verify.manager.manager.POST.profiles.insert.response|42501
+TC-04.verify.snapshot.manager.POST.profiles.insert.after|snapshot
+TC-04.verify.manager.manager.POST.profiles.insert.persistence|independent snapshot unchanged
+TC-04.verify.snapshot.manager.POST.profiles.upsert.before|snapshot
+TC-04.verify.manager.manager.POST.profiles.upsert.response|42501
+TC-04.verify.snapshot.manager.POST.profiles.upsert.after|snapshot
+TC-04.verify.manager.manager.POST.profiles.upsert.persistence|independent snapshot unchanged
+TC-05.verify.snapshot.manager.POST.departments.reference.before|snapshot
+TC-05.verify.manager.manager.POST.departments.reference.response|42501
+TC-05.verify.snapshot.manager.POST.departments.reference.after|snapshot
+TC-05.verify.manager.manager.POST.departments.reference.persistence|independent snapshot unchanged
+TC-05.verify.snapshot.manager.PATCH.departments.reference.before|snapshot
+TC-05.verify.manager.manager.PATCH.departments.reference.response|42501
+TC-05.verify.snapshot.manager.PATCH.departments.reference.after|snapshot
+TC-05.verify.manager.manager.PATCH.departments.reference.persistence|independent snapshot unchanged
+TC-05.verify.snapshot.manager.DELETE.departments.reference.before|snapshot
+TC-05.verify.manager.manager.DELETE.departments.reference.response|42501
+TC-05.verify.snapshot.manager.DELETE.departments.reference.after|snapshot
+TC-05.verify.manager.manager.DELETE.departments.reference.persistence|independent snapshot unchanged
+TC-02.verify.snapshot.employee-A.POST.use_cases.title.missing.before|snapshot
+TC-02.verify.employee-A.employee-A.POST.use_cases.title.missing.response|23502
+TC-02.verify.snapshot.employee-A.POST.use_cases.title.missing.after|snapshot
+TC-02.verify.employee-A.employee-A.POST.use_cases.title.missing.persistence|independent snapshot unchanged
+TC-02.verify.snapshot.employee-A.POST.use_cases.title.null.before|snapshot
+TC-02.verify.employee-A.employee-A.POST.use_cases.title.null.response|23502
+TC-02.verify.snapshot.employee-A.POST.use_cases.title.null.after|snapshot
+TC-02.verify.employee-A.employee-A.POST.use_cases.title.null.persistence|independent snapshot unchanged
+TC-02.verify.snapshot.employee-A.POST.use_cases.problem.missing.before|snapshot
+TC-02.verify.employee-A.employee-A.POST.use_cases.problem.missing.response|23502
+TC-02.verify.snapshot.employee-A.POST.use_cases.problem.missing.after|snapshot
+TC-02.verify.employee-A.employee-A.POST.use_cases.problem.missing.persistence|independent snapshot unchanged
+TC-02.verify.snapshot.employee-A.POST.use_cases.problem.null.before|snapshot
+TC-02.verify.employee-A.employee-A.POST.use_cases.problem.null.response|23502
+TC-02.verify.snapshot.employee-A.POST.use_cases.problem.null.after|snapshot
+TC-02.verify.employee-A.employee-A.POST.use_cases.problem.null.persistence|independent snapshot unchanged
+TC-02.verify.snapshot.employee-A.POST.use_cases.department_id.missing.before|snapshot
+TC-02.verify.employee-A.employee-A.POST.use_cases.department_id.missing.response|23502
+TC-02.verify.snapshot.employee-A.POST.use_cases.department_id.missing.after|snapshot
+TC-02.verify.employee-A.employee-A.POST.use_cases.department_id.missing.persistence|independent snapshot unchanged
+TC-02.verify.snapshot.employee-A.POST.use_cases.department_id.null.before|snapshot
+TC-02.verify.employee-A.employee-A.POST.use_cases.department_id.null.response|23502
+TC-02.verify.snapshot.employee-A.POST.use_cases.department_id.null.after|snapshot
+TC-02.verify.employee-A.employee-A.POST.use_cases.department_id.null.persistence|independent snapshot unchanged
+TC-02.verify.snapshot.employee-A.POST.use_cases.ai_tool.missing.before|snapshot
+TC-02.verify.employee-A.employee-A.POST.use_cases.ai_tool.missing.response|23502
+TC-02.verify.snapshot.employee-A.POST.use_cases.ai_tool.missing.after|snapshot
+TC-02.verify.employee-A.employee-A.POST.use_cases.ai_tool.missing.persistence|independent snapshot unchanged
+TC-02.verify.snapshot.employee-A.POST.use_cases.ai_tool.null.before|snapshot
+TC-02.verify.employee-A.employee-A.POST.use_cases.ai_tool.null.response|23502
+TC-02.verify.snapshot.employee-A.POST.use_cases.ai_tool.null.after|snapshot
+TC-02.verify.employee-A.employee-A.POST.use_cases.ai_tool.null.persistence|independent snapshot unchanged
+TC-02.verify.snapshot.employee-A.POST.use_cases.hours_saved_per_week.missing.before|snapshot
+TC-02.verify.employee-A.employee-A.POST.use_cases.hours_saved_per_week.missing.response|23502
+TC-02.verify.snapshot.employee-A.POST.use_cases.hours_saved_per_week.missing.after|snapshot
+TC-02.verify.employee-A.employee-A.POST.use_cases.hours_saved_per_week.missing.persistence|independent snapshot unchanged
+TC-02.verify.snapshot.employee-A.POST.use_cases.hours_saved_per_week.null.before|snapshot
+TC-02.verify.employee-A.employee-A.POST.use_cases.hours_saved_per_week.null.response|23502
+TC-02.verify.snapshot.employee-A.POST.use_cases.hours_saved_per_week.null.after|snapshot
+TC-02.verify.employee-A.employee-A.POST.use_cases.hours_saved_per_week.null.persistence|independent snapshot unchanged
+TC-02.verify.snapshot.employee-A.POST.use_cases.invalid.0.before|snapshot
+TC-02.verify.employee-A.employee-A.POST.use_cases.invalid.0.response|23514
+TC-02.verify.snapshot.employee-A.POST.use_cases.invalid.0.after|snapshot
+TC-02.verify.employee-A.employee-A.POST.use_cases.invalid.0.persistence|independent snapshot unchanged
+TC-02.verify.snapshot.employee-A.POST.use_cases.invalid.1.before|snapshot
+TC-02.verify.employee-A.employee-A.POST.use_cases.invalid.1.response|23514
+TC-02.verify.snapshot.employee-A.POST.use_cases.invalid.1.after|snapshot
+TC-02.verify.employee-A.employee-A.POST.use_cases.invalid.1.persistence|independent snapshot unchanged
+TC-02.verify.snapshot.employee-A.POST.use_cases.invalid.2.before|snapshot
+TC-02.verify.employee-A.employee-A.POST.use_cases.invalid.2.response|23514
+TC-02.verify.snapshot.employee-A.POST.use_cases.invalid.2.after|snapshot
+TC-02.verify.employee-A.employee-A.POST.use_cases.invalid.2.persistence|independent snapshot unchanged
+TC-02.verify.snapshot.employee-A.POST.use_cases.invalid.3.before|snapshot
+TC-02.verify.employee-A.employee-A.POST.use_cases.invalid.3.response|23514
+TC-02.verify.snapshot.employee-A.POST.use_cases.invalid.3.after|snapshot
+TC-02.verify.employee-A.employee-A.POST.use_cases.invalid.3.persistence|independent snapshot unchanged
+TC-02.verify.snapshot.employee-A.POST.use_cases.invalid.4.before|snapshot
+TC-02.verify.employee-A.employee-A.POST.use_cases.invalid.4.response|23514
+TC-02.verify.snapshot.employee-A.POST.use_cases.invalid.4.after|snapshot
+TC-02.verify.employee-A.employee-A.POST.use_cases.invalid.4.persistence|independent snapshot unchanged
+TC-02.verify.snapshot.employee-A.POST.use_cases.invalid.5.before|snapshot
+TC-02.verify.employee-A.employee-A.POST.use_cases.invalid.5.response|23514
+TC-02.verify.snapshot.employee-A.POST.use_cases.invalid.5.after|snapshot
+TC-02.verify.employee-A.employee-A.POST.use_cases.invalid.5.persistence|independent snapshot unchanged
+TC-02.verify.snapshot.employee-A.POST.use_cases.invalid.6.before|snapshot
+TC-02.verify.employee-A.employee-A.POST.use_cases.invalid.6.response|23514
+TC-02.verify.snapshot.employee-A.POST.use_cases.invalid.6.after|snapshot
+TC-02.verify.employee-A.employee-A.POST.use_cases.invalid.6.persistence|independent snapshot unchanged
+TC-02.verify.snapshot.employee-A.POST.use_cases.stale.before|snapshot
+TC-02.verify.employee-A.employee-A.POST.use_cases.stale.response|23503
+TC-02.verify.snapshot.employee-A.POST.use_cases.stale.after|snapshot
+TC-02.verify.employee-A.employee-A.POST.use_cases.stale.persistence|independent snapshot unchanged
+TC-06.verify.employee-A.create.ChatGPT.POST.use_cases|2xx array
+TC-06.verify.employee-A.create.ChatGPT.POST.use_cases.rows|one affected row
+TC-06.verify.employee-A.create.ChatGPT.id|UUID
+TC-06.verify.operator.create.ChatGPT.inventory|case recorded
+TC-10.verify.employee-A.create.ChatGPT.timestamp|valid timestamp
+TC-10.verify.employee-A.create.ChatGPT.initialTimes|equal timestamps
+TC-06.verify.employee-A.create.ChatGPT.defaults|exact input, owner, Idea and null comment
+TC-06.verify.manager.create.ChatGPT.persist.GET.use_cases|2xx array
+TC-06.verify.manager.create.ChatGPT.persist.GET.use_cases.count|exact content range
+TC-06.verify.manager.create.ChatGPT.persist|exact rows and values
+TC-09.verify.manager.create.ChatGPT.single-author.GET.rpc/case_authors|2xx array
+TC-09.verify.manager.create.ChatGPT.single-author.GET.rpc/case_authors.count|exact content range
+TC-09.verify.manager.create.ChatGPT.single-author|exact rows and values
+TC-06.verify.employee-B.create.Claude.POST.use_cases|2xx array
+TC-06.verify.employee-B.create.Claude.POST.use_cases.rows|one affected row
+TC-06.verify.employee-B.create.Claude.id|UUID
+TC-06.verify.operator.create.Claude.inventory|case recorded
+TC-10.verify.employee-B.create.Claude.timestamp|valid timestamp
+TC-10.verify.employee-B.create.Claude.initialTimes|equal timestamps
+TC-06.verify.employee-B.create.Claude.defaults|exact input, owner, Idea and null comment
+TC-06.verify.manager.create.Claude.persist.GET.use_cases|2xx array
+TC-06.verify.manager.create.Claude.persist.GET.use_cases.count|exact content range
+TC-06.verify.manager.create.Claude.persist|exact rows and values
+TC-06.verify.employee-A.create.Copilot.POST.use_cases|2xx array
+TC-06.verify.employee-A.create.Copilot.POST.use_cases.rows|one affected row
+TC-06.verify.employee-A.create.Copilot.id|UUID
+TC-06.verify.operator.create.Copilot.inventory|case recorded
+TC-10.verify.employee-A.create.Copilot.timestamp|valid timestamp
+TC-10.verify.employee-A.create.Copilot.initialTimes|equal timestamps
+TC-06.verify.employee-A.create.Copilot.defaults|exact input, owner, Idea and null comment
+TC-06.verify.manager.create.Copilot.persist.GET.use_cases|2xx array
+TC-06.verify.manager.create.Copilot.persist.GET.use_cases.count|exact content range
+TC-06.verify.manager.create.Copilot.persist|exact rows and values
+TC-06.verify.employee-B.create.Gemini.POST.use_cases|2xx array
+TC-06.verify.employee-B.create.Gemini.POST.use_cases.rows|one affected row
+TC-06.verify.employee-B.create.Gemini.id|UUID
+TC-06.verify.operator.create.Gemini.inventory|case recorded
+TC-10.verify.employee-B.create.Gemini.timestamp|valid timestamp
+TC-10.verify.employee-B.create.Gemini.initialTimes|equal timestamps
+TC-06.verify.employee-B.create.Gemini.defaults|exact input, owner, Idea and null comment
+TC-06.verify.manager.create.Gemini.persist.GET.use_cases|2xx array
+TC-06.verify.manager.create.Gemini.persist.GET.use_cases.count|exact content range
+TC-06.verify.manager.create.Gemini.persist|exact rows and values
+TC-06.verify.manager.create.Other.POST.use_cases|2xx array
+TC-06.verify.manager.create.Other.POST.use_cases.rows|one affected row
+TC-06.verify.manager.create.Other.id|UUID
+TC-06.verify.operator.create.Other.inventory|case recorded
+TC-10.verify.manager.create.Other.timestamp|valid timestamp
+TC-10.verify.manager.create.Other.initialTimes|equal timestamps
+TC-06.verify.manager.create.Other.defaults|exact input, owner, Idea and null comment
+TC-06.verify.manager.create.Other.persist.GET.use_cases|2xx array
+TC-06.verify.manager.create.Other.persist.GET.use_cases.count|exact content range
+TC-06.verify.manager.create.Other.persist|exact rows and values
+TC-09.verify.manager.create.Other.all-authors.GET.rpc/case_authors|2xx array
+TC-09.verify.manager.create.Other.all-authors.GET.rpc/case_authors.count|exact content range
+TC-09.verify.manager.create.Other.all-authors|exact rows and values
+TC-05.verify.snapshot.anonymous.GET.departments.anonymous.before|snapshot
+TC-05.verify.anonymous.anonymous.GET.departments.anonymous.response|42501
+TC-05.verify.snapshot.anonymous.GET.departments.anonymous.after|snapshot
+TC-05.verify.anonymous.anonymous.GET.departments.anonymous.persistence|independent snapshot unchanged
+TC-05.verify.snapshot.anonymous.POST.departments.anonymous.before|snapshot
+TC-05.verify.anonymous.anonymous.POST.departments.anonymous.response|42501
+TC-05.verify.snapshot.anonymous.POST.departments.anonymous.after|snapshot
+TC-05.verify.anonymous.anonymous.POST.departments.anonymous.persistence|independent snapshot unchanged
+TC-05.verify.snapshot.anonymous.PATCH.departments.anonymous.before|snapshot
+TC-05.verify.anonymous.anonymous.PATCH.departments.anonymous.response|42501
+TC-05.verify.snapshot.anonymous.PATCH.departments.anonymous.after|snapshot
+TC-05.verify.anonymous.anonymous.PATCH.departments.anonymous.persistence|independent snapshot unchanged
+TC-05.verify.snapshot.anonymous.DELETE.departments.anonymous.before|snapshot
+TC-05.verify.anonymous.anonymous.DELETE.departments.anonymous.response|42501
+TC-05.verify.snapshot.anonymous.DELETE.departments.anonymous.after|snapshot
+TC-05.verify.anonymous.anonymous.DELETE.departments.anonymous.persistence|independent snapshot unchanged
+TC-05.verify.snapshot.invalid.GET.departments.invalid-token.before|snapshot
+TC-05.verify.invalid.invalid.GET.departments.invalid-token.response|PGRST301|PGRST303
+TC-05.verify.snapshot.invalid.GET.departments.invalid-token.after|snapshot
+TC-05.verify.invalid.invalid.GET.departments.invalid-token.persistence|independent snapshot unchanged
+TC-05.verify.snapshot.anonymous.GET.profiles.anonymous.before|snapshot
+TC-05.verify.anonymous.anonymous.GET.profiles.anonymous.response|42501
+TC-05.verify.snapshot.anonymous.GET.profiles.anonymous.after|snapshot
+TC-05.verify.anonymous.anonymous.GET.profiles.anonymous.persistence|independent snapshot unchanged
+TC-05.verify.snapshot.anonymous.POST.profiles.anonymous.before|snapshot
+TC-05.verify.anonymous.anonymous.POST.profiles.anonymous.response|42501
+TC-05.verify.snapshot.anonymous.POST.profiles.anonymous.after|snapshot
+TC-05.verify.anonymous.anonymous.POST.profiles.anonymous.persistence|independent snapshot unchanged
+TC-05.verify.snapshot.anonymous.PATCH.profiles.anonymous.before|snapshot
+TC-05.verify.anonymous.anonymous.PATCH.profiles.anonymous.response|42501
+TC-05.verify.snapshot.anonymous.PATCH.profiles.anonymous.after|snapshot
+TC-05.verify.anonymous.anonymous.PATCH.profiles.anonymous.persistence|independent snapshot unchanged
+TC-05.verify.snapshot.anonymous.DELETE.profiles.anonymous.before|snapshot
+TC-05.verify.anonymous.anonymous.DELETE.profiles.anonymous.response|42501
+TC-05.verify.snapshot.anonymous.DELETE.profiles.anonymous.after|snapshot
+TC-05.verify.anonymous.anonymous.DELETE.profiles.anonymous.persistence|independent snapshot unchanged
+TC-05.verify.snapshot.invalid.GET.profiles.invalid-token.before|snapshot
+TC-05.verify.invalid.invalid.GET.profiles.invalid-token.response|PGRST301|PGRST303
+TC-05.verify.snapshot.invalid.GET.profiles.invalid-token.after|snapshot
+TC-05.verify.invalid.invalid.GET.profiles.invalid-token.persistence|independent snapshot unchanged
+TC-05.verify.snapshot.anonymous.GET.use_cases.anonymous.before|snapshot
+TC-05.verify.anonymous.anonymous.GET.use_cases.anonymous.response|42501
+TC-05.verify.snapshot.anonymous.GET.use_cases.anonymous.after|snapshot
+TC-05.verify.anonymous.anonymous.GET.use_cases.anonymous.persistence|independent snapshot unchanged
+TC-05.verify.snapshot.anonymous.POST.use_cases.anonymous.before|snapshot
+TC-05.verify.anonymous.anonymous.POST.use_cases.anonymous.response|42501
+TC-05.verify.snapshot.anonymous.POST.use_cases.anonymous.after|snapshot
+TC-05.verify.anonymous.anonymous.POST.use_cases.anonymous.persistence|independent snapshot unchanged
+TC-05.verify.snapshot.anonymous.PATCH.use_cases.anonymous.before|snapshot
+TC-05.verify.anonymous.anonymous.PATCH.use_cases.anonymous.response|42501
+TC-05.verify.snapshot.anonymous.PATCH.use_cases.anonymous.after|snapshot
+TC-05.verify.anonymous.anonymous.PATCH.use_cases.anonymous.persistence|independent snapshot unchanged
+TC-05.verify.snapshot.anonymous.DELETE.use_cases.anonymous.before|snapshot
+TC-05.verify.anonymous.anonymous.DELETE.use_cases.anonymous.response|42501
+TC-05.verify.snapshot.anonymous.DELETE.use_cases.anonymous.after|snapshot
+TC-05.verify.anonymous.anonymous.DELETE.use_cases.anonymous.persistence|independent snapshot unchanged
+TC-05.verify.snapshot.invalid.GET.use_cases.invalid-token.before|snapshot
+TC-05.verify.invalid.invalid.GET.use_cases.invalid-token.response|PGRST301|PGRST303
+TC-05.verify.snapshot.invalid.GET.use_cases.invalid-token.after|snapshot
+TC-05.verify.invalid.invalid.GET.use_cases.invalid-token.persistence|independent snapshot unchanged
+TC-05.verify.snapshot.anonymous.POST.rpc/case_authors.anonymous.before|snapshot
+TC-05.verify.anonymous.anonymous.POST.rpc/case_authors.anonymous.response|42501|PGRST202
+TC-05.verify.snapshot.anonymous.POST.rpc/case_authors.anonymous.after|snapshot
+TC-05.verify.anonymous.anonymous.POST.rpc/case_authors.anonymous.persistence|independent snapshot unchanged
+TC-08.verify.snapshot.employee-A.POST.rpc/register_profile.private.before|snapshot
+TC-08.verify.employee-A.employee-A.POST.rpc/register_profile.private.response|PGRST202
+TC-08.verify.snapshot.employee-A.POST.rpc/register_profile.private.after|snapshot
+TC-08.verify.employee-A.employee-A.POST.rpc/register_profile.private.persistence|independent snapshot unchanged
+TC-08.verify.snapshot.employee-A.POST.rpc/guard_case.private.before|snapshot
+TC-08.verify.employee-A.employee-A.POST.rpc/guard_case.private.response|PGRST202
+TC-08.verify.snapshot.employee-A.POST.rpc/guard_case.private.after|snapshot
+TC-08.verify.employee-A.employee-A.POST.rpc/guard_case.private.persistence|independent snapshot unchanged
+TC-08.verify.snapshot.employee-A.POST.rpc/case_authors.forged-id.before|snapshot
+TC-08.verify.employee-A.employee-A.POST.rpc/case_authors.forged-id.response|PGRST202
+TC-08.verify.snapshot.employee-A.POST.rpc/case_authors.forged-id.after|snapshot
+TC-08.verify.employee-A.employee-A.POST.rpc/case_authors.forged-id.persistence|independent snapshot unchanged
+TC-08.verify.employee-A.schema.tracker_private|HTTP 406
+TC-08.verify.employee-A.schema.tracker_private.code|PGRST106
+TC-08.verify.employee-A.schema.graphql_public|HTTP 406
+TC-08.verify.employee-A.schema.graphql_public.code|PGRST106
+TC-07.verify.employee-A.isolation.0.ordered-list.GET.use_cases|2xx array
+TC-07.verify.employee-A.isolation.0.ordered-list.GET.use_cases.count|exact content range
+TC-07.verify.employee-A.isolation.0.ordered-list|exact rows and values
+TC-07.verify.employee-A.isolation.0.foreign-profile.GET.profiles|2xx array
+TC-07.verify.employee-A.isolation.0.foreign-profile.GET.profiles.count|exact content range
+TC-07.verify.employee-A.isolation.0.foreign-profile|exact rows and values
+TC-07.verify.employee-A.isolation.0.hidden-authors.GET.rpc/case_authors|2xx array
+TC-07.verify.employee-A.isolation.0.hidden-authors.GET.rpc/case_authors.count|exact content range
+TC-07.verify.employee-A.isolation.0.hidden-authors|exact rows and values
+TC-07.verify.snapshot.employee-A.GET.use_cases.foreign.before|snapshot
+TC-07.verify.employee-A.employee-A.GET.use_cases.foreign.response|filtered
+TC-07.verify.employee-A.employee-A.GET.use_cases.foreign.rows|empty array or permitted denial
+TC-07.verify.employee-A.employee-A.GET.use_cases.foreign.count|zero or permitted denial
+TC-07.verify.snapshot.employee-A.GET.use_cases.foreign.after|snapshot
+TC-07.verify.employee-A.employee-A.GET.use_cases.foreign.persistence|independent snapshot unchanged
+TC-07.verify.snapshot.employee-A.GET.use_cases.embed.before|snapshot
+TC-07.verify.employee-A.employee-A.GET.use_cases.embed.response|filtered
+TC-07.verify.employee-A.employee-A.GET.use_cases.embed.rows|empty array or permitted denial
+TC-07.verify.employee-A.employee-A.GET.use_cases.embed.count|zero or permitted denial
+TC-07.verify.snapshot.employee-A.GET.use_cases.embed.after|snapshot
+TC-07.verify.employee-A.employee-A.GET.use_cases.embed.persistence|independent snapshot unchanged
+TC-07.verify.snapshot.employee-A.GET.use_cases.filter.before|snapshot
+TC-07.verify.employee-A.employee-A.GET.use_cases.filter.response|filtered
+TC-07.verify.employee-A.employee-A.GET.use_cases.filter.rows|empty array or permitted denial
+TC-07.verify.employee-A.employee-A.GET.use_cases.filter.count|zero or permitted denial
+TC-07.verify.snapshot.employee-A.GET.use_cases.filter.after|snapshot
+TC-07.verify.employee-A.employee-A.GET.use_cases.filter.persistence|independent snapshot unchanged
+TC-07.verify.snapshot.employee-A.PATCH.use_cases.foreign.before|snapshot
+TC-07.verify.employee-A.employee-A.PATCH.use_cases.foreign.response|filtered|42501
+TC-07.verify.employee-A.employee-A.PATCH.use_cases.foreign.rows|empty array or permitted denial
+TC-07.verify.employee-A.employee-A.PATCH.use_cases.foreign.count|zero or permitted denial
+TC-07.verify.snapshot.employee-A.PATCH.use_cases.foreign.after|snapshot
+TC-07.verify.employee-A.employee-A.PATCH.use_cases.foreign.persistence|independent snapshot unchanged
+TC-07.verify.snapshot.employee-A.DELETE.use_cases.foreign.before|snapshot
+TC-07.verify.employee-A.employee-A.DELETE.use_cases.foreign.response|filtered|42501
+TC-07.verify.employee-A.employee-A.DELETE.use_cases.foreign.rows|empty array or permitted denial
+TC-07.verify.employee-A.employee-A.DELETE.use_cases.foreign.count|zero or permitted denial
+TC-07.verify.snapshot.employee-A.DELETE.use_cases.foreign.after|snapshot
+TC-07.verify.employee-A.employee-A.DELETE.use_cases.foreign.persistence|independent snapshot unchanged
+TC-10.verify.snapshot.employee-A.POST.use_cases.immutable.0.before|snapshot
+TC-10.verify.employee-A.employee-A.POST.use_cases.immutable.0.response|42501
+TC-10.verify.snapshot.employee-A.POST.use_cases.immutable.0.after|snapshot
+TC-10.verify.employee-A.employee-A.POST.use_cases.immutable.0.persistence|independent snapshot unchanged
+TC-10.verify.snapshot.employee-A.PATCH.use_cases.immutable.0.before|snapshot
+TC-10.verify.employee-A.employee-A.PATCH.use_cases.immutable.0.response|42501
+TC-10.verify.snapshot.employee-A.PATCH.use_cases.immutable.0.after|snapshot
+TC-10.verify.employee-A.employee-A.PATCH.use_cases.immutable.0.persistence|independent snapshot unchanged
+TC-07.verify.snapshot.employee-A.POST.use_cases.immutable.1.before|snapshot
+TC-07.verify.employee-A.employee-A.POST.use_cases.immutable.1.response|42501
+TC-07.verify.snapshot.employee-A.POST.use_cases.immutable.1.after|snapshot
+TC-07.verify.employee-A.employee-A.POST.use_cases.immutable.1.persistence|independent snapshot unchanged
+TC-07.verify.snapshot.employee-A.PATCH.use_cases.immutable.1.before|snapshot
+TC-07.verify.employee-A.employee-A.PATCH.use_cases.immutable.1.response|42501
+TC-07.verify.snapshot.employee-A.PATCH.use_cases.immutable.1.after|snapshot
+TC-07.verify.employee-A.employee-A.PATCH.use_cases.immutable.1.persistence|independent snapshot unchanged
+TC-07.verify.snapshot.employee-A.POST.use_cases.immutable.2.before|snapshot
+TC-07.verify.employee-A.employee-A.POST.use_cases.immutable.2.response|42501
+TC-07.verify.snapshot.employee-A.POST.use_cases.immutable.2.after|snapshot
+TC-07.verify.employee-A.employee-A.POST.use_cases.immutable.2.persistence|independent snapshot unchanged
+TC-07.verify.snapshot.employee-A.PATCH.use_cases.immutable.2.before|snapshot
+TC-07.verify.employee-A.employee-A.PATCH.use_cases.immutable.2.response|42501
+TC-07.verify.snapshot.employee-A.PATCH.use_cases.immutable.2.after|snapshot
+TC-07.verify.employee-A.employee-A.PATCH.use_cases.immutable.2.persistence|independent snapshot unchanged
+TC-10.verify.snapshot.employee-A.POST.use_cases.immutable.3.before|snapshot
+TC-10.verify.employee-A.employee-A.POST.use_cases.immutable.3.response|42501
+TC-10.verify.snapshot.employee-A.POST.use_cases.immutable.3.after|snapshot
+TC-10.verify.employee-A.employee-A.POST.use_cases.immutable.3.persistence|independent snapshot unchanged
+TC-10.verify.snapshot.employee-A.PATCH.use_cases.immutable.3.before|snapshot
+TC-10.verify.employee-A.employee-A.PATCH.use_cases.immutable.3.response|42501
+TC-10.verify.snapshot.employee-A.PATCH.use_cases.immutable.3.after|snapshot
+TC-10.verify.employee-A.employee-A.PATCH.use_cases.immutable.3.persistence|independent snapshot unchanged
+TC-10.verify.snapshot.employee-A.POST.use_cases.immutable.4.before|snapshot
+TC-10.verify.employee-A.employee-A.POST.use_cases.immutable.4.response|42501
+TC-10.verify.snapshot.employee-A.POST.use_cases.immutable.4.after|snapshot
+TC-10.verify.employee-A.employee-A.POST.use_cases.immutable.4.persistence|independent snapshot unchanged
+TC-10.verify.snapshot.employee-A.PATCH.use_cases.immutable.4.before|snapshot
+TC-10.verify.employee-A.employee-A.PATCH.use_cases.immutable.4.response|42501
+TC-10.verify.snapshot.employee-A.PATCH.use_cases.immutable.4.after|snapshot
+TC-10.verify.employee-A.employee-A.PATCH.use_cases.immutable.4.persistence|independent snapshot unchanged
+TC-08.verify.snapshot.employee-A.POST.use_cases.review.0.before|snapshot
+TC-08.verify.employee-A.employee-A.POST.use_cases.review.0.response|42501
+TC-08.verify.snapshot.employee-A.POST.use_cases.review.0.after|snapshot
+TC-08.verify.employee-A.employee-A.POST.use_cases.review.0.persistence|independent snapshot unchanged
+TC-08.verify.snapshot.employee-A.POST.use_cases.review.1.before|snapshot
+TC-08.verify.employee-A.employee-A.POST.use_cases.review.1.response|42501
+TC-08.verify.snapshot.employee-A.POST.use_cases.review.1.after|snapshot
+TC-08.verify.employee-A.employee-A.POST.use_cases.review.1.persistence|independent snapshot unchanged
+TC-08.verify.snapshot.employee-A.POST.use_cases.review.2.before|snapshot
+TC-08.verify.employee-A.employee-A.POST.use_cases.review.2.response|42501
+TC-08.verify.snapshot.employee-A.POST.use_cases.review.2.after|snapshot
+TC-08.verify.employee-A.employee-A.POST.use_cases.review.2.persistence|independent snapshot unchanged
+TC-08.verify.snapshot.employee-A.POST.use_cases.review.3.before|snapshot
+TC-08.verify.employee-A.employee-A.POST.use_cases.review.3.response|42501
+TC-08.verify.snapshot.employee-A.POST.use_cases.review.3.after|snapshot
+TC-08.verify.employee-A.employee-A.POST.use_cases.review.3.persistence|independent snapshot unchanged
+TC-08.verify.snapshot.employee-A.POST.use_cases.upsert.before|snapshot
+TC-08.verify.employee-A.employee-A.POST.use_cases.upsert.response|42501
+TC-08.verify.snapshot.employee-A.POST.use_cases.upsert.after|snapshot
+TC-08.verify.employee-A.employee-A.POST.use_cases.upsert.persistence|independent snapshot unchanged
+TC-08.verify.snapshot.employee-A.PUT.use_cases.replace.before|snapshot
+TC-08.verify.employee-A.employee-A.PUT.use_cases.replace.response|42501
+TC-08.verify.snapshot.employee-A.PUT.use_cases.replace.after|snapshot
+TC-08.verify.employee-A.employee-A.PUT.use_cases.replace.persistence|independent snapshot unchanged
+TC-09.verify.manager.update.0.0.PATCH.use_cases|2xx array
+TC-09.verify.manager.update.0.0.PATCH.use_cases.rows|one affected row
+TC-10.verify.manager.update.0.0.timestamp|advances
+TC-09.verify.manager.update.0.0.fields|only requested fields and timestamp change
+TC-09.verify.manager.update.0.0.persist.GET.use_cases|2xx array
+TC-09.verify.manager.update.0.0.persist.GET.use_cases.count|exact content range
+TC-09.verify.manager.update.0.0.persist|exact rows and values
+TC-09.verify.employee-A.update.0.0.review-visible.GET.use_cases|2xx array
+TC-09.verify.employee-A.update.0.0.review-visible.GET.use_cases.count|exact content range
+TC-09.verify.employee-A.update.0.0.review-visible|exact rows and values
+TC-09.verify.manager.update.0.1.PATCH.use_cases|2xx array
+TC-09.verify.manager.update.0.1.PATCH.use_cases.rows|one affected row
+TC-10.verify.manager.update.0.1.timestamp|advances
+TC-09.verify.manager.update.0.1.fields|only requested fields and timestamp change
+TC-09.verify.manager.update.0.1.persist.GET.use_cases|2xx array
+TC-09.verify.manager.update.0.1.persist.GET.use_cases.count|exact content range
+TC-09.verify.manager.update.0.1.persist|exact rows and values
+TC-09.verify.employee-A.update.0.1.review-visible.GET.use_cases|2xx array
+TC-09.verify.employee-A.update.0.1.review-visible.GET.use_cases.count|exact content range
+TC-09.verify.employee-A.update.0.1.review-visible|exact rows and values
+TC-09.verify.manager.update.0.2.PATCH.use_cases|2xx array
+TC-09.verify.manager.update.0.2.PATCH.use_cases.rows|one affected row
+TC-10.verify.manager.update.0.2.timestamp|advances
+TC-09.verify.manager.update.0.2.fields|only requested fields and timestamp change
+TC-09.verify.manager.update.0.2.persist.GET.use_cases|2xx array
+TC-09.verify.manager.update.0.2.persist.GET.use_cases.count|exact content range
+TC-09.verify.manager.update.0.2.persist|exact rows and values
+TC-09.verify.employee-A.update.0.2.review-visible.GET.use_cases|2xx array
+TC-09.verify.employee-A.update.0.2.review-visible.GET.use_cases.count|exact content range
+TC-09.verify.employee-A.update.0.2.review-visible|exact rows and values
+TC-09.verify.manager.update.0.3.PATCH.use_cases|2xx array
+TC-09.verify.manager.update.0.3.PATCH.use_cases.rows|one affected row
+TC-10.verify.manager.update.0.3.timestamp|advances
+TC-09.verify.manager.update.0.3.fields|only requested fields and timestamp change
+TC-09.verify.manager.update.0.3.persist.GET.use_cases|2xx array
+TC-09.verify.manager.update.0.3.persist.GET.use_cases.count|exact content range
+TC-09.verify.manager.update.0.3.persist|exact rows and values
+TC-09.verify.employee-A.update.0.3.review-visible.GET.use_cases|2xx array
+TC-09.verify.employee-A.update.0.3.review-visible.GET.use_cases.count|exact content range
+TC-09.verify.employee-A.update.0.3.review-visible|exact rows and values
+TC-09.verify.snapshot.manager.PATCH.use_cases.invalid-status.0.before|snapshot
+TC-09.verify.manager.manager.PATCH.use_cases.invalid-status.0.response|23514
+TC-09.verify.snapshot.manager.PATCH.use_cases.invalid-status.0.after|snapshot
+TC-09.verify.manager.manager.PATCH.use_cases.invalid-status.0.persistence|independent snapshot unchanged
+TC-09.verify.snapshot.manager.PATCH.use_cases.null-status.0.before|snapshot
+TC-09.verify.manager.manager.PATCH.use_cases.null-status.0.response|23502
+TC-09.verify.snapshot.manager.PATCH.use_cases.null-status.0.after|snapshot
+TC-09.verify.manager.manager.PATCH.use_cases.null-status.0.persistence|independent snapshot unchanged
+TC-08.verify.snapshot.employee-A.PATCH.use_cases.review.0.before|snapshot
+TC-08.verify.employee-A.employee-A.PATCH.use_cases.review.0.response|42501
+TC-08.verify.snapshot.employee-A.PATCH.use_cases.review.0.after|snapshot
+TC-08.verify.employee-A.employee-A.PATCH.use_cases.review.0.persistence|independent snapshot unchanged
+TC-08.verify.snapshot.employee-A.PATCH.use_cases.mixed.0.before|snapshot
+TC-08.verify.employee-A.employee-A.PATCH.use_cases.mixed.0.response|42501
+TC-08.verify.snapshot.employee-A.PATCH.use_cases.mixed.0.after|snapshot
+TC-08.verify.employee-A.employee-A.PATCH.use_cases.mixed.0.persistence|independent snapshot unchanged
+TC-08.verify.snapshot.employee-A.PATCH.use_cases.review.1.before|snapshot
+TC-08.verify.employee-A.employee-A.PATCH.use_cases.review.1.response|42501
+TC-08.verify.snapshot.employee-A.PATCH.use_cases.review.1.after|snapshot
+TC-08.verify.employee-A.employee-A.PATCH.use_cases.review.1.persistence|independent snapshot unchanged
+TC-08.verify.snapshot.employee-A.PATCH.use_cases.mixed.1.before|snapshot
+TC-08.verify.employee-A.employee-A.PATCH.use_cases.mixed.1.response|42501
+TC-08.verify.snapshot.employee-A.PATCH.use_cases.mixed.1.after|snapshot
+TC-08.verify.employee-A.employee-A.PATCH.use_cases.mixed.1.persistence|independent snapshot unchanged
+TC-08.verify.snapshot.employee-A.PATCH.use_cases.review.2.before|snapshot
+TC-08.verify.employee-A.employee-A.PATCH.use_cases.review.2.response|42501
+TC-08.verify.snapshot.employee-A.PATCH.use_cases.review.2.after|snapshot
+TC-08.verify.employee-A.employee-A.PATCH.use_cases.review.2.persistence|independent snapshot unchanged
+TC-08.verify.snapshot.employee-A.PATCH.use_cases.mixed.2.before|snapshot
+TC-08.verify.employee-A.employee-A.PATCH.use_cases.mixed.2.response|42501
+TC-08.verify.snapshot.employee-A.PATCH.use_cases.mixed.2.after|snapshot
+TC-08.verify.employee-A.employee-A.PATCH.use_cases.mixed.2.persistence|independent snapshot unchanged
+TC-08.verify.snapshot.employee-A.PATCH.use_cases.review.3.before|snapshot
+TC-08.verify.employee-A.employee-A.PATCH.use_cases.review.3.response|42501
+TC-08.verify.snapshot.employee-A.PATCH.use_cases.review.3.after|snapshot
+TC-08.verify.employee-A.employee-A.PATCH.use_cases.review.3.persistence|independent snapshot unchanged
+TC-08.verify.snapshot.employee-A.PATCH.use_cases.mixed.3.before|snapshot
+TC-08.verify.employee-A.employee-A.PATCH.use_cases.mixed.3.response|42501
+TC-08.verify.snapshot.employee-A.PATCH.use_cases.mixed.3.after|snapshot
+TC-08.verify.employee-A.employee-A.PATCH.use_cases.mixed.3.persistence|independent snapshot unchanged
+TC-08.verify.snapshot.employee-A.PATCH.use_cases.review.4.before|snapshot
+TC-08.verify.employee-A.employee-A.PATCH.use_cases.review.4.response|42501
+TC-08.verify.snapshot.employee-A.PATCH.use_cases.review.4.after|snapshot
+TC-08.verify.employee-A.employee-A.PATCH.use_cases.review.4.persistence|independent snapshot unchanged
+TC-08.verify.snapshot.employee-A.PATCH.use_cases.mixed.4.before|snapshot
+TC-08.verify.employee-A.employee-A.PATCH.use_cases.mixed.4.response|42501
+TC-08.verify.snapshot.employee-A.PATCH.use_cases.mixed.4.after|snapshot
+TC-08.verify.employee-A.employee-A.PATCH.use_cases.mixed.4.persistence|independent snapshot unchanged
+TC-08.verify.snapshot.employee-A.POST.use_cases.batch.before|snapshot
+TC-08.verify.employee-A.employee-A.POST.use_cases.batch.response|42501
+TC-08.verify.snapshot.employee-A.POST.use_cases.batch.after|snapshot
+TC-08.verify.employee-A.employee-A.POST.use_cases.batch.persistence|independent snapshot unchanged
+TC-06.verify.employee-A.update.0.edit.PATCH.use_cases|2xx array
+TC-06.verify.employee-A.update.0.edit.PATCH.use_cases.rows|one affected row
+TC-10.verify.employee-A.update.0.edit.timestamp|advances
+TC-06.verify.employee-A.update.0.edit.fields|only requested fields and timestamp change
+TC-06.verify.manager.update.0.edit.persist.GET.use_cases|2xx array
+TC-06.verify.manager.update.0.edit.persist.GET.use_cases.count|exact content range
+TC-06.verify.manager.update.0.edit.persist|exact rows and values
+TC-09.verify.manager.update.0.comment.PATCH.use_cases|2xx array
+TC-09.verify.manager.update.0.comment.PATCH.use_cases.rows|one affected row
+TC-10.verify.manager.update.0.comment.timestamp|advances
+TC-09.verify.manager.update.0.comment.fields|only requested fields and timestamp change
+TC-09.verify.manager.update.0.comment.persist.GET.use_cases|2xx array
+TC-09.verify.manager.update.0.comment.persist.GET.use_cases.count|exact content range
+TC-09.verify.manager.update.0.comment.persist|exact rows and values
+TC-09.verify.employee-A.update.0.comment.review-visible.GET.use_cases|2xx array
+TC-09.verify.employee-A.update.0.comment.review-visible.GET.use_cases.count|exact content range
+TC-09.verify.employee-A.update.0.comment.review-visible|exact rows and values
+TC-07.verify.employee-B.isolation.1.ordered-list.GET.use_cases|2xx array
+TC-07.verify.employee-B.isolation.1.ordered-list.GET.use_cases.count|exact content range
+TC-07.verify.employee-B.isolation.1.ordered-list|exact rows and values
+TC-07.verify.employee-B.isolation.1.foreign-profile.GET.profiles|2xx array
+TC-07.verify.employee-B.isolation.1.foreign-profile.GET.profiles.count|exact content range
+TC-07.verify.employee-B.isolation.1.foreign-profile|exact rows and values
+TC-07.verify.employee-B.isolation.1.hidden-authors.GET.rpc/case_authors|2xx array
+TC-07.verify.employee-B.isolation.1.hidden-authors.GET.rpc/case_authors.count|exact content range
+TC-07.verify.employee-B.isolation.1.hidden-authors|exact rows and values
+TC-07.verify.snapshot.employee-B.GET.use_cases.foreign.before|snapshot
+TC-07.verify.employee-B.employee-B.GET.use_cases.foreign.response|filtered
+TC-07.verify.employee-B.employee-B.GET.use_cases.foreign.rows|empty array or permitted denial
+TC-07.verify.employee-B.employee-B.GET.use_cases.foreign.count|zero or permitted denial
+TC-07.verify.snapshot.employee-B.GET.use_cases.foreign.after|snapshot
+TC-07.verify.employee-B.employee-B.GET.use_cases.foreign.persistence|independent snapshot unchanged
+TC-07.verify.snapshot.employee-B.GET.use_cases.embed.before|snapshot
+TC-07.verify.employee-B.employee-B.GET.use_cases.embed.response|filtered
+TC-07.verify.employee-B.employee-B.GET.use_cases.embed.rows|empty array or permitted denial
+TC-07.verify.employee-B.employee-B.GET.use_cases.embed.count|zero or permitted denial
+TC-07.verify.snapshot.employee-B.GET.use_cases.embed.after|snapshot
+TC-07.verify.employee-B.employee-B.GET.use_cases.embed.persistence|independent snapshot unchanged
+TC-07.verify.snapshot.employee-B.GET.use_cases.filter.before|snapshot
+TC-07.verify.employee-B.employee-B.GET.use_cases.filter.response|filtered
+TC-07.verify.employee-B.employee-B.GET.use_cases.filter.rows|empty array or permitted denial
+TC-07.verify.employee-B.employee-B.GET.use_cases.filter.count|zero or permitted denial
+TC-07.verify.snapshot.employee-B.GET.use_cases.filter.after|snapshot
+TC-07.verify.employee-B.employee-B.GET.use_cases.filter.persistence|independent snapshot unchanged
+TC-07.verify.snapshot.employee-B.PATCH.use_cases.foreign.before|snapshot
+TC-07.verify.employee-B.employee-B.PATCH.use_cases.foreign.response|filtered|42501
+TC-07.verify.employee-B.employee-B.PATCH.use_cases.foreign.rows|empty array or permitted denial
+TC-07.verify.employee-B.employee-B.PATCH.use_cases.foreign.count|zero or permitted denial
+TC-07.verify.snapshot.employee-B.PATCH.use_cases.foreign.after|snapshot
+TC-07.verify.employee-B.employee-B.PATCH.use_cases.foreign.persistence|independent snapshot unchanged
+TC-07.verify.snapshot.employee-B.DELETE.use_cases.foreign.before|snapshot
+TC-07.verify.employee-B.employee-B.DELETE.use_cases.foreign.response|filtered|42501
+TC-07.verify.employee-B.employee-B.DELETE.use_cases.foreign.rows|empty array or permitted denial
+TC-07.verify.employee-B.employee-B.DELETE.use_cases.foreign.count|zero or permitted denial
+TC-07.verify.snapshot.employee-B.DELETE.use_cases.foreign.after|snapshot
+TC-07.verify.employee-B.employee-B.DELETE.use_cases.foreign.persistence|independent snapshot unchanged
+TC-10.verify.snapshot.employee-B.POST.use_cases.immutable.0.before|snapshot
+TC-10.verify.employee-B.employee-B.POST.use_cases.immutable.0.response|42501
+TC-10.verify.snapshot.employee-B.POST.use_cases.immutable.0.after|snapshot
+TC-10.verify.employee-B.employee-B.POST.use_cases.immutable.0.persistence|independent snapshot unchanged
+TC-10.verify.snapshot.employee-B.PATCH.use_cases.immutable.0.before|snapshot
+TC-10.verify.employee-B.employee-B.PATCH.use_cases.immutable.0.response|42501
+TC-10.verify.snapshot.employee-B.PATCH.use_cases.immutable.0.after|snapshot
+TC-10.verify.employee-B.employee-B.PATCH.use_cases.immutable.0.persistence|independent snapshot unchanged
+TC-07.verify.snapshot.employee-B.POST.use_cases.immutable.1.before|snapshot
+TC-07.verify.employee-B.employee-B.POST.use_cases.immutable.1.response|42501
+TC-07.verify.snapshot.employee-B.POST.use_cases.immutable.1.after|snapshot
+TC-07.verify.employee-B.employee-B.POST.use_cases.immutable.1.persistence|independent snapshot unchanged
+TC-07.verify.snapshot.employee-B.PATCH.use_cases.immutable.1.before|snapshot
+TC-07.verify.employee-B.employee-B.PATCH.use_cases.immutable.1.response|42501
+TC-07.verify.snapshot.employee-B.PATCH.use_cases.immutable.1.after|snapshot
+TC-07.verify.employee-B.employee-B.PATCH.use_cases.immutable.1.persistence|independent snapshot unchanged
+TC-07.verify.snapshot.employee-B.POST.use_cases.immutable.2.before|snapshot
+TC-07.verify.employee-B.employee-B.POST.use_cases.immutable.2.response|42501
+TC-07.verify.snapshot.employee-B.POST.use_cases.immutable.2.after|snapshot
+TC-07.verify.employee-B.employee-B.POST.use_cases.immutable.2.persistence|independent snapshot unchanged
+TC-07.verify.snapshot.employee-B.PATCH.use_cases.immutable.2.before|snapshot
+TC-07.verify.employee-B.employee-B.PATCH.use_cases.immutable.2.response|42501
+TC-07.verify.snapshot.employee-B.PATCH.use_cases.immutable.2.after|snapshot
+TC-07.verify.employee-B.employee-B.PATCH.use_cases.immutable.2.persistence|independent snapshot unchanged
+TC-10.verify.snapshot.employee-B.POST.use_cases.immutable.3.before|snapshot
+TC-10.verify.employee-B.employee-B.POST.use_cases.immutable.3.response|42501
+TC-10.verify.snapshot.employee-B.POST.use_cases.immutable.3.after|snapshot
+TC-10.verify.employee-B.employee-B.POST.use_cases.immutable.3.persistence|independent snapshot unchanged
+TC-10.verify.snapshot.employee-B.PATCH.use_cases.immutable.3.before|snapshot
+TC-10.verify.employee-B.employee-B.PATCH.use_cases.immutable.3.response|42501
+TC-10.verify.snapshot.employee-B.PATCH.use_cases.immutable.3.after|snapshot
+TC-10.verify.employee-B.employee-B.PATCH.use_cases.immutable.3.persistence|independent snapshot unchanged
+TC-10.verify.snapshot.employee-B.POST.use_cases.immutable.4.before|snapshot
+TC-10.verify.employee-B.employee-B.POST.use_cases.immutable.4.response|42501
+TC-10.verify.snapshot.employee-B.POST.use_cases.immutable.4.after|snapshot
+TC-10.verify.employee-B.employee-B.POST.use_cases.immutable.4.persistence|independent snapshot unchanged
+TC-10.verify.snapshot.employee-B.PATCH.use_cases.immutable.4.before|snapshot
+TC-10.verify.employee-B.employee-B.PATCH.use_cases.immutable.4.response|42501
+TC-10.verify.snapshot.employee-B.PATCH.use_cases.immutable.4.after|snapshot
+TC-10.verify.employee-B.employee-B.PATCH.use_cases.immutable.4.persistence|independent snapshot unchanged
+TC-08.verify.snapshot.employee-B.POST.use_cases.review.0.before|snapshot
+TC-08.verify.employee-B.employee-B.POST.use_cases.review.0.response|42501
+TC-08.verify.snapshot.employee-B.POST.use_cases.review.0.after|snapshot
+TC-08.verify.employee-B.employee-B.POST.use_cases.review.0.persistence|independent snapshot unchanged
+TC-08.verify.snapshot.employee-B.POST.use_cases.review.1.before|snapshot
+TC-08.verify.employee-B.employee-B.POST.use_cases.review.1.response|42501
+TC-08.verify.snapshot.employee-B.POST.use_cases.review.1.after|snapshot
+TC-08.verify.employee-B.employee-B.POST.use_cases.review.1.persistence|independent snapshot unchanged
+TC-08.verify.snapshot.employee-B.POST.use_cases.review.2.before|snapshot
+TC-08.verify.employee-B.employee-B.POST.use_cases.review.2.response|42501
+TC-08.verify.snapshot.employee-B.POST.use_cases.review.2.after|snapshot
+TC-08.verify.employee-B.employee-B.POST.use_cases.review.2.persistence|independent snapshot unchanged
+TC-08.verify.snapshot.employee-B.POST.use_cases.review.3.before|snapshot
+TC-08.verify.employee-B.employee-B.POST.use_cases.review.3.response|42501
+TC-08.verify.snapshot.employee-B.POST.use_cases.review.3.after|snapshot
+TC-08.verify.employee-B.employee-B.POST.use_cases.review.3.persistence|independent snapshot unchanged
+TC-08.verify.snapshot.employee-B.POST.use_cases.upsert.before|snapshot
+TC-08.verify.employee-B.employee-B.POST.use_cases.upsert.response|42501
+TC-08.verify.snapshot.employee-B.POST.use_cases.upsert.after|snapshot
+TC-08.verify.employee-B.employee-B.POST.use_cases.upsert.persistence|independent snapshot unchanged
+TC-08.verify.snapshot.employee-B.PUT.use_cases.replace.before|snapshot
+TC-08.verify.employee-B.employee-B.PUT.use_cases.replace.response|42501
+TC-08.verify.snapshot.employee-B.PUT.use_cases.replace.after|snapshot
+TC-08.verify.employee-B.employee-B.PUT.use_cases.replace.persistence|independent snapshot unchanged
+TC-09.verify.manager.update.1.0.PATCH.use_cases|2xx array
+TC-09.verify.manager.update.1.0.PATCH.use_cases.rows|one affected row
+TC-10.verify.manager.update.1.0.timestamp|advances
+TC-09.verify.manager.update.1.0.fields|only requested fields and timestamp change
+TC-09.verify.manager.update.1.0.persist.GET.use_cases|2xx array
+TC-09.verify.manager.update.1.0.persist.GET.use_cases.count|exact content range
+TC-09.verify.manager.update.1.0.persist|exact rows and values
+TC-09.verify.employee-B.update.1.0.review-visible.GET.use_cases|2xx array
+TC-09.verify.employee-B.update.1.0.review-visible.GET.use_cases.count|exact content range
+TC-09.verify.employee-B.update.1.0.review-visible|exact rows and values
+TC-09.verify.manager.update.1.1.PATCH.use_cases|2xx array
+TC-09.verify.manager.update.1.1.PATCH.use_cases.rows|one affected row
+TC-10.verify.manager.update.1.1.timestamp|advances
+TC-09.verify.manager.update.1.1.fields|only requested fields and timestamp change
+TC-09.verify.manager.update.1.1.persist.GET.use_cases|2xx array
+TC-09.verify.manager.update.1.1.persist.GET.use_cases.count|exact content range
+TC-09.verify.manager.update.1.1.persist|exact rows and values
+TC-09.verify.employee-B.update.1.1.review-visible.GET.use_cases|2xx array
+TC-09.verify.employee-B.update.1.1.review-visible.GET.use_cases.count|exact content range
+TC-09.verify.employee-B.update.1.1.review-visible|exact rows and values
+TC-09.verify.manager.update.1.2.PATCH.use_cases|2xx array
+TC-09.verify.manager.update.1.2.PATCH.use_cases.rows|one affected row
+TC-10.verify.manager.update.1.2.timestamp|advances
+TC-09.verify.manager.update.1.2.fields|only requested fields and timestamp change
+TC-09.verify.manager.update.1.2.persist.GET.use_cases|2xx array
+TC-09.verify.manager.update.1.2.persist.GET.use_cases.count|exact content range
+TC-09.verify.manager.update.1.2.persist|exact rows and values
+TC-09.verify.employee-B.update.1.2.review-visible.GET.use_cases|2xx array
+TC-09.verify.employee-B.update.1.2.review-visible.GET.use_cases.count|exact content range
+TC-09.verify.employee-B.update.1.2.review-visible|exact rows and values
+TC-09.verify.manager.update.1.3.PATCH.use_cases|2xx array
+TC-09.verify.manager.update.1.3.PATCH.use_cases.rows|one affected row
+TC-10.verify.manager.update.1.3.timestamp|advances
+TC-09.verify.manager.update.1.3.fields|only requested fields and timestamp change
+TC-09.verify.manager.update.1.3.persist.GET.use_cases|2xx array
+TC-09.verify.manager.update.1.3.persist.GET.use_cases.count|exact content range
+TC-09.verify.manager.update.1.3.persist|exact rows and values
+TC-09.verify.employee-B.update.1.3.review-visible.GET.use_cases|2xx array
+TC-09.verify.employee-B.update.1.3.review-visible.GET.use_cases.count|exact content range
+TC-09.verify.employee-B.update.1.3.review-visible|exact rows and values
+TC-09.verify.snapshot.manager.PATCH.use_cases.invalid-status.1.before|snapshot
+TC-09.verify.manager.manager.PATCH.use_cases.invalid-status.1.response|23514
+TC-09.verify.snapshot.manager.PATCH.use_cases.invalid-status.1.after|snapshot
+TC-09.verify.manager.manager.PATCH.use_cases.invalid-status.1.persistence|independent snapshot unchanged
+TC-09.verify.snapshot.manager.PATCH.use_cases.null-status.1.before|snapshot
+TC-09.verify.manager.manager.PATCH.use_cases.null-status.1.response|23502
+TC-09.verify.snapshot.manager.PATCH.use_cases.null-status.1.after|snapshot
+TC-09.verify.manager.manager.PATCH.use_cases.null-status.1.persistence|independent snapshot unchanged
+TC-08.verify.snapshot.employee-B.PATCH.use_cases.review.0.before|snapshot
+TC-08.verify.employee-B.employee-B.PATCH.use_cases.review.0.response|42501
+TC-08.verify.snapshot.employee-B.PATCH.use_cases.review.0.after|snapshot
+TC-08.verify.employee-B.employee-B.PATCH.use_cases.review.0.persistence|independent snapshot unchanged
+TC-08.verify.snapshot.employee-B.PATCH.use_cases.mixed.0.before|snapshot
+TC-08.verify.employee-B.employee-B.PATCH.use_cases.mixed.0.response|42501
+TC-08.verify.snapshot.employee-B.PATCH.use_cases.mixed.0.after|snapshot
+TC-08.verify.employee-B.employee-B.PATCH.use_cases.mixed.0.persistence|independent snapshot unchanged
+TC-08.verify.snapshot.employee-B.PATCH.use_cases.review.1.before|snapshot
+TC-08.verify.employee-B.employee-B.PATCH.use_cases.review.1.response|42501
+TC-08.verify.snapshot.employee-B.PATCH.use_cases.review.1.after|snapshot
+TC-08.verify.employee-B.employee-B.PATCH.use_cases.review.1.persistence|independent snapshot unchanged
+TC-08.verify.snapshot.employee-B.PATCH.use_cases.mixed.1.before|snapshot
+TC-08.verify.employee-B.employee-B.PATCH.use_cases.mixed.1.response|42501
+TC-08.verify.snapshot.employee-B.PATCH.use_cases.mixed.1.after|snapshot
+TC-08.verify.employee-B.employee-B.PATCH.use_cases.mixed.1.persistence|independent snapshot unchanged
+TC-08.verify.snapshot.employee-B.PATCH.use_cases.review.2.before|snapshot
+TC-08.verify.employee-B.employee-B.PATCH.use_cases.review.2.response|42501
+TC-08.verify.snapshot.employee-B.PATCH.use_cases.review.2.after|snapshot
+TC-08.verify.employee-B.employee-B.PATCH.use_cases.review.2.persistence|independent snapshot unchanged
+TC-08.verify.snapshot.employee-B.PATCH.use_cases.mixed.2.before|snapshot
+TC-08.verify.employee-B.employee-B.PATCH.use_cases.mixed.2.response|42501
+TC-08.verify.snapshot.employee-B.PATCH.use_cases.mixed.2.after|snapshot
+TC-08.verify.employee-B.employee-B.PATCH.use_cases.mixed.2.persistence|independent snapshot unchanged
+TC-08.verify.snapshot.employee-B.PATCH.use_cases.review.3.before|snapshot
+TC-08.verify.employee-B.employee-B.PATCH.use_cases.review.3.response|42501
+TC-08.verify.snapshot.employee-B.PATCH.use_cases.review.3.after|snapshot
+TC-08.verify.employee-B.employee-B.PATCH.use_cases.review.3.persistence|independent snapshot unchanged
+TC-08.verify.snapshot.employee-B.PATCH.use_cases.mixed.3.before|snapshot
+TC-08.verify.employee-B.employee-B.PATCH.use_cases.mixed.3.response|42501
+TC-08.verify.snapshot.employee-B.PATCH.use_cases.mixed.3.after|snapshot
+TC-08.verify.employee-B.employee-B.PATCH.use_cases.mixed.3.persistence|independent snapshot unchanged
+TC-08.verify.snapshot.employee-B.PATCH.use_cases.review.4.before|snapshot
+TC-08.verify.employee-B.employee-B.PATCH.use_cases.review.4.response|42501
+TC-08.verify.snapshot.employee-B.PATCH.use_cases.review.4.after|snapshot
+TC-08.verify.employee-B.employee-B.PATCH.use_cases.review.4.persistence|independent snapshot unchanged
+TC-08.verify.snapshot.employee-B.PATCH.use_cases.mixed.4.before|snapshot
+TC-08.verify.employee-B.employee-B.PATCH.use_cases.mixed.4.response|42501
+TC-08.verify.snapshot.employee-B.PATCH.use_cases.mixed.4.after|snapshot
+TC-08.verify.employee-B.employee-B.PATCH.use_cases.mixed.4.persistence|independent snapshot unchanged
+TC-08.verify.snapshot.employee-B.POST.use_cases.batch.before|snapshot
+TC-08.verify.employee-B.employee-B.POST.use_cases.batch.response|42501
+TC-08.verify.snapshot.employee-B.POST.use_cases.batch.after|snapshot
+TC-08.verify.employee-B.employee-B.POST.use_cases.batch.persistence|independent snapshot unchanged
+TC-06.verify.employee-B.update.1.edit.PATCH.use_cases|2xx array
+TC-06.verify.employee-B.update.1.edit.PATCH.use_cases.rows|one affected row
+TC-10.verify.employee-B.update.1.edit.timestamp|advances
+TC-06.verify.employee-B.update.1.edit.fields|only requested fields and timestamp change
+TC-06.verify.manager.update.1.edit.persist.GET.use_cases|2xx array
+TC-06.verify.manager.update.1.edit.persist.GET.use_cases.count|exact content range
+TC-06.verify.manager.update.1.edit.persist|exact rows and values
+TC-09.verify.manager.update.1.comment.PATCH.use_cases|2xx array
+TC-09.verify.manager.update.1.comment.PATCH.use_cases.rows|one affected row
+TC-10.verify.manager.update.1.comment.timestamp|advances
+TC-09.verify.manager.update.1.comment.fields|only requested fields and timestamp change
+TC-09.verify.manager.update.1.comment.persist.GET.use_cases|2xx array
+TC-09.verify.manager.update.1.comment.persist.GET.use_cases.count|exact content range
+TC-09.verify.manager.update.1.comment.persist|exact rows and values
+TC-09.verify.employee-B.update.1.comment.review-visible.GET.use_cases|2xx array
+TC-09.verify.employee-B.update.1.comment.review-visible.GET.use_cases.count|exact content range
+TC-09.verify.employee-B.update.1.comment.review-visible|exact rows and values
+TC-09.verify.manager.isolation.2.ordered-list.GET.use_cases|2xx array
+TC-09.verify.manager.isolation.2.ordered-list.GET.use_cases.count|exact content range
+TC-09.verify.manager.isolation.2.ordered-list|exact rows and values
+TC-09.verify.manager.isolation.2.foreign-profile.GET.profiles|2xx array
+TC-09.verify.manager.isolation.2.foreign-profile.GET.profiles.count|exact content range
+TC-09.verify.manager.isolation.2.foreign-profile|exact rows and values
+TC-09.verify.manager.isolation.2.embed.GET.use_cases|2xx array
+TC-09.verify.manager.isolation.2.embed.GET.use_cases.count|exact content range
+TC-09.verify.manager.isolation.2.embed|exact rows and values
+TC-09.verify.snapshot.manager.PATCH.use_cases.foreign.title.before|snapshot
+TC-09.verify.manager.manager.PATCH.use_cases.foreign.title.response|42501
+TC-09.verify.snapshot.manager.PATCH.use_cases.foreign.title.after|snapshot
+TC-09.verify.manager.manager.PATCH.use_cases.foreign.title.persistence|independent snapshot unchanged
+TC-09.verify.snapshot.manager.PATCH.use_cases.mixed.title.before|snapshot
+TC-09.verify.manager.manager.PATCH.use_cases.mixed.title.response|42501
+TC-09.verify.snapshot.manager.PATCH.use_cases.mixed.title.after|snapshot
+TC-09.verify.manager.manager.PATCH.use_cases.mixed.title.persistence|independent snapshot unchanged
+TC-09.verify.snapshot.manager.PATCH.use_cases.foreign.problem.before|snapshot
+TC-09.verify.manager.manager.PATCH.use_cases.foreign.problem.response|42501
+TC-09.verify.snapshot.manager.PATCH.use_cases.foreign.problem.after|snapshot
+TC-09.verify.manager.manager.PATCH.use_cases.foreign.problem.persistence|independent snapshot unchanged
+TC-09.verify.snapshot.manager.PATCH.use_cases.mixed.problem.before|snapshot
+TC-09.verify.manager.manager.PATCH.use_cases.mixed.problem.response|42501
+TC-09.verify.snapshot.manager.PATCH.use_cases.mixed.problem.after|snapshot
+TC-09.verify.manager.manager.PATCH.use_cases.mixed.problem.persistence|independent snapshot unchanged
+TC-09.verify.snapshot.manager.PATCH.use_cases.foreign.department_id.before|snapshot
+TC-09.verify.manager.manager.PATCH.use_cases.foreign.department_id.response|42501
+TC-09.verify.snapshot.manager.PATCH.use_cases.foreign.department_id.after|snapshot
+TC-09.verify.manager.manager.PATCH.use_cases.foreign.department_id.persistence|independent snapshot unchanged
+TC-09.verify.snapshot.manager.PATCH.use_cases.mixed.department_id.before|snapshot
+TC-09.verify.manager.manager.PATCH.use_cases.mixed.department_id.response|42501
+TC-09.verify.snapshot.manager.PATCH.use_cases.mixed.department_id.after|snapshot
+TC-09.verify.manager.manager.PATCH.use_cases.mixed.department_id.persistence|independent snapshot unchanged
+TC-09.verify.snapshot.manager.PATCH.use_cases.foreign.ai_tool.before|snapshot
+TC-09.verify.manager.manager.PATCH.use_cases.foreign.ai_tool.response|42501
+TC-09.verify.snapshot.manager.PATCH.use_cases.foreign.ai_tool.after|snapshot
+TC-09.verify.manager.manager.PATCH.use_cases.foreign.ai_tool.persistence|independent snapshot unchanged
+TC-09.verify.snapshot.manager.PATCH.use_cases.mixed.ai_tool.before|snapshot
+TC-09.verify.manager.manager.PATCH.use_cases.mixed.ai_tool.response|42501
+TC-09.verify.snapshot.manager.PATCH.use_cases.mixed.ai_tool.after|snapshot
+TC-09.verify.manager.manager.PATCH.use_cases.mixed.ai_tool.persistence|independent snapshot unchanged
+TC-09.verify.snapshot.manager.PATCH.use_cases.foreign.hours_saved_per_week.before|snapshot
+TC-09.verify.manager.manager.PATCH.use_cases.foreign.hours_saved_per_week.response|42501
+TC-09.verify.snapshot.manager.PATCH.use_cases.foreign.hours_saved_per_week.after|snapshot
+TC-09.verify.manager.manager.PATCH.use_cases.foreign.hours_saved_per_week.persistence|independent snapshot unchanged
+TC-09.verify.snapshot.manager.PATCH.use_cases.mixed.hours_saved_per_week.before|snapshot
+TC-09.verify.manager.manager.PATCH.use_cases.mixed.hours_saved_per_week.response|42501
+TC-09.verify.snapshot.manager.PATCH.use_cases.mixed.hours_saved_per_week.after|snapshot
+TC-09.verify.manager.manager.PATCH.use_cases.mixed.hours_saved_per_week.persistence|independent snapshot unchanged
+TC-09.verify.snapshot.manager.PATCH.use_cases.mixed.comment.before|snapshot
+TC-09.verify.manager.manager.PATCH.use_cases.mixed.comment.response|42501
+TC-09.verify.snapshot.manager.PATCH.use_cases.mixed.comment.after|snapshot
+TC-09.verify.manager.manager.PATCH.use_cases.mixed.comment.persistence|independent snapshot unchanged
+TC-09.verify.snapshot.manager.PATCH.use_cases.transfer.before|snapshot
+TC-09.verify.manager.manager.PATCH.use_cases.transfer.response|42501
+TC-09.verify.snapshot.manager.PATCH.use_cases.transfer.after|snapshot
+TC-09.verify.manager.manager.PATCH.use_cases.transfer.persistence|independent snapshot unchanged
+TC-09.verify.snapshot.manager.DELETE.use_cases.foreign.before|snapshot
+TC-09.verify.manager.manager.DELETE.use_cases.foreign.response|filtered|42501
+TC-09.verify.manager.manager.DELETE.use_cases.foreign.rows|empty array or permitted denial
+TC-09.verify.manager.manager.DELETE.use_cases.foreign.count|zero or permitted denial
+TC-09.verify.snapshot.manager.DELETE.use_cases.foreign.after|snapshot
+TC-09.verify.manager.manager.DELETE.use_cases.foreign.persistence|independent snapshot unchanged
+TC-10.verify.snapshot.manager.POST.use_cases.immutable.0.before|snapshot
+TC-10.verify.manager.manager.POST.use_cases.immutable.0.response|42501
+TC-10.verify.snapshot.manager.POST.use_cases.immutable.0.after|snapshot
+TC-10.verify.manager.manager.POST.use_cases.immutable.0.persistence|independent snapshot unchanged
+TC-10.verify.snapshot.manager.PATCH.use_cases.immutable.0.before|snapshot
+TC-10.verify.manager.manager.PATCH.use_cases.immutable.0.response|42501
+TC-10.verify.snapshot.manager.PATCH.use_cases.immutable.0.after|snapshot
+TC-10.verify.manager.manager.PATCH.use_cases.immutable.0.persistence|independent snapshot unchanged
+TC-07.verify.snapshot.manager.POST.use_cases.immutable.1.before|snapshot
+TC-07.verify.manager.manager.POST.use_cases.immutable.1.response|42501
+TC-07.verify.snapshot.manager.POST.use_cases.immutable.1.after|snapshot
+TC-07.verify.manager.manager.POST.use_cases.immutable.1.persistence|independent snapshot unchanged
+TC-07.verify.snapshot.manager.PATCH.use_cases.immutable.1.before|snapshot
+TC-07.verify.manager.manager.PATCH.use_cases.immutable.1.response|42501
+TC-07.verify.snapshot.manager.PATCH.use_cases.immutable.1.after|snapshot
+TC-07.verify.manager.manager.PATCH.use_cases.immutable.1.persistence|independent snapshot unchanged
+TC-07.verify.snapshot.manager.POST.use_cases.immutable.2.before|snapshot
+TC-07.verify.manager.manager.POST.use_cases.immutable.2.response|42501
+TC-07.verify.snapshot.manager.POST.use_cases.immutable.2.after|snapshot
+TC-07.verify.manager.manager.POST.use_cases.immutable.2.persistence|independent snapshot unchanged
+TC-07.verify.snapshot.manager.PATCH.use_cases.immutable.2.before|snapshot
+TC-07.verify.manager.manager.PATCH.use_cases.immutable.2.response|42501
+TC-07.verify.snapshot.manager.PATCH.use_cases.immutable.2.after|snapshot
+TC-07.verify.manager.manager.PATCH.use_cases.immutable.2.persistence|independent snapshot unchanged
+TC-10.verify.snapshot.manager.POST.use_cases.immutable.3.before|snapshot
+TC-10.verify.manager.manager.POST.use_cases.immutable.3.response|42501
+TC-10.verify.snapshot.manager.POST.use_cases.immutable.3.after|snapshot
+TC-10.verify.manager.manager.POST.use_cases.immutable.3.persistence|independent snapshot unchanged
+TC-10.verify.snapshot.manager.PATCH.use_cases.immutable.3.before|snapshot
+TC-10.verify.manager.manager.PATCH.use_cases.immutable.3.response|42501
+TC-10.verify.snapshot.manager.PATCH.use_cases.immutable.3.after|snapshot
+TC-10.verify.manager.manager.PATCH.use_cases.immutable.3.persistence|independent snapshot unchanged
+TC-10.verify.snapshot.manager.POST.use_cases.immutable.4.before|snapshot
+TC-10.verify.manager.manager.POST.use_cases.immutable.4.response|42501
+TC-10.verify.snapshot.manager.POST.use_cases.immutable.4.after|snapshot
+TC-10.verify.manager.manager.POST.use_cases.immutable.4.persistence|independent snapshot unchanged
+TC-10.verify.snapshot.manager.PATCH.use_cases.immutable.4.before|snapshot
+TC-10.verify.manager.manager.PATCH.use_cases.immutable.4.response|42501
+TC-10.verify.snapshot.manager.PATCH.use_cases.immutable.4.after|snapshot
+TC-10.verify.manager.manager.PATCH.use_cases.immutable.4.persistence|independent snapshot unchanged
+TC-08.verify.snapshot.manager.POST.use_cases.review.0.before|snapshot
+TC-08.verify.manager.manager.POST.use_cases.review.0.response|42501
+TC-08.verify.snapshot.manager.POST.use_cases.review.0.after|snapshot
+TC-08.verify.manager.manager.POST.use_cases.review.0.persistence|independent snapshot unchanged
+TC-08.verify.snapshot.manager.POST.use_cases.review.1.before|snapshot
+TC-08.verify.manager.manager.POST.use_cases.review.1.response|42501
+TC-08.verify.snapshot.manager.POST.use_cases.review.1.after|snapshot
+TC-08.verify.manager.manager.POST.use_cases.review.1.persistence|independent snapshot unchanged
+TC-08.verify.snapshot.manager.POST.use_cases.review.2.before|snapshot
+TC-08.verify.manager.manager.POST.use_cases.review.2.response|42501
+TC-08.verify.snapshot.manager.POST.use_cases.review.2.after|snapshot
+TC-08.verify.manager.manager.POST.use_cases.review.2.persistence|independent snapshot unchanged
+TC-08.verify.snapshot.manager.POST.use_cases.review.3.before|snapshot
+TC-08.verify.manager.manager.POST.use_cases.review.3.response|42501
+TC-08.verify.snapshot.manager.POST.use_cases.review.3.after|snapshot
+TC-08.verify.manager.manager.POST.use_cases.review.3.persistence|independent snapshot unchanged
+TC-08.verify.snapshot.manager.POST.use_cases.upsert.before|snapshot
+TC-08.verify.manager.manager.POST.use_cases.upsert.response|42501
+TC-08.verify.snapshot.manager.POST.use_cases.upsert.after|snapshot
+TC-08.verify.manager.manager.POST.use_cases.upsert.persistence|independent snapshot unchanged
+TC-08.verify.snapshot.manager.PUT.use_cases.replace.before|snapshot
+TC-08.verify.manager.manager.PUT.use_cases.replace.response|42501
+TC-08.verify.snapshot.manager.PUT.use_cases.replace.after|snapshot
+TC-08.verify.manager.manager.PUT.use_cases.replace.persistence|independent snapshot unchanged
+TC-09.verify.manager.update.4.0.PATCH.use_cases|2xx array
+TC-09.verify.manager.update.4.0.PATCH.use_cases.rows|one affected row
+TC-10.verify.manager.update.4.0.timestamp|advances
+TC-09.verify.manager.update.4.0.fields|only requested fields and timestamp change
+TC-09.verify.manager.update.4.0.persist.GET.use_cases|2xx array
+TC-09.verify.manager.update.4.0.persist.GET.use_cases.count|exact content range
+TC-09.verify.manager.update.4.0.persist|exact rows and values
+TC-09.verify.manager.update.4.0.review-visible.GET.use_cases|2xx array
+TC-09.verify.manager.update.4.0.review-visible.GET.use_cases.count|exact content range
+TC-09.verify.manager.update.4.0.review-visible|exact rows and values
+TC-09.verify.manager.update.4.1.PATCH.use_cases|2xx array
+TC-09.verify.manager.update.4.1.PATCH.use_cases.rows|one affected row
+TC-10.verify.manager.update.4.1.timestamp|advances
+TC-09.verify.manager.update.4.1.fields|only requested fields and timestamp change
+TC-09.verify.manager.update.4.1.persist.GET.use_cases|2xx array
+TC-09.verify.manager.update.4.1.persist.GET.use_cases.count|exact content range
+TC-09.verify.manager.update.4.1.persist|exact rows and values
+TC-09.verify.manager.update.4.1.review-visible.GET.use_cases|2xx array
+TC-09.verify.manager.update.4.1.review-visible.GET.use_cases.count|exact content range
+TC-09.verify.manager.update.4.1.review-visible|exact rows and values
+TC-09.verify.manager.update.4.2.PATCH.use_cases|2xx array
+TC-09.verify.manager.update.4.2.PATCH.use_cases.rows|one affected row
+TC-10.verify.manager.update.4.2.timestamp|advances
+TC-09.verify.manager.update.4.2.fields|only requested fields and timestamp change
+TC-09.verify.manager.update.4.2.persist.GET.use_cases|2xx array
+TC-09.verify.manager.update.4.2.persist.GET.use_cases.count|exact content range
+TC-09.verify.manager.update.4.2.persist|exact rows and values
+TC-09.verify.manager.update.4.2.review-visible.GET.use_cases|2xx array
+TC-09.verify.manager.update.4.2.review-visible.GET.use_cases.count|exact content range
+TC-09.verify.manager.update.4.2.review-visible|exact rows and values
+TC-09.verify.manager.update.4.3.PATCH.use_cases|2xx array
+TC-09.verify.manager.update.4.3.PATCH.use_cases.rows|one affected row
+TC-10.verify.manager.update.4.3.timestamp|advances
+TC-09.verify.manager.update.4.3.fields|only requested fields and timestamp change
+TC-09.verify.manager.update.4.3.persist.GET.use_cases|2xx array
+TC-09.verify.manager.update.4.3.persist.GET.use_cases.count|exact content range
+TC-09.verify.manager.update.4.3.persist|exact rows and values
+TC-09.verify.manager.update.4.3.review-visible.GET.use_cases|2xx array
+TC-09.verify.manager.update.4.3.review-visible.GET.use_cases.count|exact content range
+TC-09.verify.manager.update.4.3.review-visible|exact rows and values
+TC-09.verify.snapshot.manager.PATCH.use_cases.invalid-status.2.before|snapshot
+TC-09.verify.manager.manager.PATCH.use_cases.invalid-status.2.response|23514
+TC-09.verify.snapshot.manager.PATCH.use_cases.invalid-status.2.after|snapshot
+TC-09.verify.manager.manager.PATCH.use_cases.invalid-status.2.persistence|independent snapshot unchanged
+TC-09.verify.snapshot.manager.PATCH.use_cases.null-status.2.before|snapshot
+TC-09.verify.manager.manager.PATCH.use_cases.null-status.2.response|23502
+TC-09.verify.snapshot.manager.PATCH.use_cases.null-status.2.after|snapshot
+TC-09.verify.manager.manager.PATCH.use_cases.null-status.2.persistence|independent snapshot unchanged
+TC-09.verify.manager.update.4.edit.PATCH.use_cases|2xx array
+TC-09.verify.manager.update.4.edit.PATCH.use_cases.rows|one affected row
+TC-10.verify.manager.update.4.edit.timestamp|advances
+TC-09.verify.manager.update.4.edit.fields|only requested fields and timestamp change
+TC-09.verify.manager.update.4.edit.persist.GET.use_cases|2xx array
+TC-09.verify.manager.update.4.edit.persist.GET.use_cases.count|exact content range
+TC-09.verify.manager.update.4.edit.persist|exact rows and values
+TC-09.verify.manager.update.4.comment.PATCH.use_cases|2xx array
+TC-09.verify.manager.update.4.comment.PATCH.use_cases.rows|one affected row
+TC-10.verify.manager.update.4.comment.timestamp|advances
+TC-09.verify.manager.update.4.comment.fields|only requested fields and timestamp change
+TC-09.verify.manager.update.4.comment.persist.GET.use_cases|2xx array
+TC-09.verify.manager.update.4.comment.persist.GET.use_cases.count|exact content range
+TC-09.verify.manager.update.4.comment.persist|exact rows and values
+TC-09.verify.manager.update.4.comment.review-visible.GET.use_cases|2xx array
+TC-09.verify.manager.update.4.comment.review-visible.GET.use_cases.count|exact content range
+TC-09.verify.manager.update.4.comment.review-visible|exact rows and values
+TC-09.verify.snapshot.manager.PATCH.use_cases.mixed-owners.before|snapshot
+TC-09.verify.manager.manager.PATCH.use_cases.mixed-owners.response|42501
+TC-09.verify.snapshot.manager.PATCH.use_cases.mixed-owners.after|snapshot
+TC-09.verify.manager.manager.PATCH.use_cases.mixed-owners.persistence|independent snapshot unchanged
+TC-09.verify.manager.filters.0.filtered-list.GET.use_cases|2xx array
+TC-09.verify.manager.filters.0.filtered-list.GET.use_cases.count|exact content range
+TC-09.verify.manager.filters.0.filtered-list|exact rows and values
+TC-09.verify.manager.filters.1.filtered-list.GET.use_cases|2xx array
+TC-09.verify.manager.filters.1.filtered-list.GET.use_cases.count|exact content range
+TC-09.verify.manager.filters.1.filtered-list|exact rows and values
+TC-09.verify.manager.filters.2.filtered-list.GET.use_cases|2xx array
+TC-09.verify.manager.filters.2.filtered-list.GET.use_cases.count|exact content range
+TC-09.verify.manager.filters.2.filtered-list|exact rows and values
+TC-09.verify.manager.filters.3.filtered-list.GET.use_cases|2xx array
+TC-09.verify.manager.filters.3.filtered-list.GET.use_cases.count|exact content range
+TC-09.verify.manager.filters.3.filtered-list|exact rows and values
+TC-06.verify.employee-A.owner-cleanup.0.DELETE.use_cases|2xx array
+TC-06.verify.employee-A.owner-cleanup.0.DELETE.use_cases.rows|one affected row
+TC-06.verify.employee-A.owner-cleanup.0.deleted|exact original row
+TC-06.verify.manager.owner-cleanup.0.absent.GET.use_cases|2xx array
+TC-06.verify.manager.owner-cleanup.0.absent.GET.use_cases.count|exact content range
+TC-06.verify.manager.owner-cleanup.0.absent|exact rows and values
+TC-06.verify.employee-B.owner-cleanup.1.DELETE.use_cases|2xx array
+TC-06.verify.employee-B.owner-cleanup.1.DELETE.use_cases.rows|one affected row
+TC-06.verify.employee-B.owner-cleanup.1.deleted|exact original row
+TC-06.verify.manager.owner-cleanup.1.absent.GET.use_cases|2xx array
+TC-06.verify.manager.owner-cleanup.1.absent.GET.use_cases.count|exact content range
+TC-06.verify.manager.owner-cleanup.1.absent|exact rows and values
+TC-06.verify.employee-A.owner-cleanup.2.DELETE.use_cases|2xx array
+TC-06.verify.employee-A.owner-cleanup.2.DELETE.use_cases.rows|one affected row
+TC-06.verify.employee-A.owner-cleanup.2.deleted|exact original row
+TC-06.verify.manager.owner-cleanup.2.absent.GET.use_cases|2xx array
+TC-06.verify.manager.owner-cleanup.2.absent.GET.use_cases.count|exact content range
+TC-06.verify.manager.owner-cleanup.2.absent|exact rows and values
+TC-06.verify.employee-B.owner-cleanup.3.DELETE.use_cases|2xx array
+TC-06.verify.employee-B.owner-cleanup.3.DELETE.use_cases.rows|one affected row
+TC-06.verify.employee-B.owner-cleanup.3.deleted|exact original row
+TC-06.verify.manager.owner-cleanup.3.absent.GET.use_cases|2xx array
+TC-06.verify.manager.owner-cleanup.3.absent.GET.use_cases.count|exact content range
+TC-06.verify.manager.owner-cleanup.3.absent|exact rows and values
+TC-06.verify.manager.owner-cleanup.4.DELETE.use_cases|2xx array
+TC-06.verify.manager.owner-cleanup.4.DELETE.use_cases.rows|one affected row
+TC-06.verify.manager.owner-cleanup.4.deleted|exact original row
+TC-06.verify.manager.owner-cleanup.4.absent.GET.use_cases|2xx array
+TC-06.verify.manager.owner-cleanup.4.absent.GET.use_cases.count|exact content range
+TC-06.verify.manager.owner-cleanup.4.absent|exact rows and values
+TC-12.verify.manager.final.GET.use_cases|2xx array
+TC-12.verify.manager.final.GET.use_cases.count|exact content range
+TC-12.verify.manager.final.GET.departments|2xx array
+TC-12.verify.manager.final.GET.departments.count|exact content range
+TC-12.verify.employee-A.final.GET.profiles|2xx array
+TC-12.verify.employee-A.final.GET.profiles.count|exact content range
+TC-12.verify.employee-B.final.GET.profiles|2xx array
+TC-12.verify.employee-B.final.GET.profiles.count|exact content range
+TC-12.verify.manager.final.GET.profiles|2xx array
+TC-12.verify.manager.final.GET.profiles.count|exact content range
+TC-12.verify.observer.inventory|baseline restored
+TC-12.verify.employee-A.actor.logout|session ended
+TC-12.verify.employee-B.actor.logout|session ended
+TC-12.verify.manager.actor.logout|session ended
+TC-12.verify.employee-A.observer.logout|session ended
+TC-12.verify.employee-B.observer.logout|session ended
+TC-12.verify.manager.observer.logout|session ended
+TC-12.verify.operator.final.verified|cleanup marker written
+TC-12.verify.operator.coverage.denials|165
+TC-12.verify.operator.coverage.mutations|18
+TC-12.verify.operator.coverage.creations|5
+TC-12.verify.operator.coverage.deletions|5
+TC-12.verify.operator.coverage.filters|4
+TC-12.verify.operator.coverage.schemas|2
+TC-12.verify.operator.coverage.sessions|6
+TC-01.database.operator.runner.github|require runner.github
+TC-01.database.operator.project.local|require project.local
+TC-01.database.operator.gateway.local-key|require gateway.local-key
+TC-01.database.operator.settings.http-ok|require settings.http-ok
+TC-01.database.operator.email.enabled|require email.enabled
+TC-01.database.operator.autoconfirm.enabled|require autoconfirm.enabled
+TC-01.database.operator.signup.enabled|require signup.enabled
+TC-01.database.operator.anonymous.disabled|require anonymous.disabled
+TC-01.database.operator.graphql.denied|require graphql.denied
+TC-01.database.operator.limits.present|require limits.present
+TC-01.database.operator.empty.users-profiles-cases|require empty.users-profiles-cases
+TC-01.database.operator.seeds.exact|require seeds.exact
+TC-01.database.operator.postgres.17|require postgres.17
+TC-01.database.operator.migration.20261213000100|require migration.20261213000100
+TC-01.database.operator.tables.exact|require tables.exact
+TC-01.database.operator.rls.enabled|require rls.enabled
+TC-01.database.operator.columns.18|require columns.18
+TC-01.database.operator.policies.10|require policies.10
+TC-01.database.operator.triggers.exact|require triggers.exact
+TC-01.database.operator.triggers.enabled|require triggers.enabled
+TC-01.database.operator.functions.5|require functions.5
+TC-01.database.operator.function.privileges|require function.privileges
+TC-01.database.operator.roles.restricted|require roles.restricted
+TC-01.database.operator.tables.permissions|require tables.permissions
+TC-01.database.operator.table-grants.4|require table-grants.4
+TC-02.database.operator.cases.empty|require cases.empty
+TC-02.database.operator.rollback.empty|require rollback.empty
+TC-03.database.operator.signup.privileges|require signup.privileges
+TC-03.database.operator.setup.count-11|require setup.count-11
+TC-03.database.operator.probe.exact-count|require probe.exact-count
+TC-03.database.operator.setup.ready|require setup.ready
+TC-03.database.operator.attempts.ordered|require attempts.ordered
+TC-03.database.operator.identity.uuid.0|require identity.uuid
+TC-03.database.operator.identity.uuid.1|require identity.uuid
+TC-03.database.operator.identity.uuid.2|require identity.uuid
+TC-03.database.operator.accounts.exact|require accounts.exact
+TC-03.database.operator.profiles.three|require profiles.three
+TC-03.database.operator.profile.employee.0|require profile.employee
+TC-03.database.operator.profile.employee.1|require profile.employee
+TC-03.database.operator.profile.employee.2|require profile.employee
+TC-04.database.operator.promote.target|require promote.target
+TC-04.database.operator.promotion.exact|require promotion.exact
+TC-04.database.operator.probe.exact-count|require probe.exact-count
+TC-04.database.operator.owner.cleanup-marker|require owner.cleanup-marker
+TC-12.database.operator.cases.empty|require cases.empty
+TC-12.database.operator.accounts.exact|require accounts.exact
+TC-12.database.operator.profiles.exact|require profiles.exact
+TC-12.database.operator.demote.target|require demote.target
+TC-12.database.operator.demotion.exact|require demotion.exact
+TC-12.database.operator.empty.users-profiles-cases|require empty.users-profiles-cases
+TC-12.database.operator.seeds.exact|require seeds.exact
+TC-12.database.operator.sessions.empty|require sessions.empty
+TC-01.database.operator.local.status|successful completion
+TC-01.database.operator.settings.fetch|successful completion
+TC-01.database.operator.graphql.fetch|successful completion
+TC-01.database.operator.auth.inspect|successful completion
+TC-01.database.operator.catalog.query|successful completion
+TC-01.database.operator.grants.INSERT|exact allowed columns
+TC-01.database.operator.grants.UPDATE|exact allowed columns
+TC-02.database.operator.duplicate.departments|23505 for expected primary key
+TC-02.database.operator.duplicate.profiles|23505 for expected primary key
+TC-02.database.operator.duplicate.use_cases|23505 for expected primary key
+TC-03.database.operator.inventory.read|successful completion
+TC-03.database.operator.accounts.read|successful completion
+TC-03.database.operator.profiles.read|successful completion
+TC-03.database.operator.setup.process|exit 0
+TC-04.database.operator.verify.process|exit 0
+TC-12.database.operator.delete.fixtures|successful completion
+TC-12.database.operator.inventory.remove|successful completion
+TC-12.database.operator.compare.evidence|successful completion
+TC-01.gate.operator.isolation|exit 0
+TC-01.gate.operator.migration|exit 0
+TC-01.gate.operator.start|exit 0
+TC-11.gate.operator.install|exit 0
+TC-11.gate.operator.dependencies|exit 0
+TC-11.gate.operator.regression|exit 0
+TC-11.gate.operator.lint|exit 0
+TC-11.gate.operator.typecheck|exit 0
+TC-11.gate.operator.build|exit 0
+TC-11.gate.operator.diagnostics|exit 0
+TC-11.gate.operator.scan.src|no credential patterns
+TC-11.gate.operator.scan.dist|no credential patterns
+TC-11.gate.operator.scan.tests|no credential patterns
+TC-11.gate.operator.scan.docs|no credential patterns
+TC-11.gate.operator.fallback|SPA fallback
+TC-12.gate.operator.teardown|exit 0
+TC-12.gate.operator.compare.catalog|present and identical
+TC-12.gate.operator.compare.rates|present and identical
+TC-12.gate.operator.compare.setup|present and identical
+TC-12.gate.operator.compare.verify|present and identical
+TC-01.database.operator.rpc.wrapper|effective RPC privilege
+TC-01.database.operator.rpc.helper|effective RPC privilege
+TC-01.database.operator.rpc.public|effective RPC privilege
+TC-01.database.operator.rpc.private|effective RPC privilege
+TC-01.database.operator.rpc.invoke|effective RPC privilege
+TC-01.database.operator.rpc.delegate|effective RPC privilege
+TC-01.database.operator.rpc.anon|effective RPC privilege
+TC-01.database.operator.rpc.membership|effective RPC privilege
+TC-01.database.operator.rpc.context|effective RPC privilege
+TC-01.database.operator.rpc.identity|effective RPC privilege
+TC-01.database.operator.rpc.access|effective RPC privilege
+TC-01.database.operator.rpc.restricted|effective RPC privilege
+TC-01.database.operator.rpc.missing|effective RPC privilege
+TC-01.database.operator.rpc.subject|effective RPC privilege
+TC-01.database.operator.rpc.invalid|effective RPC privilege
+TC-08.verify.snapshot.employee-A.POST.rpc/current_user_id.private.before|snapshot
+TC-08.verify.employee-A.employee-A.POST.rpc/current_user_id.private.response|PGRST202
+TC-08.verify.snapshot.employee-A.POST.rpc/current_user_id.private.after|snapshot
+TC-08.verify.employee-A.employee-A.POST.rpc/current_user_id.private.persistence|independent snapshot unchanged
+TC-09.verify.manager.owner-cleanup.2.remaining-authors.GET.rpc/case_authors|2xx array
+TC-09.verify.manager.owner-cleanup.2.remaining-authors.GET.rpc/case_authors.count|exact content range
+TC-09.verify.manager.owner-cleanup.2.remaining-authors|exact rows and values
+TC-01.database.operator.rpc.auth|effective RPC privilege
+TC-01.database.operator.rpc.uid|effective RPC privilege
+TC-01.database.operator.rpc.lookup|effective RPC privilege
+TC-01.database.operator.rpc.profiles|effective RPC privilege
+TC-01.database.operator.rpc.cases|effective RPC privilege
+TC-01.database.operator.rpc.minimal|effective RPC privilege
+TC-01.database.operator.rpc.policies|effective RPC privilege
+TC-03.setup.operator.configuration.token-format|valid isolated configuration
+TC-03.setup.operator.configuration.anonymous-key|valid isolated configuration
+TC-04.verify.operator.configuration.token-format|valid isolated configuration
+TC-04.verify.operator.configuration.anonymous-key|valid isolated configuration
+TC-09.verify.manager.final.removed-authors.GET.rpc/case_authors|2xx array
+TC-09.verify.manager.final.removed-authors.GET.rpc/case_authors.count|exact content range
+TC-09.verify.manager.final.removed-authors|exact rows and values
+TC-07.verify.employee-A.final.employee-authors.GET.rpc/case_authors|2xx array
+TC-07.verify.employee-A.final.employee-authors.GET.rpc/case_authors.count|exact content range
+TC-07.verify.employee-A.final.employee-authors|exact rows and values

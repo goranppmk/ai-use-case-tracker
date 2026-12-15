@@ -60,23 +60,25 @@ Status values:
 
 ## Database and Security
 
-- [ ] Required departments table exists
-- [ ] Required profiles table exists
-- [ ] Required use_cases table exists
-- [ ] Schema is stored in reproducible Supabase migration files
-- [ ] Row Level Security is enabled on every required application table
-- [ ] Employees have isolated CRUD access to their own use cases
-- [ ] Managers can read all use cases
-- [ ] Managers can update status and manager_comment only where permitted
-- [ ] Authenticated users can read departments
-- [ ] Unauthenticated users cannot access protected application data
-- [ ] Manager role assignment is administratively controlled
-- [ ] Employees cannot supply or modify protected fields
-- [ ] Database constraints enforce valid tool, status, role, and non-negative hours values
-- [ ] updated_at is maintained automatically
-- [ ] Security is tested using actual employee and manager authenticated contexts
-- [ ] Direct API testing confirms that cross-user reads fail
-- [ ] Direct API testing confirms that employee status changes fail
+Verified at the database/API layer only. See the [evidence matrix](PHASE_03_TRACEABILITY.md). Application workflows remain open until verified through the UI.
+
+- [x] Required departments table exists
+- [x] Required profiles table exists
+- [x] Required use_cases table exists
+- [x] Schema is stored in reproducible Supabase migration files
+- [x] Row Level Security is enabled on every required application table
+- [x] Employees have isolated CRUD access to their own use cases
+- [x] Managers can read all use cases
+- [x] Managers can update status and manager_comment only where permitted
+- [x] Authenticated users can read departments
+- [x] Unauthenticated users cannot access protected application data
+- [x] Manager role assignment is administratively controlled
+- [x] Employees cannot supply or modify protected fields
+- [x] Database constraints enforce valid tool, status, role, and non-negative hours values
+- [x] updated_at is maintained automatically
+- [x] Security is tested using actual employee and manager authenticated contexts
+- [x] Direct API testing confirms that cross-user reads fail
+- [x] Direct API testing confirms that employee status changes fail
 
 ## Data and UI
 
@@ -91,26 +93,26 @@ Status values:
 - [ ] Success and error messages are displayed
 - [ ] Use case deletion requires confirmation
 - [ ] Manager comments are clearly displayed to employees
-- [ ] A footer link points to the GitHub repository
+- [x] A footer link points to the GitHub repository
 
 ## Repository and Deployment
 
-- [ ] One GitHub repository contains the project
+- [x] One GitHub repository contains the project
 - [ ] main is deployable and protected by pull request workflow
-- [ ] Feature branches follow the feature/<feature-slug> convention
-- [ ] `.env` is excluded by `.gitignore`
-- [ ] `.env.example` is tracked and contains no real values
+- [x] Feature branches follow the feature/<feature-slug> convention
+- [x] `.env` is excluded by `.gitignore`
+- [x] `.env.example` is tracked and contains no real values
 - [ ] The frontend uses only the Supabase anon/publishable key
 - [ ] The service-role key is absent from frontend code, GitHub, Netlify, logs, and public documentation
 - [ ] Netlify is connected to the GitHub repository
 - [ ] Automatic deployment from main is configured
 - [ ] Netlify environment variables are configured
-- [ ] `public/_redirects` contains `/* /index.html 200`
+- [x] `public/_redirects` contains `/* /index.html 200`
 - [ ] Supabase Auth Site URL uses the Netlify URL
-- [ ] Email confirmation is disabled for the demonstration project
+- [x] Email confirmation is disabled for the demonstration project
 - [ ] The live application uses HTTPS
 - [ ] Refreshing protected and public routes does not return a 404
-- [ ] The footer repository link is correct
+- [x] The footer repository link is correct
 
 ## Submission Verification
 
