@@ -24,7 +24,11 @@ stop_stack() (
   [[ -f .started ]] || exit 0
   grep -Fxq "project_id = \"tracker-local-$2\"" supabase/config.toml
   [[ ! -e supabase/.temp/project-ref ]]
-  node_modules/.bin/supabase stop --no-backup >/dev/null 2>&1
+  node_modules/.bin/supabase stop --no-backup >/dev/null 2>&1 || {
+    printf '{"process":"teardown","copy":"%s","exit":%d,"failures":[]}\n' "$2" "$?"
+    event "$2" teardown FAIL
+    exit 1
+  }
   check_absent "$2"
   mv .started .stopped
   event "$2" teardown PASS
@@ -72,14 +76,21 @@ for copy in a b; do
     if [[ $copy == b ]]; then cmp migration.sha "$root/a/migration.sha"; fi
     event "$copy" migration PASS
     stage=install
-    npm ci >/dev/null 2>&1
+    npm ci >/dev/null 2>&1 || { code=$?; printf '{"process":"install","copy":"%s","exit":%d,"failures":[]}\n' "$copy" "$code"; event "$copy" install FAIL; exit 1; }
     [[ $(node_modules/.bin/supabase --version) == 3.6.0 ]]
     event "$copy" install PASS
     stage=verification
-    node "$gate" "$copy" quality
+    if ! node "$gate" "$copy" quality; then
+      touch .failed
+      exit 0
+    fi
     stage=start
     touch .started
-    node_modules/.bin/supabase start >/dev/null 2>&1
+    node_modules/.bin/supabase start >/dev/null 2>&1 || {
+      printf '{"process":"start","copy":"%s","exit":%d,"failures":[]}\n' "$copy" "$?"
+      event "$copy" start FAIL
+      exit 1
+    }
     event "$copy" start PASS
     if ! node tests/database/ci.ts "$copy"; then
       touch .failed
@@ -93,11 +104,18 @@ for copy in a b; do
   stop_stack "$dir" "$copy"
   if [[ -f "$dir/.failed" ]]; then
     failed=1
-    event "$copy" verification FAIL || true
+    printf '{"copy":"%s","event":"verification_failed"}\n' "$copy"
   fi
 done
 if ((failed)); then
-  event both comparison BLOCKED
+  if [[ -s "$root/a/catalog.json" && -s "$root/b/catalog.json" ]]; then
+    if cmp -s "$root/a/catalog.json" "$root/b/catalog.json"; then
+      printf '{"copy":"both","event":"catalog_match"}\n'
+    else
+      printf '{"copy":"both","event":"catalog_mismatch"}\n'
+    fi
+  fi
+  printf '{"copy":"both","event":"comparison_blocked"}\n'
   exit 1
 fi
 cd "$root"

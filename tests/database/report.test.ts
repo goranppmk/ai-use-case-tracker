@@ -1,4 +1,4 @@
-import { Audit,manifest } from './audit.ts'
+import { Audit,manifest,supplementary } from './audit.ts'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
@@ -124,24 +124,27 @@ test('comparison collects independent mismatches and refuses missing evidence',(
 test('actual API runner reports login failure and blocks dependent tests offline',()=>{
   const entry=resolve('tests/database/security.ts')
   mkdirSync('build',{recursive:true})
-  const cwd=mkdtempSync(resolve('build/login-'))
-  const run='a'.repeat(24)
-  try {
-    mkdirSync(resolve(cwd,'supabase'))
-    mkdirSync(resolve(cwd,'.supabase'))
-    writeFileSync(resolve(cwd,'supabase/config.toml'),readFileSync('supabase/config.toml','utf8')
-      .replace('tracker-local-b','tracker-local-a').replace('54421','54321'))
-    writeFileSync(resolve(cwd,'.supabase/run-'+run+'.log'),'ready\n')
-    const preload=`globalThis.fetch=async()=>Response.json({error_code:'invalid_credentials',msg:'PRIVATE_SENTINEL'},{status:400})`
-    const result=spawnSync(process.execPath,['--import','data:text/javascript,'+encodeURIComponent(preload),entry,'verify'],{
-      cwd,encoding:'utf8',env:{DB_TEST_URL:'http://127.0.0.1:54321',DB_TEST_KEY:'sb_publishable_synthetic',
-        DB_TEST_RUN:run,DB_TEST_SECRET:'b'.repeat(64)}})
-    assert.equal(result.status,1)
-    assert(!result.stderr.includes(secret))
-    const records=result.stderr.trim().split('\n').filter(line=>line.startsWith('{')).map(line=>JSON.parse(line))
-    assert(records.some(r=>r.status==='FAIL' && r.operation==='actor.0.login' && r.http===400 && r.code==='invalid_credentials'))
-    assert(records.some(r=>r.status==='BLOCKED' && r.test==='TC-06'))
-  } finally { rmSync(cwd,{recursive:true}) }
+  for(const [id,port] of [['a','54321'],['b','54421']]) {
+    const cwd=mkdtempSync(resolve('build/login-'+id+'-'))
+    const run=id.repeat(24)
+    try {
+      mkdirSync(resolve(cwd,'supabase'))
+      mkdirSync(resolve(cwd,'.supabase'))
+      writeFileSync(resolve(cwd,'supabase/config.toml'),'project_id = "tracker-local-'+id+'"\n[api]\nenabled = true\nport = '+port+'\n')
+      writeFileSync(resolve(cwd,'.supabase/run-'+run+'.log'),'ready\n')
+      const preload=`globalThis.fetch=async()=>Response.json({error_code:'invalid_credentials',msg:'PRIVATE_SENTINEL'},{status:400})`
+      const result=spawnSync(process.execPath,['--import','data:text/javascript,'+encodeURIComponent(preload),entry,'verify'],{
+        cwd,encoding:'utf8',env:{DB_TEST_URL:'http://127.0.0.1:'+port,DB_TEST_KEY:'eyJ0.'+Buffer.from('{"role":"anon"}').toString('base64url')+'.test',
+          DB_TEST_RUN:run,DB_TEST_SECRET:'b'.repeat(64)}})
+      assert.equal(result.status,1)
+      assert(!result.stderr.includes(secret))
+      const records=result.stderr.trim().split('\n').filter(line=>line.startsWith('{')).map(line=>JSON.parse(line))
+      assert(records.every(r=>r.environment===id.toUpperCase()))
+      assert.equal(records.filter(r=>r.status==='PASS' && ['configuration.token-format','configuration.anonymous-key'].includes(r.operation)).length,2)
+      assert(records.some(r=>r.status==='FAIL' && r.operation==='actor.0.login' && r.http===400 && r.code==='invalid_credentials'))
+      assert(records.some(r=>r.status==='BLOCKED' && r.test==='TC-06'))
+    } finally { rmSync(cwd,{recursive:true}) }
+  }
 })
 
 // Synthetic transport only. Never injected into CI security verification.
@@ -312,7 +315,7 @@ test('manifest requires every unique start and result per environment even at eq
   for(const mode of ['complete','duplicate','missing','no-start','blocked']) {
     const audit=new Audit()
     const plan=[...audit.pending]
-    assert.equal(plan.length,8516)
+    assert.equal(plan.length,8566)
     for(const [i,item] of plan.entries()) {
       if(mode==='missing' && !i) continue
       const [key,expected]=mode==='duplicate' && i===1?plan[0]:item
@@ -324,4 +327,16 @@ test('manifest requires every unique start and result per environment even at eq
     }
     assert.equal(audit.complete(),mode==='complete')
   }
+})
+
+test('events cannot replace assertions or disclose untrusted output',()=>{
+  const audit=new Audit()
+  const size=audit.pending.size
+  const event={copy:'b',process:'diagnostics',exit:1,failures:['node-12'],raw:secret}
+  assert.deepEqual(supplementary(event),{copy:'b',event:'diagnostics',exit:1,failures:['node-12-safe-promotion']})
+  assert.equal(supplementary({...event,failures:[secret]}),undefined)
+  assert.equal(supplementary({...event,assertion:'TC-11.gate.operator.diagnostics'}),undefined)
+  assert.equal(audit.accept(event),false)
+  assert.equal(audit.pending.size,size)
+  assert(!audit.complete())
 })

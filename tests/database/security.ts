@@ -48,10 +48,12 @@ function validate() {
   report.finish()
   check('project','valid isolated configuration',()=>assert(config.includes('project_id = "tracker-local-' + (url.endsWith('321') ? 'a' : 'b') + '"')))
   check('port','valid isolated configuration',()=>assert(config.includes('[api]\nenabled = true\nport = ' + new URL(url).port + '\n')))
-  if (!/^sb_publishable_[\w-]+$/.test(key)) {
-    check('token-format','valid isolated configuration',()=>assert(/^[\w-]+\.[\w-]+\.[\w-]+$/.test(key)))
-    check('anonymous-key','valid isolated configuration',()=>assert.equal(JSON.parse(Buffer.from(key.split('.')[1], 'base64url').toString()).role, 'anon'))
-  }
+  const publishable = /^sb_publishable_[\w-]+$/.test(key)
+  check('token-format','valid isolated configuration',()=>assert(publishable || /^[\w-]+\.[\w-]+\.[\w-]+$/.test(key)))
+  check('anonymous-key','valid isolated configuration',()=>{
+    if (publishable) assert(key.startsWith('sb_publishable_'))
+    else assert.equal(JSON.parse(Buffer.from(key.split('.')[1], 'base64url').toString()).role,'anon')
+  })
   check('inventory','valid isolated configuration',()=>assert.equal(existsSync(inventory), stage === 'verify'))
 }
 
@@ -67,6 +69,11 @@ async function limited(input: RequestInfo | URL, init?: RequestInit) {
   if (!response.ok) {
     const data = await response.clone().json().catch(()=>null)
     report.observe(response.status, data?.error_code ?? data?.code)
+    if(data?.code==='42501' && String(input).includes('/rpc/case_authors') && env.DB_REPORT_FD==='3') {
+      const denied=['schema auth','schema public','schema tracker_private','function uid',
+        'function case_authors','table profiles','table use_cases'].find(x=>data.message==='permission denied for '+x)
+      writeSync(3,JSON.stringify({copy:report.env.toLowerCase(),denied:denied??'unknown'})+'\n')
+    }
   }
   if (stage === 'setup') await trace.observe(response)
   if (response.status === 429) {
@@ -475,6 +482,11 @@ async function verify() {
   }
   tc=12
   scope='final'
+  tc=9
+  await expectRows(m.token,'rpc/case_authors',[],'removed-authors',true)
+  tc=7
+  await expectRows(a.token,'rpc/case_authors',[],'employee-authors',true)
+  tc=12
   const final=await snapshot()
   report.check(12,'observer','inventory','baseline restored',()=>assert.deepEqual(final,initial),'confirmed')
   for (const u of [...users,...observers]) {

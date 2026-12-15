@@ -1,8 +1,12 @@
 # Project Status
 
-## Current status on 2026-12-14
+## Current status on 2026-12-15
 
-Phase 03 Step 5 remains open on feature/database-foundation-and-security at c2740eb. The second run failed during real API verification in A. B never started. The approval variable and A stack were removed. The owner authorized local diagnostic changes only. The uncommitted candidate passed 29 diagnostic tests and five application tests. No new run or hosted work. See [results and quota ledger](TEST_REPORT.md). Await owner review before any commit, push or third controlled execution.
+Step 5 remains open. The owner authorized one fourth controlled feature push, SHA variable management and verification subject to preflight. No permission changes without evidence. See [verification ledger](TEST_REPORT.md). No Step 6 or retry.
+
+## Previous status on 2026-12-14
+
+Phase 03 Step 5 remains blocked on feature/database-foundation-and-security at 7d7df1f. The owner approved one third controlled run. Run 49404361121 failed. Seven author RPC reads returned 403 in A. A cleanup passed. B failed its diagnostic subprocess before database startup. The SHA variable was removed. See [results and quota ledger](TEST_REPORT.md). No retry, correction, Step 6, merge or Phase 04. Await explicit owner approval.
 
 ### Previous investigation
 

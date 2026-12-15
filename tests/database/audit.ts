@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { createInterface } from 'node:readline'
 import { Report } from './report.ts'
@@ -23,7 +24,7 @@ export function manifest() {
       }
     }
   }
-  if(entries.size!==4260) throw Error('incomplete manifest')
+  if(entries.size!==4285) throw Error('incomplete manifest')
   return entries
 }
 
@@ -41,7 +42,8 @@ export class Audit {
   accept(r:Record<string,unknown>) {
     const key=r.environment+':'+String(r.assertion)
     const expected=this.pending.get(key)
-    if(!expected || expected!==r.expected || [r.test,r.stream,r.role,r.operation].join('.')!==r.assertion ||
+    if(typeof r.environment!=='string' || typeof r.assertion!=='string' || typeof r.status!=='string' ||
+       ![r.test,r.stream,r.role,r.operation].every(x=>typeof x==='string') || !expected || expected!==r.expected || [r.test,r.stream,r.role,r.operation].join('.')!==r.assertion ||
        !['START','PASS','FAIL'].includes(String(r.status))) {
       this.failed=true
       return false
@@ -59,6 +61,30 @@ export class Audit {
   complete() { return !this.failed && this.pending.size===0 && this.started.size===0 }
 }
 
+// TAP ordinals in diagnostics.test.ts then report.test.ts, followed by Vitest in App.test.tsx.
+const nodeTests=['configuration','auth-code','wire-code','rate-limit','identity','sqlstate','counts','redaction',
+  ...['catalog','constraint','registration','promotion','anonymous','owner','isolation','review-fields',
+    'authors','timestamps','regression','cleanup'].map(stage=>'safe-'+stage),
+  'continuation','missing','descriptor','bad-input','non-ci','comparison','login-ab','traversal','signup','manifest','events']
+const appTests=['home','footer-home','footer-missing','return-missing','return-encoded']
+export function supplementary(r:Record<string,unknown>) {
+  if(r.assertion!==undefined || !['a','b','both'].includes(String(r.copy)) || typeof r.copy!=='string') return
+  if(typeof r.denied==='string' && ['schema auth','schema public','schema tracker_private','function uid',
+    'function case_authors','table profiles','table use_cases','unknown'].includes(r.denied))
+    return {copy:r.copy,event:'rpc_denial',object:r.denied}
+  if(r.cleanup==='stack_removed' || r.cleanup==='fixture_reconciliation_unconfirmed')
+    return {copy:r.copy,event:r.cleanup}
+  if(r.event==='catalog_match' || r.event==='catalog_mismatch' || r.event==='verification_failed' || r.event==='comparison_blocked') return {copy:r.copy,event:r.event}
+  if(typeof r.process==='string' && ['install','dependencies','regression','lint','typecheck','build','diagnostics','probe','docker','supabase','start','teardown'].includes(r.process)
+    && (r.exit===null || Number.isInteger(r.exit) && Number(r.exit)>=0 && Number(r.exit)<=255)
+    && Array.isArray(r.failures) && r.failures.every(x=>typeof x==='string' && /^(node-\d{1,4}|vitest-\d{1,4}|report-invalid)$/.test(x)))
+    return {copy:r.copy,event:r.process,exit:r.exit,failures:r.failures.map((id:string)=>{
+      const [suite,n]=id.split('-')
+      const name=(suite==='node'?nodeTests:appTests)[Number(n)-1]
+      return name?id+'-'+name:id
+    })}
+}
+
 async function main() {
   const audit=new Audit()
   const safe=new Report('both',()=>{})
@@ -70,12 +96,21 @@ async function main() {
   const reasons=['unexpected response','unexpected status','assertion mismatch','rate limit','subprocess failed',
     'invalid response','timeout','unexpected exception','duplicate assertion']
   for await(const line of createInterface({input:process.stdin,crlfDelay:Infinity})) {
-    if(!line.startsWith('{')) continue
+    if(!line.trimStart().startsWith('{')) {
+      if(line.trim()) console.log('AUDIT non-record',createHash('sha256').update(line).digest('hex').slice(0,16))
+      continue
+    }
     try {
       const r=JSON.parse(line)
-      if(!r.assertion && r.cleanup) continue
+      const extra=supplementary(r)
+      if(extra) {
+        console.log('EVENT',JSON.stringify(extra))
+        if(!['stack_removed','rpc_denial'].includes(extra.event)) audit.failed=true
+        continue
+      }
       if(!audit.accept(r)) {
-        if(r.status!=='BLOCKED') console.log('AUDIT rejected unexpected or duplicate record')
+        const fingerprint=createHash('sha256').update(String(r.assertion)).digest('hex').slice(0,16)
+        console.log('AUDIT',r.status==='BLOCKED'?'dependency':'invalid or duplicate',fingerprint)
         continue
       }
       if(r.status==='START') continue

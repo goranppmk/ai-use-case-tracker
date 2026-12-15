@@ -37,6 +37,7 @@ function command(bin: string, args: string[], input = '', env = process.env) {
     }
   }
   if (result.status !== 0 || result.error) {
+    console.error(JSON.stringify({process:probe?'probe':bin==='docker'?'docker':'supabase',copy,exit:result.status,failures:[]}))
     if (!probe) report.observe(null,result.stderr?.match(/^ERROR:\s+([A-Z0-9]{5}):/m)?.[1])
     throw new ProcessFailure()
   }
@@ -143,6 +144,7 @@ async function main() {
   report.start(tc,'operator','catalog.query','successful completion')
   const catalog = rows(file('tests/database/catalog.sql').trim().replace(/;$/, ''))
   complete()
+  writeFileSync('catalog.json',JSON.stringify({catalog,rates}),{flag:'wx',mode:0o600})
   const entries: {section:string, item:string, detail:string}[] = JSON.parse(catalog)
   const section = (name: string) => entries.filter(e => e.section === name)
   report.inspect(tc,'tables.exact','require tables.exact',()=>assert.deepEqual(section('object').map(e => e.item), ['departments','profiles','use_cases']))
@@ -256,6 +258,27 @@ async function main() {
   report.start(tc,'operator','promotion.exact','require promotion.exact','pending')
   assert.deepEqual(JSON.parse(rows(profiles)), promoted)
   complete()
+  const permissions = {
+    "wrapper": "not prosecdef and proowner='postgres'::regrole and proconfig @> array['search_path=\"\"'] from pg_proc where oid='public.case_authors()'::regprocedure",
+    "helper": "prosecdef and proowner='tracker_lookup'::regrole and proconfig @> array['search_path=\"\"'] from pg_proc where oid='tracker_private.case_authors()'::regprocedure",
+    "public": "has_schema_privilege('authenticated','public','usage')",
+    "private": "has_schema_privilege('authenticated','tracker_private','usage')",
+    "invoke": "has_function_privilege('authenticated','public.case_authors()','execute')",
+    "delegate": "has_function_privilege('authenticated','tracker_private.case_authors()','execute')",
+    "anon": "not has_function_privilege('anon','public.case_authors()','execute') and not has_function_privilege('anon','tracker_private.case_authors()','execute')",
+    "membership": "not pg_has_role('authenticated','tracker_lookup','member') and not pg_has_role('anon','tracker_lookup','member') and not pg_has_role('tracker_lookup','authenticated','usage')",
+    "auth": "has_schema_privilege('tracker_lookup','auth','usage')",
+    "uid": "has_function_privilege('tracker_lookup','auth.uid()','execute')",
+    "lookup": "has_schema_privilege('tracker_lookup','public','usage')",
+    "profiles": "has_column_privilege('tracker_lookup','public.profiles','id','select') and has_column_privilege('tracker_lookup','public.profiles','full_name','select') and has_column_privilege('tracker_lookup','public.profiles','role','select')",
+    "cases": "has_column_privilege('tracker_lookup','public.use_cases','user_id','select')",
+    "minimal": "not has_table_privilege('tracker_lookup','public.profiles','select') and not has_table_privilege('tracker_lookup','public.use_cases','select')",
+    "policies": "count(*)=2 from pg_policies where schemaname='public' and (tablename,policyname) in (('profiles','lookup_profiles'),('use_cases','lookup_cases')) and cmd='SELECT' and 'tracker_lookup'=any(roles) and qual='true' and permissive='PERMISSIVE'"
+  }
+  // Keep collecting independent API and cleanup evidence on a lookup defect.
+  const flags = sql(Object.values(permissions).map(expr=>'select '+expr+';').join('\n')).split(/\r?\n/)
+  Object.keys(permissions).forEach((name,i)=>report.inspect(1,'rpc.'+name,'effective RPC privilege',
+    ()=>assert.equal(flags[i],'t')))
   phase = 'real API verification'
   let verify=''
   try { verify=probe('verify') }

@@ -9,17 +9,33 @@ const report=new Report(copy)
 report.stream='gate'
 const file=(path:string)=>readFileSync(path,'utf8')
 const quality = [
-  ['dependencies','ls'], ['regression','test'], ['lint','run','lint'],
+  ['dependencies','ls'], ['regression','test','--','--reporter=json','--outputFile=build/regression-'+copy+'.json'], ['lint','run','lint'],
   ['typecheck','run','typecheck'], ['build','run','build'],
-  ['diagnostics','--test','tests/database/diagnostics.test.ts','tests/database/report.test.ts'],
+  ['diagnostics','--test','--test-reporter=tap','tests/database/diagnostics.test.ts','tests/database/report.test.ts'],
 ]
 function verifyQuality() {
   for (const [label,...args] of quality) {
     report.start(11,'operator',label,'exit 0')
     const windowsNpm=process.platform==='win32' && label!=='diagnostics'
     if(windowsNpm) args.unshift(join(dirname(process.execPath),'node_modules/npm/bin/npm-cli.js'))
-    const result=spawnSync(windowsNpm || label==='diagnostics'?process.execPath:'npm',args,{stdio:'ignore'})
-    if(result.error || result.status!==0) report.fail(new ProcessFailure())
+    const result=spawnSync(windowsNpm || label==='diagnostics'?process.execPath:'npm',args,{
+      encoding:'utf8',maxBuffer:16*1024*1024,stdio:'pipe'})
+    if(result.error || result.status!==0) {
+      const failures:string[]=[]
+      if(label==='diagnostics') {
+        for(const match of (result.stdout??'').matchAll(/^not ok (\d{1,4}) - /gm)) failures.push('node-'+match[1])
+      }
+      if(label==='regression') {
+        try {
+          const data=JSON.parse(file('build/regression-'+copy+'.json'))
+          for(const suite of data.testResults) suite.assertionResults.forEach((r:{status:string},i:number)=>{
+            if(r.status==='failed') failures.push('vitest-'+(i+1))
+          })
+        } catch { failures.push('report-invalid') }
+      }
+      console.error(JSON.stringify({process:label,copy,exit:result.status,failures}))
+      report.fail(new ProcessFailure())
+    }
     else report.finish()
   }
   for (const dir of ['src','dist','tests','docs']) {

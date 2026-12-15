@@ -43,7 +43,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '26.15.0'
-      - name: Verify isolated A and B with per-assertion diagnostics
+      - name: Verify isolated A and B with RPC privilege and subprocess diagnostics
         run: |
           budget=$(( DEADLINE - $(date +%s) ))
           test "$budget" -gt 0

@@ -1,5 +1,44 @@
 # Phase 03 verification report
 
+## Fourth controlled verification preparation, 2026-12-15
+
+The previous local delta was the third-run report and status only. No outstanding workflow diff existed at 7d7df1f. The new workflow label enables the approved filtered push. The migration is unchanged. No local PostgreSQL or Docker executable was available. SQL grants alone cannot prove effective access. Fifteen catalog checks per copy cover invoker and definer ownership and paths, client execution, schema usage, membership, lookup column grants, table limits, policies and auth.uid(). Only fixed denial categories are published. Existing anonymous, forged argument, private schema, employee and distinct manager checks remain. Both roles must also see no authors after owner cleanup.
+
+The twelve historical extra records fit two JWT checks in each of setup and verify (eight start/result records) and two shell failure pairs (four records). Historical IDs were lost. Both key formats now require both checks. Shell failure notices are separate events. The manifest requires 4,281 unique results per copy and four shared results. Failing runs may compare catalog and rates independently without certifying complete equivalence.
+
+The previous B exit cannot be attributed to a specific test. The login fixture formerly copied and partially rewrote the working configuration. It now creates independent A and B directories, ports, inventories and run IDs. No shared state is required. Quality subprocesses capture bounded output, report validated exit status and test ordinals, and suppress arbitrary messages. The third-run ledger reserves six minutes. Owner-confirmed GitHub Free capacity of $12 and no payment method cover 51 cumulative standard Linux minutes at $0.006 ($0.306 maximum included consumption). No uploads, paid services or retries.
+
+Local verification used node --test tests/database/*.test.ts (31 passed), npm test (5 passed), npm run build, npm run lint, npm run typecheck, node tests/database/gate.ts a quality and b quality, build/phase03-lint/actionlint.exe, Git Bash -n tests/database/ci.sh, git diff --check and a PowerShell credential pattern scan of all tracked files and dist. Both owner repositories had zero pending runs. The project had one workflow, no hooks, no variables and no Pages site. Remote main and feature matched their local heads.
+
+## Third controlled execution, 2026-12-14
+
+[Run 49404361121](https://github.com/goranppmk/ai-use-case-tracker/actions/runs/49404361121), job 152062433678, attempt 1, revision 7d7df1f39a3354a4ebb743404b975b6e14ea26d6 failed. The exact-SHA feature push created one run. No retry. The variable was removed after startup and the empty list was verified again after completion. Remote main remained c262180dbd4b32e7e833eb63943596641a848660.
+
+The downloaded log matched all 8,516 unique environment and assertion keys. Of these 4,254 executed, 4,245 passed and nine failed. Another 4,262 were blocked and zero were classified NOT RUN. These are individual mandatory checks including observer reads and process gates. They are not counts of unique business cases. The local ignored build directory contains verification-49404361121.html and results-49404361121.jsonl. Each RESULT line in the run log carries the same assertion ID.
+
+| Test | A pass | A fail | A blocked | B pass | B fail | B blocked | Shared blocked |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| TC-01 | 35 | 0 | 0 | 2 | 0 | 33 | 0 |
+| TC-02 | 401 | 0 | 0 | 0 | 0 | 401 | 0 |
+| TC-03 | 94 | 0 | 0 | 0 | 0 | 94 | 0 |
+| TC-04 | 510 | 1 | 1 | 0 | 0 | 512 | 0 |
+| TC-05 | 568 | 3 | 6 | 0 | 0 | 577 | 0 |
+| TC-06 | 82 | 0 | 0 | 0 | 0 | 82 | 0 |
+| TC-07 | 516 | 2 | 4 | 0 | 0 | 522 | 0 |
+| TC-08 | 950 | 0 | 0 | 0 | 0 | 950 | 0 |
+| TC-09 | 604 | 2 | 4 | 0 | 0 | 610 | 0 |
+| TC-10 | 424 | 0 | 0 | 0 | 0 | 424 | 0 |
+| TC-11 | 12 | 0 | 0 | 11 | 1 | 0 | 0 |
+| TC-12 | 36 | 0 | 1 | 0 | 0 | 37 | 4 |
+
+All seven failed GET rpc/case_authors assertions expected a 2xx array and received HTTP 403, SQLSTATE 42501. Persistence was not applicable. TC-05 visibility.0/1/2.no-authors covered both employees and the manager before case creation. TC-07 isolation.0/1.hidden-authors covered the two employees after creation. TC-09 create.ChatGPT.single-author and create.Other.all-authors covered manager reads. The exact denied database object is unknown. Their count and row checks were blocked. TC-04.database.operator.verify.process failed its exit-zero contract and blocked the wrapper count check. All 164 independent denial snapshots showed unchanged state. The verified cleanup marker, administrative demotion, fixture removal, zero sessions, unchanged seeds and A stack removal passed. Comparison evidence was withheld.
+
+B passed isolation, migration file comparison and the application regression, lint, type and build checks. TC-11.gate.operator.diagnostics failed its exit-zero contract. The quality helper discarded its subprocess streams, so the inner diagnostic and precise exit code are unknown. Supabase B never started. All four shared comparisons were blocked. The always-run cleanup step passed.
+
+There were 12 additional audit rejections outside the mandatory result set. Four followed each configuration port check and two followed each of A teardown and B fallback. This is consistent with two conditional anonymous-key checks in each probe and two verification failure events, each emitting a start and finish. The audit discarded their identifiers, so attribution is inferential. They cannot be counted as successful or as 12 additional failed assertions.
+
+The runner job lasted 116 seconds (22:04:42 to 22:06:38 UTC). Reserve two included Linux minutes, six cumulative across three runs. No uploaded artifacts. No additional cost under the owner-confirmed free allowance and no-payment configuration. This is a conservative estimate. Verified with gh run list --commit, gh run view 49404361121 --log, job and artifact metadata, gh variable list and git ls-remote. No post-run code changes or reruns. Step 6 is blocked.
+
 ## Third execution preflight
 
 The owner approved one controlled feature push and run. The earlier gate checked counts and test groups but assigned sequential IDs. Stable IDs now include scenario, stream, role and operation. The reviewed list in tests/database/assertions.txt expands each observer snapshot into ten checks. It requires 4,256 IDs per copy and four shared comparisons. The independent audit requires a unique start and a matching terminal result with the expected contract. Any missing, repeated, interrupted or unsuccessful mandatory record fails verification. A private temporary stream is filtered before publication and removed on shell exit.

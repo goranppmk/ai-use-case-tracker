@@ -1252,3 +1252,28 @@ TC-12.gate.operator.compare.catalog|present and identical
 TC-12.gate.operator.compare.rates|present and identical
 TC-12.gate.operator.compare.setup|present and identical
 TC-12.gate.operator.compare.verify|present and identical
+TC-01.database.operator.rpc.wrapper|effective RPC privilege
+TC-01.database.operator.rpc.helper|effective RPC privilege
+TC-01.database.operator.rpc.public|effective RPC privilege
+TC-01.database.operator.rpc.private|effective RPC privilege
+TC-01.database.operator.rpc.invoke|effective RPC privilege
+TC-01.database.operator.rpc.delegate|effective RPC privilege
+TC-01.database.operator.rpc.anon|effective RPC privilege
+TC-01.database.operator.rpc.membership|effective RPC privilege
+TC-01.database.operator.rpc.auth|effective RPC privilege
+TC-01.database.operator.rpc.uid|effective RPC privilege
+TC-01.database.operator.rpc.lookup|effective RPC privilege
+TC-01.database.operator.rpc.profiles|effective RPC privilege
+TC-01.database.operator.rpc.cases|effective RPC privilege
+TC-01.database.operator.rpc.minimal|effective RPC privilege
+TC-01.database.operator.rpc.policies|effective RPC privilege
+TC-03.setup.operator.configuration.token-format|valid isolated configuration
+TC-03.setup.operator.configuration.anonymous-key|valid isolated configuration
+TC-04.verify.operator.configuration.token-format|valid isolated configuration
+TC-04.verify.operator.configuration.anonymous-key|valid isolated configuration
+TC-09.verify.manager.final.removed-authors.GET.rpc/case_authors|2xx array
+TC-09.verify.manager.final.removed-authors.GET.rpc/case_authors.count|exact content range
+TC-09.verify.manager.final.removed-authors|exact rows and values
+TC-07.verify.employee-A.final.employee-authors.GET.rpc/case_authors|2xx array
+TC-07.verify.employee-A.final.employee-authors.GET.rpc/case_authors.count|exact content range
+TC-07.verify.employee-A.final.employee-authors|exact rows and values
