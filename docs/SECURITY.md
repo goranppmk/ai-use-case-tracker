@@ -1,6 +1,24 @@
 # Database security and local verification
 
-The foundation is deployed and verified. For local mutation tests follow the isolation procedure below. Use only dedicated disposable local environments. The frontend does not connect to Supabase.
+## PR #3 local corrections | 2026-12-15
+
+Failed session reads and tag failures discard access while preserving the last correlation hash. Logout records that hash before attempting another read. Without a target it records the non-secret sentinel `unknown`, never a token. No later session can match that sentinel. Reload and other same-origin tabs must honor the block while storage works. A changed or unidentified active session requires owner assistance. Resolve the original session independently, then reload. Only verified local absence enables deliberate Return to login. That action does not prove remote revocation. A known matching session permits deliberate retry with the existing SDK and outgoing token checks.
+
+The SDK error drops response headers. Read Retry-After on password login and signup 429 responses before SDK conversion. Share a non-secret deadline across forms through origin storage and recheck before submission. The advisory timer depends on the device clock and readable headers. Without storage only the in-memory timer survives. Missing, inaccessible or invalid values give no estimated delay. Server rate limiting remains authoritative.
+
+The foundation is deployed and verified. For local mutation tests follow the isolation procedure below. Use only dedicated disposable local environments. Phase 04 connects only when the public pair passes the build and browser gates.
+
+## Phase 04 authentication boundary
+
+Use only VITE_SUPABASE_URL (exactly https://ljeazwtczjdmlegroeha.supabase.co) and VITE_SUPABASE_ANON_KEY (approved public key). Both template values remain blank. SDK callback events schedule work outside the callback. The current role comes from a server-verified identity and one matching protected profile.
+
+The owner-provided Email settings screen showed a minimum of six characters, no additional character class selected, leaked-password prevention off (Pro feature) and current-password-on-update off. CLI separately confirmed six and reported null for character requirements. Dashboard evidence resolves that ambiguity. Email signup is enabled with automatic confirmation. Registration preserves password characters and applies the six-character minimum. Login does not impose the signup minimum. Password updates and other providers are outside scope.
+
+The exact approved HTTPS origin and SHA-256 fingerprints of the public publishable and legacy anon keys are pinned in src/auth/config.ts. Key rotation needs review. Do not put privileged values in Vite. The client rejects redirects, uses SDK persistence and renewal and never derives role from submitted metadata. Protected pages require getUser and exactly one matching self profile. Recheck on navigation, visibility return, renewal and observed identity changes. Between checks labels may lag a role edit. Database permissions remain authoritative.
+
+Local-scope logout leaves independent sessions alone. A non-secret hash of the session identifier guards pending logout across reloads. Verify local absence and successful revocation response separately. Existing access tokens may last until expiry. If the SDK discarded the local session before a network failure, fresh login requires explicit user action and does not prove remote revocation. A mismatched session stays blocked for owner reconciliation. Web Locks coordinate cooperating tabs when supported. A document reload releases a stalled UI mutation after the deadline. Reconcile uncertain signup before another attempt.
+
+Browser storage must work. Blocking, manually clearing or compromising storage can prevent durable recovery. The application hides protected views on storage failure and cannot guarantee a persistent marker when writes are unavailable. Never rely on browser state to enforce database security.
 
 ## Access model
 

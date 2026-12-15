@@ -1,3 +1,37 @@
+# Hosted verification
+
+## Phase 04 Step 6 | Accepted real hosted evidence, 2026-12-15
+
+The owner accepted the controlled verification. The [protocol](../tests/auth/hosted.md) records scope. Its authorization has been consumed. No rerun is implied. The application used the public publishable key and real Supabase sessions in isolated Chrome contexts against ljeazwtczjdmlegroeha. Administrative reads and cleanup used separate CLI operations. The browser harness checked the destination, public key, user token role and permitted endpoints. No administrator credential was used for ordinary requests. This was a local application preview connected to hosted Supabase, before Netlify deployment.
+
+| Group | Observed outcome |
+|---|---|
+| TC-03 | PASS. A in Production and B in Quality each registered through the UI (200), immediately reached the account page and had exactly one matching employee profile. After each attempt independent reads compared IDs, email digests, names, departments, roles, creation times and counts. Duplicate 422 and invalid metadata 500 left the two accounts and profiles unchanged with no orphans. |
+| TC-05 | PASS. Incorrect password and unknown email both returned 400 with identical safe feedback. A and B password logins returned 200. Four of six password attempts and all four registration submissions used. |
+| TC-06 | PASS. Signed-out redirect, direct navigation, Back/Forward, reload and sibling-tab logout worked. A second independent session survived local logout. B's original session also survived logout of the fresh manager session. |
+| TC-08 | PASS. Both employees reached /account and were denied /manager. Owner promoted only B in Dashboard. Independent profile reads verified the change. B's restored session and fresh login admitted both routes. A remained restricted. Owner demoted B manually. Its restored session lost manager access on recheck without another login and retained /account. |
+| TC-12 | PASS. The two remaining sessions signed out. Only the inventoried accounts were removed. No residual users, profiles, sessions, active refresh tokens or cases. All five department UUID/name pairs remained unchanged. Encrypted temporary inventory, operator scripts for live work and hosted preview artifacts were removed. |
+
+Five applicable groups passed, zero failed, blocked or unrun. Seven other groups were local or simulated. The prior Phase 03 results are distinct.
+
+### Resolved operational issues
+
+1. A separate public Auth request submitted blank name metadata. HTTP 500 wording differed from the harness expectation. Testing stopped. Auth and PostgreSQL events confirmed the profile name constraint. Independent persistent reads confirmed rejection without additional records. No replay. The Step 7 frontend HTTP 500 test is local.
+2. The first guarded cleanup command lacked CLI confirmation. A separate read confirmed both employees still existed and no sessions remained. After explicit CLI confirmation, a guarded operation matched exactly two UUID and email digest pairs and returned both expected IDs. A fresh read confirmed cleanup. No reset or broad deletion.
+
+### Step 7 read-only verification
+
+CLI 3.6.0 with explicit target ljeazwtczjdmlegroeha, public settings GET, config diff against isolated comparison files, db query --read-only, tests/database/catalog.sql and 19 RPC predicates. The public fingerprint matched. Email signup and auto-confirm are enabled, anonymous sign-ins disabled, only public exposed. Password policy combines Dashboard evidence and CLI confirmation as documented in [security](SECURITY.md).
+
+- Only 20261213000100_foundation.sql. Canonical LF SHA-256 847B3668178A196C0E04544883A6640DEF0502CD762C57BB11FF8884791294FE. All 60 stored statements matched in sequence after separator whitespace normalization.
+- All three application tables have RLS enabled. Ten policy definitions, four authenticated table grants and 30 column grants matched Phase 03. Self-only profile SELECT, no client profile writes, case ownership and manager limits intact. All 19 RPC predicates passed.
+- Users, profiles, sessions, unrevoked refresh tokens and use cases each zero. Production, Quality, Logistics, Finance and HR matched [all original UUIDs](registration-departments.json).
+- Owner Dashboard evidence for the billing cycle beginning December 15 showed Free with no overage billing, 3 of 50,000 MAU, 0.027 of 0.5 GB database and 0.001 of 5 GB egress at preflight. These are earlier usage figures, not a fresh billing reading. Incremental cost $0. No Step 7 hosted writes.
+
+## Historical Phase 04 preflight, 2026-12-15
+
+Read-only CLI 3.6.0 projects list, projects api-keys without secret reveal, config diff against isolated comparison settings and public Auth settings GET confirmed the healthy ai-use-case-tracker project ljeazwtczjdmlegroeha. Both public fingerprints match src/auth/config.ts. Email signup and auto-confirm enabled, anonymous sign-in disabled, only public exposed. Remote minimum password length 6, no additional character rule reported. No hosted login, signup or writes. The subsequent approval and results are recorded above.
+
 # Phase 03 Step 6 hosted verification
 
 **Completed and accepted.** The procedure below records Step 6. No promotion, cleanup or migration remains. Step 7 used read-only inspection. See [final state](TEST_REPORT.md) and [scope exceptions](PHASE_03_TRACEABILITY.md). Repeating setup or tests requires new authorization.

@@ -10,7 +10,8 @@
 
 @layer base {
   body {
-    @apply bg-white font-sans text-base leading-normal text-ink;
+    background: radial-gradient(ellipse at top, #e5efff, #f8fafc 70%);
+    @apply font-sans text-base leading-normal text-ink;
     overflow-wrap: anywhere;
   }
 
@@ -31,7 +32,7 @@
     @apply text-hover;
   }
 
-  a:focus-visible {
+  :focus-visible {
     outline: 3px solid var(--color-link);
     outline-offset: 3px;
   }
@@ -40,3 +41,27 @@
 .container-inner {
   @apply mx-auto w-full max-w-5xl px-4 md:px-8;
 }
+
+.panel {
+  @apply mx-auto max-w-md rounded-3xl border border-slate-200 bg-white p-6 text-left shadow-lg shadow-blue-950/5 sm:p-9;
+}
+
+.panel h1 { @apply text-3xl tracking-tight; }
+.eyebrow, .role { @apply mb-3 text-sm font-semibold text-link; }
+.role { @apply inline-block rounded-full bg-blue-50 px-3 py-1; }
+fieldset { @apply mt-6 grid min-w-0 gap-4; }
+label { @apply mb-1 block text-sm font-semibold; }
+input, select { @apply min-h-12 w-full rounded-lg border border-slate-500 bg-white px-3; }
+[aria-invalid=true] { @apply border-red-700; }
+.error { @apply mt-1 text-sm font-medium text-red-800; }
+small, [role=status] { @apply text-sm text-secondary; }
+.actions { @apply mt-6 flex flex-wrap items-center gap-4; }
+.panel .actions { @apply justify-between border-t border-slate-200 pt-5; }
+button, .primary, .secondary {
+  @apply inline-flex min-h-12 cursor-pointer items-center justify-center rounded-xl bg-link px-6 py-2 font-semibold text-white no-underline;
+}
+button:hover, .primary:hover { @apply bg-hover text-white; }
+button:disabled { @apply cursor-wait bg-slate-500; }
+.secondary { @apply border border-blue-200 bg-white text-link; }
+.secondary:hover { @apply bg-blue-50 text-hover; }
+.panel .primary { @apply mt-5; }

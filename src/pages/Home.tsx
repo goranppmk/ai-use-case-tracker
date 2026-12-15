@@ -1,4 +1,8 @@
+import { useAuth } from '../auth/AuthProvider'
+import { verified } from '../auth/state'
+
 export default function Home() {
+  const { phase } = useAuth()
   return (
     <>
       <svg aria-hidden="true" viewBox="0 0 320 184" className="mx-auto mb-8 w-80 max-w-full">
@@ -25,6 +29,10 @@ export default function Home() {
         This project explores how teams use AI at work by documenting real tasks
         and measuring how many hours AI saves each week.
       </p>
+      <div className="actions justify-center">
+        {verified(phase) ? <a className="primary" href="/account">My account</a> :
+          <><a className="primary" href="/login">Log in</a><a className="secondary" href="/register">Sign up</a></>}
+      </div>
     </>
   )
 }

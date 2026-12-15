@@ -7,13 +7,15 @@ Status values:
 
 ## Authentication
 
-- [ ] Sign up with email and password
-- [ ] Log in with email and password
-- [ ] Log out
-- [ ] Unauthenticated users are redirected to the login page
-- [ ] Protected application routes cannot be accessed without authentication
-- [ ] Every new account receives the employee role
-- [ ] Users cannot choose or modify their own role
+Verified in the local application against real Supabase with separate role administration. See [Phase 04 evidence](PHASE_04_TRACEABILITY.md). Live Netlify submission and the dedicated demo manager remain future obligations.
+
+- [x] Sign up with email and password
+- [x] Log in with email and password
+- [x] Log out
+- [x] Unauthenticated users are redirected to the login page
+- [x] Protected application routes cannot be accessed without authentication
+- [x] Every new account receives the employee role
+- [x] Users cannot choose or modify their own role
 - [ ] The demo manager login credentials are shown on the login page
 
 ## Employee Use Cases
@@ -102,7 +104,7 @@ Verified at the database/API layer only. See the [evidence matrix](PHASE_03_TRAC
 - [x] Feature branches follow the feature/<feature-slug> convention
 - [x] `.env` is excluded by `.gitignore`
 - [x] `.env.example` is tracked and contains no real values
-- [ ] The frontend uses only the Supabase anon/publishable key
+- [x] The frontend uses only the Supabase anon/publishable key
 - [ ] The service-role key is absent from frontend code, GitHub, Netlify, logs, and public documentation
 - [ ] Netlify is connected to the GitHub repository
 - [ ] Automatic deployment from main is configured
