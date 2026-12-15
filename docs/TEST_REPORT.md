@@ -1,8 +1,22 @@
 # Verification report
 
+## PR #3 corrections | 2026-12-15
+
+At 8c76446, npm.cmd test passed 66 existing cases and npm.cmd run build passed. Adding five reproductions before changing source produced three unexpected manager restorations and two duplicate HTTP submissions. Verification cleared the logout target before a fallible read. The no-target path restarted verification without recording intent. The pinned auth-js fetch adapter constructs AuthApiError without response headers.
+
+The owner approved publication on feature/authentication. Second independent review pending.
+
+Five reproductions failed at 8c76446. P1 restored manager access in three cases because a failed verification lost the logout target. Recovery now retains the last hash or blocks an unknown target until deliberate recovery. P2 allowed two immediate submissions for each Retry-After format because SDK errors omitted headers. The fetch adapter now shares the delay across login and registration. Durable recovery needs browser storage. A missing or inaccessible header gives no reliable wait estimate. The 13 added regressions bring local results to 110/110. Hosted evidence predates both fixes.
+
+- npm.cmd ls, npm.cmd test (79/79 across nine files, including 74 auth cases), npm.cmd run typecheck, npm.cmd run lint and npm.cmd run build passed. Existing future Vite native loader warning remains.
+- node --test tests/database/diagnostics.test.ts tests/database/report.test.ts passed 31/31 offline. Total 110 passed. No database authorization rerun.
+- node build/verify03.mjs, node build/recheck04.mjs and node build/cache04.mjs passed in Chrome. Local operator scripts use loopback and synthetic interception. Dev and preview checked unknown-target logout, another tab, reload, login throttling and disabled registration alongside existing navigation and logout checks. Persisted history restoration had no private element. Invalid configuration made zero API requests.
+- git diff --check, environment exclusions, blank template and credential pattern review cover repository candidates and dist. git hash-object supabase/migrations/20261213000100_foundation.sql matches main blob af1558c11a45cfaf112c48e59846c83ffe8f21b4. No migration changes.
+- Previous Step 6 evidence applies to the earlier tree only. No new hosted verification recommended for these client-side failure paths. The synthetic responses do not establish whether production exposes Retry-After to browsers. No intentional hosted throttling.
+
 ## Phase 04 Step 7 | 2026-12-15
 
-**Ready for implementation review.** [Full matrix](PHASE_04_TRACEABILITY.md) and [technical review](PHASE_04_CLOSURE.md). Earlier entries below are historical checkpoints. The approved Step 6 record is now in [hosted verification](HOSTED_VERIFICATION.md).
+**Historical pre-correction baseline.** [Full matrix](PHASE_04_TRACEABILITY.md) and [technical review](PHASE_04_CLOSURE.md). Earlier entries below are historical checkpoints. The approved Step 6 record is now in [hosted verification](HOSTED_VERIFICATION.md).
 
 ### Fresh local evidence
 

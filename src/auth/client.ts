@@ -1,6 +1,7 @@
 import { createClient, type Session } from '@supabase/supabase-js'
 import { approvedKey, digest, origin } from './config'
 import type { Credentials } from './validation'
+import { cooldown, recordLimit } from './cooldown'
 
 export const configurationError = new Error('Authentication unavailable')
 export const unavailable = 'We could not verify your account. Check your connection and try again.'
@@ -40,6 +41,10 @@ function connect(key: string) {
           signal: init?.signal ? AbortSignal.any([signal, init.signal]) : signal,
         })
         if (logout) revoked = response.ok
+        if (response.status === 429 && (url.pathname === '/auth/v1/signup' ||
+          (url.pathname === '/auth/v1/token' && url.searchParams.get('grant_type') === 'password'))) {
+          recordLimit(response)
+        }
         if (response.status === 401) {
           const result = await response.clone().json().catch(() => null)
           if (/invalid api key/i.test(result?.message ?? '')) rejected = true
@@ -80,12 +85,15 @@ function connect(key: string) {
       return data.role as 'employee' | 'manager'
     },
     async submit({ email, password, registration }: Credentials) {
+      const blocked = cooldown()
+      if (blocked) return blocked
       const result = registration
         ? await sdk.auth.signUp({ email, password, options: { data: registration } })
         : await sdk.auth.signInWithPassword({ email, password })
       checkKey()
       const { error, data } = result
-      if (error?.status === 429) return 'Too many attempts. Please wait before trying again.'
+      if (error?.status === 429) return cooldown() ??
+        'Too many attempts. The wait time is unknown. Please try again later.'
       if (error?.code === 'invalid_credentials') return 'Check your email and password and try again.'
       if (error && (!error.status || error.status >= 500)) throw new Error()
       if (registration && !error && !data.session && data.user?.identities?.length) {

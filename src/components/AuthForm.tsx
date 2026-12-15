@@ -1,4 +1,5 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
+import { cooldown } from '../auth/cooldown'
 import { useAuth } from '../auth/AuthProvider'
 import { departments, validate, type Field } from '../auth/validation'
 
@@ -6,10 +7,21 @@ export default function AuthForm({ signup }: { signup: boolean }) {
   const { submit, phase, message } = useAuth()
   const [errors, setErrors] = useState<ReturnType<typeof validate>>({})
   const busy = phase === 'authenticating'
+  const [limit, setLimit] = useState(cooldown)
+  useEffect(() => {
+    const refresh = () => setLimit(cooldown())
+    refresh()
+    const timer = window.setInterval(refresh, 1000)
+    window.addEventListener('storage', refresh)
+    return () => {
+      window.clearInterval(timer)
+      window.removeEventListener('storage', refresh)
+    }
+  }, [message, busy])
   const title = signup ? 'Create account' : 'Log in'
   function send(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (busy) return
+    if (busy || cooldown()) return
     const form = event.currentTarget
     const field = (id: Field) => form.elements.namedItem(id) as HTMLInputElement
     const email = field('email').value.trim()
@@ -49,8 +61,10 @@ export default function AuthForm({ signup }: { signup: boolean }) {
         {control('email', 'Email address', 'email')}
         {signup && control('department', 'Department')}
         {control('password', 'Password', signup ? 'new-password' : 'current-password')}
-        {message && <div className="error" role="alert">{message}</div>}
-        <button type="submit">{title}</button>
+        {limit ? <div className="error" role="timer">{limit}</div>
+          : message && <div className="error" role="alert">{message.startsWith('Too many attempts. Try again in ')
+            ? 'You can try again now.' : message}</div>}
+        <button type="submit" disabled={!!limit}>{title}</button>
       </fieldset>
       <div role="status">{busy && (signup ? 'Creating account…' : 'Logging in…')}</div>
     </form>

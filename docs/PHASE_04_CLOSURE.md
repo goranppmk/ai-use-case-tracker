@@ -1,6 +1,12 @@
 # Phase 04 technical review | Authentication
 
-2026-12-15. **Ready for independent implementation review. Phase remains open.** Branch feature/authentication starts at db6911c15a294d74ace0f82feb4f8ce31380b568. See the [approved specification](../_specs/authentication.md), [plan](../_plans/authentication.md), [traceability](PHASE_04_TRACEABILITY.md), [regression](TEST_REPORT.md) and [hosted record](HOSTED_VERIFICATION.md).
+2026-12-15. **Ready for second independent review of PR #3. Phase remains open.** Branch feature/authentication starts at db6911c15a294d74ace0f82feb4f8ce31380b568. See the [approved specification](../_specs/authentication.md), [plan](../_plans/authentication.md), [traceability](PHASE_04_TRACEABILITY.md), [regression](TEST_REPORT.md) and [hosted record](HOSTED_VERIFICATION.md).
+
+## Independent review corrections
+
+Five reproductions failed at 8c76446. P1 restored manager access in three cases because a failed verification lost the logout target. Recovery now retains the last hash or blocks an unknown target until deliberate recovery. P2 allowed two immediate submissions for each Retry-After format because SDK errors omitted headers. The fetch adapter now shares the delay across login and registration. Durable recovery needs browser storage. A missing or inaccessible header gives no reliable wait estimate. The 13 added regressions bring local results to 110/110. Hosted evidence predates both fixes.
+
+P1 covers session read, tagging and initial restoration failures. A replacement session cannot authorize retry. If the target is unknown, contact the owner and reload. Confirm local absence before returning to login. P2 covers delay seconds and HTTP dates, invalid headers and manual resubmission after expiry. No automatic replay.
 
 ## Review findings
 
@@ -18,9 +24,9 @@
 
 Step 5 passed 96 local tests. Step 6 passed five applicable hosted groups, including owner promotion and demotion, with both operational interruptions resolved. Step 7 passed 97 local tests including the added HTTP 500 regression and reconfirmed the clean database by read-only inspection. No new CI run, paid service, live mutation or deployment. Additional cost $0.
 
-## Proposed publication
+## Correction publication
 
-**Commit** `feat: add Supabase authentication and verified role-based access`
+**Commit** `fix: preserve logout intent and respect authentication retry limits`
 
 **PR title** Add employee registration, session recovery and protected manager access
 
@@ -28,11 +34,11 @@ Step 5 passed 96 local tests. Step 6 passed five applicable hosted groups, inclu
 
 > Adds English signup, login, logout, verified profile access and minimal protected routes. Preserves the public shell, department contract and Phase 03 database permissions. Uses the pinned runtime SDK with approved public configuration only.
 >
-> Local regression passed 97 tests plus types, lint, build and Chrome checks. Five real hosted scenario groups passed separately. Owner-managed promotion and demotion were verified. Cleanup left five departments and zero test fixtures. Review the role freshness, browser storage, SDK type and Vite limitations in the technical review. No schema changes, Netlify deployment or business workflows in this PR.
+> Local regression passed 110 tests (5 application, 74 authentication, 31 offline diagnostics) plus types, lint, build and Chrome checks. Five real hosted scenario groups passed before these fixes. Owner-managed promotion and demotion were verified. Cleanup left five departments and zero test fixtures. Review the role freshness, browser storage, SDK type and Vite limitations in the technical review. No schema changes, Netlify deployment or business workflows in this PR.
 
 ## Remaining gates and roadmap
 
-The owner accepted Step 7 and authorized the implementation commit, push and PR for independent review. Require explicit merge approval and post-merge main verification before formal closure. No direct changes to main. Later provide the dedicated permanent demo manager and show its public credentials on login before submission. Never reuse temporary test accounts.
+The owner approved P1 and P2 corrections for commit and push to PR #3. Await a second independent code review. Require explicit merge approval and post-merge main verification before formal closure. No direct changes to main. Later provide the dedicated permanent demo manager and show its public credentials on login before submission. Never reuse temporary test accounts.
 
 **Phase 05: Initial Netlify Deployment.** After Phase 04 closure and separate authorization, confirm Free capacity, HTTPS, public environment values, Auth Site URL, SPA fallback and live checks. Local preview and hosted Auth verification establish readiness for deployment planning. Netlify remains unverified.
 

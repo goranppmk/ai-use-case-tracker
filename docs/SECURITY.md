@@ -1,5 +1,11 @@
 # Database security and local verification
 
+## PR #3 local corrections | 2026-12-15
+
+Failed session reads and tag failures discard access while preserving the last correlation hash. Logout records that hash before attempting another read. Without a target it records the non-secret sentinel `unknown`, never a token. No later session can match that sentinel. Reload and other same-origin tabs must honor the block while storage works. A changed or unidentified active session requires owner assistance. Resolve the original session independently, then reload. Only verified local absence enables deliberate Return to login. That action does not prove remote revocation. A known matching session permits deliberate retry with the existing SDK and outgoing token checks.
+
+The SDK error drops response headers. Read Retry-After on password login and signup 429 responses before SDK conversion. Share a non-secret deadline across forms through origin storage and recheck before submission. The advisory timer depends on the device clock and readable headers. Without storage only the in-memory timer survives. Missing, inaccessible or invalid values give no estimated delay. Server rate limiting remains authoritative.
+
 The foundation is deployed and verified. For local mutation tests follow the isolation procedure below. Use only dedicated disposable local environments. Phase 04 connects only when the public pair passes the build and browser gates.
 
 ## Phase 04 authentication boundary

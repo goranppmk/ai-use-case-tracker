@@ -4,6 +4,10 @@ import type { Credentials } from './validation'
 
 const waitMessage = 'This request is taking too long. Reload to check your session before trying again.'
 const uncertain = 'Sign-out could not be confirmed. Your account is hidden on this device.'
+const unmatched: State = {
+  phase: 'unconfirmed', recovery: 'reload',
+  message: 'The original session cannot be matched. Access is blocked. Contact the project owner to resolve sign-out, then reload.',
+}
 const config: State = {
   phase: 'unavailable', recovery: 'config',
   message: 'Authentication is unavailable. Please contact the project owner.',
@@ -63,20 +67,20 @@ export function controller(render: (state: State) => void) {
   async function verify() {
     if (busy || stopped || !api) return
     const id = begin('verifying')
-    target = ''
+    // Retain the last correlation tag through read failures, never the role.
     const pending = marker()
     if (pending === undefined) return
     try {
       const session = await api.current()
       if (id !== generation) return
+      if (pending === 'unknown' && session) return show(unmatched)
       const tag = session ? await api.tag(session) : ''
       if (id !== generation) return
       target = tag
       if (pending) {
-        show({ phase: 'unconfirmed', message: session && pending !== tag
-          ? 'The active session changed. Access is blocked. Contact the project owner before continuing.'
-          : uncertain,
-          recovery: !session ? 'fresh' : pending === tag ? 'retry' : 'reload' })
+        show(session && pending !== tag ? unmatched : {
+          phase: 'unconfirmed', message: uncertain, recovery: session ? 'retry' : 'fresh',
+        })
         return
       }
       if (!session) {
@@ -97,7 +101,8 @@ export function controller(render: (state: State) => void) {
       show({ phase: role })
     } catch (error) {
       if (id !== generation) return
-      if (pending) show({ phase: 'unconfirmed', message: uncertain, recovery: 'reload' })
+      if (pending === 'unknown') show(unmatched)
+      else if (pending) show({ phase: 'unconfirmed', message: uncertain, recovery: 'reload' })
       else fail(error)
     } finally {
       if (id === generation) window.clearTimeout(timer)
@@ -174,25 +179,22 @@ export function controller(render: (state: State) => void) {
         if (original) await api.logout(original)
         return
       }
-      if (!pending && original) {
-        try { localStorage.setItem(pendingKey, original) }
+      if (!pending) {
+        // An unknown target blocks restoration but can never authorize revocation.
+        try { localStorage.setItem(pendingKey, original || 'unknown') }
         catch {
           show(storageFailure)
-          await api.logout(original).catch(() => false)
+          if (original) await api.logout(original).catch(() => false)
           return
         }
       }
+      if (!original && !pending) return show(unmatched)
       const session = await api.current()
       if (id !== generation) return
       if (!session && pending && lastRecovery === 'fresh') {
         if (marker() !== pending) throw new Error()
         localStorage.removeItem(pendingKey)
         location.replace('/login')
-        return
-      }
-      if (!pending && !original) {
-        busy = false
-        change()
         return
       }
       if (!session || !original || await api.tag(session) !== original ||

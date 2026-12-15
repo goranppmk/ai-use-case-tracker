@@ -1,5 +1,14 @@
 # Authentication verification matrix | Phase 04
 
+### PR #3 correction evidence against 8c76446 (local only)
+
+| Finding | Requirements | Additional verification |
+| --- | --- | --- |
+| P1 | FR-09, FR-10, FR-12, SEC-04, AC-05, AC-07, AC-08, TC-07, TC-09, TC-10 | tests/auth/session.test.tsx covers read/tag failure, restoration, replacement, shared marker and explicit recovery. Synthetic Chrome checks cover another tab and reload. |
+| P2 | FR-06, FR-08, AC-08, EC-07, TC-04, TC-10 | tests/auth/throttle.test.ts exercises the pinned SDK with synthetic HTTP responses and a fresh client. Chrome checks disabled registration after throttled login. |
+
+Hosted evidence below predates these changes. See [local report](TEST_REPORT.md).
+
 Review date 2026-12-15. Read alongside the [specification](../_specs/authentication.md), [plan](../_plans/authentication.md), [local report](TEST_REPORT.md) and [hosted evidence](HOSTED_VERIFICATION.md). Scope is the feature working tree on db6911c. The approved documents remain unchanged.
 
 **Evidence key** L = local automated checks and source inspection, M = mocked tests, B = local Chrome checks, H = real Step 6 hosted flows, A = separate administrative reads or owner actions. B includes an isolated synthetic copy for authentication. Hosted and local counts are separate. Each PASS applies to the specified behavior and observed conditions.
@@ -62,7 +71,7 @@ Review date 2026-12-15. Read alongside the [specification](../_specs/authenticat
 | TC-11 | B L | Chrome 320px, enlarged text, focus, alerts, Tab, Enter and footer. Manual visual review. No screen reader certification. |
 | TC-12 | L B H A | Quality gate, browser checks, asset review, five seed pairs, protected catalog and zero remaining fixtures. |
 
-Only TC-03, TC-05, TC-06, TC-08 and TC-12 are counted in the five hosted groups. TC-01 includes earlier onboarding evidence without counting an extra hosted group. Local verification ran 97 automated tests. The browser runs are separate.
+Only TC-03, TC-05, TC-06, TC-08 and TC-12 are counted in the five hosted groups. TC-01 includes earlier onboarding evidence without counting an extra hosted group. Five reproductions failed at 8c76446. P1 restored manager access in three cases because a failed verification lost the logout target. Recovery now retains the last hash or blocks an unknown target until deliberate recovery. P2 allowed two immediate submissions for each Retry-After format because SDK errors omitted headers. The fetch adapter now shares the delay across login and registration. Durable recovery needs browser storage. A missing or inaccessible header gives no reliable wait estimate. The 13 added regressions bring local results to 110/110. Hosted evidence predates both fixes. The browser runs are separate.
 
 ## Definition of Done
 
@@ -75,4 +84,4 @@ Only TC-03, TC-05, TC-06, TC-08 and TC-12 are counted in the five hosted groups.
 | 5. Scope and limitations | PASS. See PHASE_04_CLOSURE.md for deferred obligations and $0 incremental cost. |
 | 6. Review | Ready for owner review. Publication and merge remain separate gates. |
 
-Under AGENTS.md section 20, specification and plan approval, technical functionality, security checks, acceptance evidence, tests, build, regression and documentation preparation are complete for review. The owner accepted Step 7 and authorized publication. Independent PR review, merge approval, merge and post-merge verification remain open. Netlify deployment and live submission checks are deferred. This is not a formal phase closure.
+Under AGENTS.md section 20, specification and plan approval, technical functionality, security checks, acceptance evidence, tests, build, regression and documentation preparation are complete for review. The owner accepted Step 7 and authorized publication. Second independent PR review, merge approval, merge and post-merge verification remain open. Netlify deployment and live submission checks are deferred. This is not a formal phase closure.
