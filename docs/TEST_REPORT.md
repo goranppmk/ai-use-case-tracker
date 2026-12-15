@@ -1,5 +1,34 @@
 # Phase 03 verification report
 
+## Fifth controlled preflight, 2026-12-15
+
+The owner approved the private UUID helper, conditional commit, temporary SHA, feature push and one execution. Historical fourth-run results and status are included. See SECURITY.md for the privilege boundary. The manifest requires 4,313 results per environment plus four shared comparisons. Each copy requires 165 denials including a direct identity RPC attempt, 183 counted verification probes and an author-list check when the first employee loses their last case. The prior nine minutes plus the 45-minute limit reserve 54 included minutes ($0.324 against the previously confirmed $12 with no payment method). No hosted changes.
+
+## Fourth controlled execution, 2026-12-15
+
+[Run 49603351919](https://github.com/goranppmk/ai-use-case-tracker/actions/runs/49603351919), job 152752401329, attempt 1, commit d540ffb52b046b6c444b2dd8fe76a807cfe0d0eb failed. One matching run. Remote main stayed at c262180dbd4b32e7e833eb63943596641a848660. SHA variable removed and empty list rechecked. No artifacts. Job ran 17:31:12 through 17:33:43 UTC. Reserve three minutes, nine cumulative, zero additional cost. Verified with gh run list --commit, gh run view 49603351919 --log, gh variable list, artifact metadata and git ls-remote.
+
+Each environment independently produced the following results.
+
+| Test | PASS | FAIL | BLOCKED |
+| --- | ---: | ---: | ---: |
+| TC-01 | 49 | 1 | 0 |
+| TC-02 | 401 | 0 | 0 |
+| TC-03 | 96 | 0 | 0 |
+| TC-04 | 512 | 1 | 1 |
+| TC-05 | 568 | 3 | 6 |
+| TC-06 | 82 | 0 | 0 |
+| TC-07 | 516 | 3 | 6 |
+| TC-08 | 950 | 0 | 0 |
+| TC-09 | 604 | 3 | 6 |
+| TC-10 | 424 | 0 | 0 |
+| TC-11 | 12 | 0 | 0 |
+| TC-12 | 36 | 0 | 1 |
+
+Four additional shared TC-12 comparisons blocked. Independent catalog and rate comparison matched. All 8,566 unique results and expected contracts matched the manifest in a separate Node check of ignored build/results-49603351919.jsonl. 8,500 passed, 22 failed, 44 blocked, none missing. Audit reported 18 dependency notices and six non-record fingerprints. No unexpected or duplicate assertion rejections.
+
+In each copy only rpc.auth failed among 15 privilege checks. The definer tracker_lookup lacks effective auth schema USAGE despite the grant in foundation.sql line 83. uid execution passed. Nine authenticated requests returned 403/42501 for schema auth. Anonymous denial, forged argument and private schema rejection passed. Verify exited 1. The exact reason the grant is ineffective remains open. Check grant authority and post-migration ACLs before changing permissions. No SQL changes made. Both diagnostic suites passed. Previous B failure not reproduced. All 164 denial snapshots per copy were unchanged. Owner deletion, demotion, fixture and session removal, seed preservation, inventory and stack cleanup passed twice. Step 5 blocked. No retry or hosted work.
+
 ## Fourth controlled verification preparation, 2026-12-15
 
 The previous local delta was the third-run report and status only. No outstanding workflow diff existed at 7d7df1f. The new workflow label enables the approved filtered push. The migration is unchanged. No local PostgreSQL or Docker executable was available. SQL grants alone cannot prove effective access. Fifteen catalog checks per copy cover invoker and definer ownership and paths, client execution, schema usage, membership, lookup column grants, table limits, policies and auth.uid(). Only fixed denial categories are published. Existing anonymous, forged argument, private schema, employee and distinct manager checks remain. Both roles must also see no authors after owner cleanup.

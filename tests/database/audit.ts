@@ -24,7 +24,7 @@ export function manifest() {
       }
     }
   }
-  if(entries.size!==4285) throw Error('incomplete manifest')
+  if(entries.size!==4317) throw Error('incomplete manifest')
   return entries
 }
 

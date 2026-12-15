@@ -25,7 +25,7 @@ inventory(section, item, detail) as (
     concat_ws('/',proowner::regrole,prosecdef,proconfig,proacl,
       has_function_privilege('anon',p.oid,'EXECUTE'),
       has_function_privilege('authenticated',p.oid,'EXECUTE'),
-      case when proname in ('register_profile','guard_case','case_authors') then pg_get_functiondef(p.oid) end)
+      case when proname in ('register_profile','guard_case','case_authors','current_user_id') then pg_get_functiondef(p.oid) end)
     from pg_proc p where pronamespace in ('public'::regnamespace,'tracker_private'::regnamespace)
   union all select 'schema', client||'.'||nspname,
     concat_ws('/',has_schema_privilege(client,oid,'USAGE'),has_schema_privilege(client,oid,'CREATE'))

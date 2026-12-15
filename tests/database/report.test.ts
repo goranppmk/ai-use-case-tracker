@@ -261,7 +261,7 @@ test('offline traversal validates counts, two independent denials, observer chec
         continue
       }
       assert.equal(failures.length,fault?2:0,JSON.stringify(failures.slice(-3)))
-      assert.equal(records.filter(r=>r.persisted==='unchanged' && r.status==='PASS').length,167)
+      assert.equal(records.filter(r=>r.persisted==='unchanged' && r.status==='PASS').length,168)
       assert(readFileSync(inventory,'utf8').endsWith('verified\n'))
     } finally {rmSync(cwd,{recursive:true})}
   }
@@ -315,7 +315,7 @@ test('manifest requires every unique start and result per environment even at eq
   for(const mode of ['complete','duplicate','missing','no-start','blocked']) {
     const audit=new Audit()
     const plan=[...audit.pending]
-    assert.equal(plan.length,8566)
+    assert.equal(plan.length,8630)
     for(const [i,item] of plan.entries()) {
       if(mode==='missing' && !i) continue
       const [key,expected]=mode==='duplicate' && i===1?plan[0]:item

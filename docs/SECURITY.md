@@ -36,3 +36,9 @@ After successful owner cleanup the helper reverses promotion, removes only match
 ## Hosted boundary
 
 Step 6 remains unauthorized. The runner rejects hosted URLs. A later approved hosted run requires separate target validation and fresh identities. Confirm a dedicated empty Free project, region, operator permissions, project reference, migration history, dry run, schema exposure and Auth settings before requesting live migration approval. Never place database credentials in commands, frontend assets or reports.
+
+### Private identity boundary (Phase 03)
+
+The foundation migration is still unpublished and has only run in disposable copies. Rebuild both from the corrected version. Never replace a migration already applied to a persistent database. Follow [Supabase option 1](https://supabase.com/kb/troubleshooting/permission-errors-when-granting-custom-roles-access-to-the-auth-schema-9e32e7). The migration checks the creating role is postgres with schema usage and uid execution. It needs no grant option on auth. Only the zero-argument current_user_id function runs as postgres for this lookup. It returns auth.uid() with an empty search path. Only tracker_lookup receives execution besides the owner. No private schema is served. Absent identity yields NULL, which cannot match the manager predicate. Invalid UUID input fails closed.
+
+The lookup still runs as tracker_lookup and checks profiles.role and existing use_cases under its original column grants and RLS. Direct auth usage is now a forbidden privilege. The replacement assertion verifies isolation alongside helper ACLs, real employee and manager calls and denial of direct API access. Separate rollback-only SQL tests check missing, malformed and known subject behavior. They do not replace the real API tests.

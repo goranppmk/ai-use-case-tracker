@@ -363,6 +363,7 @@ async function verify() {
   await deny('anonymous', '', 'rpc/case_authors', 'POST', {}, ['42501','PGRST202'])
   tc=8
   await deny('private', a.token, 'rpc/register_profile', 'POST', {}, ['PGRST202'])
+  await deny('private', a.token, 'rpc/current_user_id', 'POST', {}, ['PGRST202'])
   await deny('private', a.token, 'rpc/guard_case', 'POST', {}, ['PGRST202'])
   await deny('forged-id', a.token, 'rpc/case_authors', 'POST', { id:m.id }, ['PGRST202'])
   scope='schema'
@@ -479,6 +480,12 @@ async function verify() {
     check('deleted','exact original row',()=>assert.deepEqual(removed,[row]),actor(owner.token))
     await expectRows(observer,path,[],'absent')
     totals.deletions++
+    if(row===extra[0]) {
+      tc=9
+      const remaining=[{id:b.id,full_name:name(1)},{id:m.id,full_name:name(2)}]
+      await expectRows(m.token,'rpc/case_authors?order=id',remaining.sort((x,y)=>x.id.localeCompare(y.id)),'remaining-authors',true)
+      tc=6
+    }
   }
   tc=12
   scope='final'

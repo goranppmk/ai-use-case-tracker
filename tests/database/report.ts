@@ -8,7 +8,7 @@ const codes = new Set(['42501','23502','23503','23505','23514','22023','22P02','
 export type Role = 'operator'|'anonymous'|'invalid'|'employee-A'|'employee-B'|'manager'|'observer'|'applicant'
 export type State = 'not applicable'|'pending'|'unchanged'|'confirmed'|'mismatch'|'unverified'
 type Outcome = 'PASS'|'FAIL'|'BLOCKED'|'NOT RUN'
-export const verificationCounts = {denials:164, mutations:18, creations:5, deletions:5, filters:4, schemas:2, sessions:6}
+export const verificationCounts = {denials:165, mutations:18, creations:5, deletions:5, filters:4, schemas:2, sessions:6}
 export class Stop extends Error {}
 export class ProcessFailure extends Error {}
 export class RateLimit extends Error {}

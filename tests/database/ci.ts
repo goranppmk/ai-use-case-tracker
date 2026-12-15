@@ -87,7 +87,7 @@ async function main() {
       complete()
     }
     report.start(tc,'operator','probe.exact-count','require probe.exact-count','not applicable')
-    assert(count && Number(count[1]) === (stage==='setup'?11:182))
+    assert(count && Number(count[1]) === (stage==='setup'?11:183))
     complete()
     console.log(copy, stage, count[1], 'counted probes')
     return output
@@ -153,8 +153,8 @@ async function main() {
   report.inspect(tc,'policies.10','require policies.10',()=>assert.equal(section('policy').length, 10))
   report.inspect(tc,'triggers.exact','require triggers.exact',()=>assert.deepEqual(section('trigger').map(e => e.item), ['a_business','b_review','tracker_registration','z_timestamp']))
   report.inspect(tc,'triggers.enabled','require triggers.enabled',()=>assert(section('trigger').every(e => e.detail.endsWith('enabled=O'))))
-  report.inspect(tc,'functions.4','require functions.4',()=>assert.equal(section('routine').length, 4))
-  report.inspect(tc,'function.privileges','require function.privileges',()=>assert.equal(sql("select count(*) from pg_proc where pronamespace in ('public'::regnamespace,'tracker_private'::regnamespace) and proconfig @> array['search_path=\"\"'] and not has_function_privilege('anon',oid,'execute') and (prosecdef and proowner::regrole::text in ('tracker_lookup','tracker_signup') or not prosecdef and proowner::regrole::text='postgres');"), '4'))
+  report.inspect(tc,'functions.5','require functions.5',()=>assert.equal(section('routine').length, 5))
+  report.inspect(tc,'function.privileges','require function.privileges',()=>assert.equal(sql("select count(*) from pg_proc where pronamespace in ('public'::regnamespace,'tracker_private'::regnamespace) and proconfig @> array['search_path=\"\"'] and not has_function_privilege('anon',oid,'execute') and (prosecdef and oid='tracker_private.current_user_id()'::regprocedure and proowner='postgres'::regrole or prosecdef and proowner::regrole::text in ('tracker_lookup','tracker_signup') or not prosecdef and proowner::regrole::text='postgres');"), '5'))
   report.inspect(tc,'roles.restricted','require roles.restricted',()=>assert.equal(sql("select count(*) from pg_roles where rolname in ('tracker_signup','tracker_lookup') and not (rolcanlogin or rolbypassrls or rolsuper or rolinherit);"), '2'))
   report.inspect(tc,'tables.permissions','require tables.permissions',()=>assert(section('table grants').every(e => e.item.startsWith('authenticated.') &&
     (e.detail === 'SELECT' || (e.item === 'authenticated.use_cases' && e.detail === 'DELETE')))))
@@ -267,7 +267,12 @@ async function main() {
     "delegate": "has_function_privilege('authenticated','tracker_private.case_authors()','execute')",
     "anon": "not has_function_privilege('anon','public.case_authors()','execute') and not has_function_privilege('anon','tracker_private.case_authors()','execute')",
     "membership": "not pg_has_role('authenticated','tracker_lookup','member') and not pg_has_role('anon','tracker_lookup','member') and not pg_has_role('tracker_lookup','authenticated','usage')",
-    "auth": "has_schema_privilege('tracker_lookup','auth','usage')",
+    context: "has_schema_privilege('postgres','auth','usage') and not has_schema_privilege('postgres','auth','usage with grant option') and has_function_privilege('postgres','auth.uid()','execute') and not (select rolsuper from pg_roles where rolname='postgres')",
+    identity: "prosecdef and proowner='postgres'::regrole and proconfig @> array['search_path=\"\"'] and pronargs=0 and prorettype='uuid'::regtype and not proretset and provolatile='s' and btrim(prosrc, E' \\n\\r\\t')='select auth.uid()' from pg_proc where oid='tracker_private.current_user_id()'::regprocedure",
+    access: "has_schema_privilege('tracker_lookup','tracker_private','usage') and has_function_privilege('tracker_lookup','tracker_private.current_user_id()','execute') and not pg_has_role('tracker_lookup','authenticated','member')",
+    restricted: "not exists (select from pg_proc p cross join lateral aclexplode(p.proacl) a where p.oid='tracker_private.current_user_id()'::regprocedure and a.grantee not in ('postgres'::regrole,'tracker_lookup'::regrole)) and not exists (select from pg_roles where rolname in ('anon','authenticated','service_role','tracker_signup') and has_function_privilege(oid,'tracker_private.current_user_id()','execute'))",
+    missing: "tracker_private.current_user_id() is null",
+    "auth": "not has_schema_privilege('tracker_lookup','auth','usage')",
     "uid": "has_function_privilege('tracker_lookup','auth.uid()','execute')",
     "lookup": "has_schema_privilege('tracker_lookup','public','usage')",
     "profiles": "has_column_privilege('tracker_lookup','public.profiles','id','select') and has_column_privilege('tracker_lookup','public.profiles','full_name','select') and has_column_privilege('tracker_lookup','public.profiles','role','select')",
@@ -279,6 +284,24 @@ async function main() {
   const flags = sql(Object.values(permissions).map(expr=>'select '+expr+';').join('\n')).split(/\r?\n/)
   Object.keys(permissions).forEach((name,i)=>report.inspect(1,'rpc.'+name,'effective RPC privilege',
     ()=>assert.equal(flags[i],'t')))
+  // These disposable SQL sessions exercise the UUID boundary. Real JWTs are tested separately.
+  report.inspect(1,'rpc.subject','effective RPC privilege',()=>assert.equal(sql(`
+    begin;
+    set local request.jwt.claims = '{"sub":"${ids[0]}","role":"authenticated"}';
+    select tracker_private.current_user_id() = '${ids[0]}'::uuid;
+    rollback;`),'t'))
+  report.inspect(1,'rpc.invalid','effective RPC privilege',()=>assert.equal(sql(`
+    begin;
+    set local request.jwt.claims = '{"sub":"invalid"}';
+    do $$
+    begin
+      perform tracker_private.current_user_id();
+      raise exception 'Malformed identity accepted';
+    exception when invalid_text_representation then null;
+    end;
+    $$;
+    select true;
+    rollback;`),'t'))
   phase = 'real API verification'
   let verify=''
   try { verify=probe('verify') }

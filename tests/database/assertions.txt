@@ -1155,7 +1155,7 @@ TC-12.verify.employee-A.observer.logout|session ended
 TC-12.verify.employee-B.observer.logout|session ended
 TC-12.verify.manager.observer.logout|session ended
 TC-12.verify.operator.final.verified|cleanup marker written
-TC-12.verify.operator.coverage.denials|164
+TC-12.verify.operator.coverage.denials|165
 TC-12.verify.operator.coverage.mutations|18
 TC-12.verify.operator.coverage.creations|5
 TC-12.verify.operator.coverage.deletions|5
@@ -1182,7 +1182,7 @@ TC-01.database.operator.columns.18|require columns.18
 TC-01.database.operator.policies.10|require policies.10
 TC-01.database.operator.triggers.exact|require triggers.exact
 TC-01.database.operator.triggers.enabled|require triggers.enabled
-TC-01.database.operator.functions.4|require functions.4
+TC-01.database.operator.functions.5|require functions.5
 TC-01.database.operator.function.privileges|require function.privileges
 TC-01.database.operator.roles.restricted|require roles.restricted
 TC-01.database.operator.tables.permissions|require tables.permissions
@@ -1260,6 +1260,20 @@ TC-01.database.operator.rpc.invoke|effective RPC privilege
 TC-01.database.operator.rpc.delegate|effective RPC privilege
 TC-01.database.operator.rpc.anon|effective RPC privilege
 TC-01.database.operator.rpc.membership|effective RPC privilege
+TC-01.database.operator.rpc.context|effective RPC privilege
+TC-01.database.operator.rpc.identity|effective RPC privilege
+TC-01.database.operator.rpc.access|effective RPC privilege
+TC-01.database.operator.rpc.restricted|effective RPC privilege
+TC-01.database.operator.rpc.missing|effective RPC privilege
+TC-01.database.operator.rpc.subject|effective RPC privilege
+TC-01.database.operator.rpc.invalid|effective RPC privilege
+TC-08.verify.snapshot.employee-A.POST.rpc/current_user_id.private.before|snapshot
+TC-08.verify.employee-A.employee-A.POST.rpc/current_user_id.private.response|PGRST202
+TC-08.verify.snapshot.employee-A.POST.rpc/current_user_id.private.after|snapshot
+TC-08.verify.employee-A.employee-A.POST.rpc/current_user_id.private.persistence|independent snapshot unchanged
+TC-09.verify.manager.owner-cleanup.2.remaining-authors.GET.rpc/case_authors|2xx array
+TC-09.verify.manager.owner-cleanup.2.remaining-authors.GET.rpc/case_authors.count|exact content range
+TC-09.verify.manager.owner-cleanup.2.remaining-authors|exact rows and values
 TC-01.database.operator.rpc.auth|effective RPC privilege
 TC-01.database.operator.rpc.uid|effective RPC privilege
 TC-01.database.operator.rpc.lookup|effective RPC privilege

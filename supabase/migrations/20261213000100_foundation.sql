@@ -80,8 +80,25 @@ create trigger tracker_registration after insert on auth.users
   for each row execute function tracker_private.register_profile();
 alter function tracker_private.register_profile() owner to tracker_signup;
 
-grant usage on schema auth to tracker_lookup;
-grant execute on function auth.uid() to tracker_lookup;
+-- Supabase postgres may use auth, but cannot delegate schema USAGE.
+-- Keep the caller's identity separate from profile and case access.
+do $$
+begin
+  if current_user <> 'postgres'
+     or not has_schema_privilege(current_user, 'auth', 'USAGE')
+     or not has_function_privilege(current_user, 'auth.uid()', 'EXECUTE')
+  then raise exception 'Unexpected identity helper migration context'; end if;
+end;
+$$;
+
+create function tracker_private.current_user_id() returns uuid
+language sql stable security definer set search_path = '' as $$
+  select auth.uid()
+$$;
+revoke all on function tracker_private.current_user_id()
+  from public, anon, authenticated, service_role, tracker_signup;
+grant execute on function tracker_private.current_user_id() to tracker_lookup;
+
 grant select (id, role, full_name) on public.profiles to tracker_lookup;
 grant select (user_id) on public.use_cases to tracker_lookup;
 create policy lookup_profiles on public.profiles for select to tracker_lookup using (true);
@@ -90,7 +107,7 @@ create policy lookup_cases on public.use_cases for select to tracker_lookup usin
 create function tracker_private.case_authors() returns table(id uuid, full_name text)
 language sql stable security definer set search_path = '' as $$
   select p.id, p.full_name from public.profiles p
-  where exists (select from public.profiles m where m.id = auth.uid() and m.role = 'manager')
+  where exists (select from public.profiles m where m.id = tracker_private.current_user_id() and m.role = 'manager')
     and exists (select from public.use_cases c where c.user_id = p.id)
 $$;
 create function public.case_authors() returns table(id uuid, full_name text)
@@ -166,6 +183,7 @@ begin
       or pg_has_role(client,'tracker_signup','MEMBER')
       or pg_has_role(client,'tracker_lookup','MEMBER')
       or has_function_privilege(client,'tracker_private.register_profile()','EXECUTE')
+      or has_function_privilege(client,'tracker_private.current_user_id()','EXECUTE')
       or has_function_privilege(client,'tracker_private.guard_case()','EXECUTE')
       or (client = 'anon' and (
         has_function_privilege(client,'public.case_authors()','EXECUTE')
