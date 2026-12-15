@@ -1,0 +1,9 @@
+# Authentication Step 6 | Completed protocol
+
+Execution accepted. See [sanitized results](../../docs/HOSTED_VERIFICATION.md). Any repeat requires fresh owner authorization. Follow the [approved hosted protocol](../../_plans/authentication.md#hosted-protocol-and-stop-conditions). Record sanitized results per scenario. No simulated result counts as live evidence.
+
+1. Confirm the exact approved Free target, $0 enforced cost, healthy service, current Auth limits and remaining capacity, password rules, matching public fingerprint, public-only API, migration, unchanged department pairs and empty inventory. Stop on uncertainty.
+2. Budget four registrations (A in Production, B in Quality, duplicate and invalid metadata), one additional unused negative address, at most six login attempts, plus refresh, profile and cleanup headroom. Use private generated credentials. No retries on uncertain outcomes.
+3. TC-03, TC-05 and TC-06 use a public client, ordinary sessions and separate browser contexts. Check immediate registration, generic login failure, login success, reload, Back, sign-out, sibling tab and independent session. Independently reconcile Auth and profile rows before and after denials. Verify both employees.
+4. TC-08 checks shared and restricted routes. Pause for manual Dashboard promotion of B only. Resume after explicit owner confirmation and independent role verification. Check both identities, direct access, reload and fresh login. Obtain authorized manual demotion and verify loss of access on revalidation.
+5. TC-12 reconciles the private inventory. Sign out test sessions, remove only the matched approved accounts and verify no remaining profiles, sessions, unrevoked refresh tokens or cases and all original departments intact. No broad deletion. On failure stop dependent work, safely reconcile only authorized fixtures and report any unresolved data.

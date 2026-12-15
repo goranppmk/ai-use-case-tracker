@@ -4,7 +4,7 @@ AI Use-Case Tracker is an educational web application for the AI Implementers Ac
 
 ## Current Project State
 
-Phase 02 provides a public introduction at `/` and a recovery page for unknown paths. Phase 03 adds a versioned database migration verified in two clean CI environments and on the dedicated Supabase Free project. Authentication UI and employee and manager workflows remain future work. See [project status](docs/PROJECT_STATUS.md).
+Phase 02 provides a public introduction at `/` and a recovery page for unknown paths. Phase 03 adds a versioned database migration verified in two clean CI environments and on the dedicated Supabase Free project. Phase 04 adds authentication and minimal protected screens. Real Supabase authentication was verified from local preview. See the [Phase 04 review](docs/PHASE_04_CLOSURE.md) and [traceability matrix](docs/PHASE_04_TRACEABILITY.md). Netlify verification is pending. Phase 05 covers Initial Netlify Deployment. Phase 06 covers Employee Use Cases. See [project status](docs/PROJECT_STATUS.md).
 
 ## Official Requirements
 
@@ -41,7 +41,9 @@ The approved target stack is:
 
 ## Environment Variables
 
-No environment file or account is needed. Both variables are optional and unused in Phase 02.
+Public navigation, offline tests and the build work without credentials. For separately authorized live use, supply both values in ignored .env.local before starting Vite or building. Use exactly https://ljeazwtczjdmlegroeha.supabase.co and its approved public publishable or anon key. Restart Vite after changes. Key rotation requires reviewed SHA-256 fingerprints in src/auth/config.ts. Keep .env.example blank. Use localhost or HTTPS with Web Crypto and working storage. Without valid configuration, login and signup show an unavailable state.
+
+The public home links to /login and /register. Both roles may enter /account. Only verified managers may enter /manager. See [security and recovery](docs/SECURITY.md) and [local evidence](docs/TEST_REPORT.md).
 
 - `VITE_SUPABASE_URL`
 - `VITE_SUPABASE_ANON_KEY`
@@ -78,7 +80,7 @@ Repeat the browser checks at the printed preview URL (normally http://localhost:
 
 ## Local database checks
 
-The frontend requires no database. The separate local tests require a working Docker-compatible Linux runtime and the isolation checks in the [operator guide](docs/SECURITY.md). Use the locked Supabase CLI 3.6.0 and supabase-js 2.120.0 development dependencies. In each verified disposable copy, run `npm ci`, then `npm exec -- supabase start` with output suppressed to apply the migration on first startup. Inspect the catalog before `npm run test:db -- setup`. Complete the operator checks and promotion before `npm run test:db -- verify`. Follow the cleanup procedure before `npm exec -- supabase stop`. See [verification evidence](docs/TEST_REPORT.md).
+Offline frontend checks require no database. The separate local tests require a working Docker-compatible Linux runtime and the isolation checks in the [operator guide](docs/SECURITY.md). Use the locked Supabase CLI 3.6.0 and the pinned runtime client supabase-js 2.120.0. In each verified disposable copy, run `npm ci`, then `npm exec -- supabase start` with output suppressed to apply the migration on first startup. Inspect the catalog before `npm run test:db -- setup`. Complete the operator checks and promotion before `npm run test:db -- verify`. Follow the cleanup procedure before `npm exec -- supabase stop`. See [verification evidence](docs/TEST_REPORT.md).
 
 ## Workflow
 

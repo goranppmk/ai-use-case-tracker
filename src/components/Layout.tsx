@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 export default function Layout({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="border-b border-slate-200">
+      <header className="bg-white border-b border-slate-200">
         <div className="container-inner flex items-center gap-3 py-5 font-semibold">
           <svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" className="shrink-0">
             <rect width="36" height="36" rx="10" fill="#1D4ED8" />
@@ -13,10 +13,10 @@ export default function Layout({ children }: { children: ReactNode }) {
           AI Implementers Academy
         </div>
       </header>
-      <main className="container-inner my-auto py-12 text-center">
+      <main className="py-10 container-inner my-auto text-center">
         {children}
       </main>
-      <footer className="border-t border-slate-200">
+      <footer className="bg-white border-t border-slate-200">
         <div className="container-inner flex justify-center py-6">
           <a href="https://github.com/goranppmk/ai-use-case-tracker">
             AI Use-Case Tracker on GitHub

@@ -1,3 +1,52 @@
+# Verification report
+
+## Phase 04 Step 7 | 2026-12-15
+
+**Ready for implementation review.** [Full matrix](PHASE_04_TRACEABILITY.md) and [technical review](PHASE_04_CLOSURE.md). Earlier entries below are historical checkpoints. The approved Step 6 record is now in [hosted verification](HOSTED_VERIFICATION.md).
+
+### Fresh local evidence
+
+- npm.cmd ci --offline --no-audit --no-fund installed 209 packages from cache. npm.cmd ls passed. npm.cmd run test passed 66/66 across eight files (five public application tests and 61 authentication tests). node --test tests/database/diagnostics.test.ts tests/database/report.test.ts passed 31/31. Total 97 passed, zero failed or skipped. Step 5 had 96. The added regression is tests/auth/registration-error.test.tsx.
+- That test renders the application using the real SDK against a mocked HTTP 500 at a synthetic destination. It verifies one POST, explicit uncertainty, Reload guidance and absence of the supplied internal diagnostic, raw provider code and account view. No repeated hosted registration.
+- npm.cmd run typecheck, npm.cmd run lint and npm.cmd run build passed. Vite 8.4.2 transformed 75 modules. Built SPA fallback matched `/* /index.html 200`. Strict compiler settings unchanged. See the technical review for the loader warning and WebAuthn declaration. No standalone formatter configured.
+- Fresh Chrome checks via node build/verify03.mjs, node build/auth04.mjs and node build/cache04.mjs passed. The first covers the credential-free application. In an isolated copy only, a synthetic fingerprint and intercepted API responses exercised dev and preview. Unsafe settings made zero API calls. Each simulated run had 31 intercepted requests. Home, footer, unknown paths, registration, rejected and valid login, account, employee denial, role recheck, refresh, tab logout, failed logout through Back/Forward/reload, storage refusal, 320px layout, enlarged text, keyboard focus and validation alerts were checked. With real back-forward cache enabled the private element was absent on persisted pageshow before verification. These operator scripts and screenshots are local aids. The durable tests and observations are the review evidence.
+- Reviewed tracked changes and untracked candidates against main, git diff --check, ignore rules and empty template. Pattern scans of repository candidates and built assets found no matching credentials. Synthetic invalid settings were absent from inspected served responses, assets, maps and diagnostics. Scans are bounded to these inputs and patterns.
+- Read-only Supabase verification reconfirmed the sole foundation migration, configuration, policy and permission scope, five seed pairs and clean inventory. No new hosted mutation tests or workflow executions. See [hosted record](HOSTED_VERIFICATION.md). The prior five hosted groups are not included in 97.
+
+## Phase 04 authentication through Step 5 | 2026-12-15
+
+Local review only on feature/authentication from db6911c15a294d74ace0f82feb4f8ce31380b568. Preserve the approved specification and plan unchanged. This section records implementation progress separately. No hosted authentication tests, accounts, writes, CI execution, publication or deployment. Additional cost $0.
+
+### Evidence
+
+- Baseline npm test 5/5 and npm run build passed. After reclassifying the pinned SDK, npm ci --offline --no-audit --no-fund installed 209 packages. npm ls passed. npm test passed 65/65 in seven files including the five retained public checks. node --test tests/database/diagnostics.test.ts tests/database/report.test.ts passed 31/31. No failures or skips on the final runs. These 96 local tests do not establish database authorization.
+- npm run typecheck, npm run lint and npm run build passed. No change to strict settings. auth-js 2.120.0 has a WebAuthn declaration conflict with TypeScript 6. A scoped serialization overload in src/auth/webauthn.d.ts addresses TS2430 without disabling declaration checking. Revisit on SDK upgrades. Vite warns about the extensionless configuration import under a future native loader. Current builds pass. No separate formatter configured.
+- During development the initial tests used a Promise helper above the TS target, counted a prior subscription and omitted the origin mock. Replaced the helper, checked disposal before simulating StrictMode remount and supplied the synthetic origin. No existing tests removed.
+- Local Chrome operator scripts are ignored artifacts. node build/verify03.mjs checked credential-free development and preview. node build/auth04.mjs exercised an isolated copy on 5461 and 4461 with a synthetic test fingerprint replacing the approved one only in the copy. Browser traffic to the API was intercepted and answered locally. Both modes passed, with zero API calls for unsafe settings and 31 intercepted requests per simulated run. No test mode in application code. node build/cache04.mjs enabled actual Chrome back-forward caching. A persisted pageshow observed no private view before revalidation.
+- Invalid synthetic key checks covered served responses, generated JavaScript, assets, source maps, browser console and operator output. Local secret pattern checks cover repository candidates and credential-free dist. These checks cannot exclude every possible secret format. No public or private environment values were written to the template. Migration and database enforcement unchanged.
+- No screen reader or live provider behavior is certified. Browser checks cover focus, labels, alerts, masking, keyboard and layout. The screenshots in ignored build/review04 use only synthetic views.
+
+### Local traceability
+
+Each row describes local evidence only. The right column explicitly reserves live outcomes. See the approved [matrix](../_plans/authentication.md#requirement-traceability) for full many-to-many relationships.
+
+| Scenario | Local evidence and covered identifiers | Live evidence remaining |
+|---|---|---|
+| TC-01 | PASS. config.test.ts and unsafe dev/preview probes. FR-01, SEC-01, EC-07, AC-01 | Approved key with real Auth |
+| TC-02 | PASS. validation.test.ts and forms.test.tsx check five pairs, metadata, required inputs, password and stale UUID. FR-03, FR-04, SEC-03, SEC-05, EC-01, AC-02, AC-03 | Current server validation |
+| TC-03 | Hosted NOT RUN. Simulated signup reached account and verified metadata. FR-05, FR-06, SEC-03, SEC-05, EC-02, AC-02, AC-03 | Real signup, duplicate, invalid input and persisted profile counts |
+| TC-04 | PASS. client and forms tests cover opaque rejection, duplicate, missing session and uncertainty. FR-06, FR-08, EC-02, EC-03, AC-03, AC-08 | Reconcile any real ambiguous result |
+| TC-05 | PASS locally. Client tests compare generic errors. Chrome simulated failed then successful login. FR-07, AC-04 | Valid, wrong password and unknown email |
+| TC-06 | PASS locally. Chrome reload, successful logout, second tab and protected direct entry. FR-09, FR-11, FR-12, SEC-04, EC-06, AC-05 | Real restoration, logout and independent context |
+| TC-07 | PASS. session.test.tsx covers deferred callbacks, cleanup, changed identity, expiration, renewal and delayed responses. FR-09, FR-12, SEC-04, EC-04, EC-05, AC-05, AC-07 | No live expiry manipulation |
+| TC-08 | PASS locally. routes tests and Chrome cover metadata, employee denial, manager admission and demotion on visibility. FR-10, FR-11, SEC-03, SEC-04, SEC-05, AC-06 | Real role transitions and independent checks |
+| TC-09 | PASS. Client and route tests cover missing, multiple, unreadable, mismatched and invalid profiles. FR-10, SEC-04, EC-03, EC-05, AC-07 | Never corrupt hosted profiles to simulate failure |
+| TC-10 | PASS. Forms, session and browser checks cover duplicate submission, timeout, blocked storage, throttling, logout failure before/after local removal, replacement session, Back, Forward and reload. FR-08, FR-12, SEC-02, SEC-04, EC-06, EC-07, EC-08, AC-04, AC-08 | No deliberate live outage |
+| TC-11 | PASS locally. Chrome keyboard Tab, Enter, first-error focus, four alerts, 320px, enlarged text and desktop screenshots. FR-02, FR-13, AC-09 | Manual assistive technology review recommended |
+| TC-12 | PASS locally. Existing public tests, browser navigation, nested recovery, footer, SPA fallback, regression, Git and asset checks. FR-01, FR-02, FR-13, SEC-01, SEC-02, SEC-05, AC-09, AC-10 | Step 6 fixture reconciliation and cleanup |
+
+Local Steps 1 through 5 complete for review. Step 6 and final Step 7 acceptance remain open. No full Phase 04 acceptance claimed.
+
 # Phase 03 verification report
 
 ## Step 7 regression and read-only review, 2026-12-15

@@ -1,11 +1,17 @@
+import AuthProvider from './auth/AuthProvider'
+import AuthenticatedLayout from './components/AuthenticatedLayout'
 import Layout from './components/Layout'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
 
 export default function App() {
+  const path = window.location.pathname
+  const account = ['/login', '/register', '/account', '/manager'].includes(path)
   return (
-    <Layout>
-      {window.location.pathname === '/' ? <Home /> : <NotFound />}
-    </Layout>
+    <AuthProvider>
+      <Layout>
+        {path === '/' ? <Home /> : account ? <AuthenticatedLayout path={path} /> : <NotFound />}
+      </Layout>
+    </AuthProvider>
   )
 }
