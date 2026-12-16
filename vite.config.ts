@@ -15,6 +15,6 @@ export default defineConfig(async ({ mode }) => {
       'import.meta.env.VITE_SUPABASE_ANON_KEY': JSON.stringify(key ?? ''),
     },
     plugins: [react(), tailwind()],
-    test: { environment: 'jsdom', include: ['tests/**/*.test.tsx', 'tests/auth/**/*.test.ts'] },
+    test: { environment: 'jsdom', include: ['tests/**/*.test.tsx', 'tests/auth/**/*.test.ts', 'tests/useCases/**/*.test.ts'] },
   }
 })

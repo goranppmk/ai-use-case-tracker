@@ -51,3 +51,51 @@ it.each(['missing', 'inaccessible', '-1', '1.5', 'later', '0'])(
     expect(await api.submit(signup)).toContain('wait time is unknown')
     expect(send).toHaveBeenCalledTimes(1)
   })
+
+it('blocks an insert when the SDK supplies another bearer at dispatch', async () => {
+  const send = vi.fn(async () => Response.json([]))
+  vi.stubGlobal('fetch', send)
+  const api = await (await import('../../src/auth/client')).client()
+  const scope = new AbortController()
+  const verify = vi.fn(async () => {})
+  const session = { access_token: 'first', user: { id: crypto.randomUUID() } } as import('@supabase/supabase-js').Session
+  const cases = api.cases(session, scope.signal, verify)
+  const result = await cases.write({
+    kind: 'create', baseline: new Set(),
+    input: { title: 'Report', problem: 'Text', ai_tool: 'Claude',
+      department_id: crypto.randomUUID(), hours_saved_per_week: '1' },
+  }, scope.signal)
+  expect(result).toBe('uncertain')
+  expect(verify).toHaveBeenCalledOnce()
+  expect(send).not.toHaveBeenCalled()
+})
+
+it('sends one bound insert with the matching SDK session bearer', async () => {
+  const user = { id: crypto.randomUUID() }
+  const token = 'offline-access'
+  const fields = { title: 'Report', problem: 'Text', ai_tool: 'Claude',
+    department_id: crypto.randomUUID(), hours_saved_per_week: '0.1234567890123456789' }
+  const id = crypto.randomUUID()
+  const send = vi.fn<typeof fetch>()
+    .mockResolvedValueOnce(Response.json({ user, access_token: token, refresh_token: 'offline-refresh',
+      token_type: 'bearer', expires_in: 3600 }))
+    .mockResolvedValueOnce(Response.json([{ ...fields, id, user_id: user.id,
+      created_at: '2026-12-16T12:00:00Z', status: 'Idea', manager_comment: null }], { status: 201 }))
+  vi.stubGlobal('fetch', send)
+  const api = await (await import('../../src/auth/client')).client()
+  expect(await api.submit(input)).toBeNull()
+  const session = await api.current()
+  if (!session) throw new Error('Expected offline session')
+  send.mockClear()
+  const signal = new AbortController().signal
+  const verify = vi.fn(async () => {})
+  const cases = api.cases(session, signal, verify)
+  expect(await cases.write({ kind: 'create', baseline: new Set(), input: fields }, signal)).toEqual({ id })
+  expect(send).toHaveBeenCalledOnce()
+  const [url, init] = send.mock.calls[0]
+  expect(new URL(String(url)).pathname).toBe('/rest/v1/use_cases')
+  expect(init?.method).toBe('POST')
+  expect(new Headers(init?.headers).get('Authorization')).toBe('Bearer ' + token)
+  expect(JSON.parse(String(init?.body))).toEqual(fields)
+  expect(verify).not.toHaveBeenCalled()
+})

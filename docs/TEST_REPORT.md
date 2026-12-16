@@ -484,3 +484,54 @@ No images, migrations, Auth records, role promotions or database changes. No equ
 | TC-12 | Merge evidence checked. Rehearsal, two-run comparison and separate hosted evidence pending. |
 
 See the [plan](../_plans/database-foundation-and-security.md#requirement-traceability) for exact scenario mapping and [security guide](SECURITY.md) for remaining operator steps.
+
+## Phase 06 offline implementation
+
+**Final review update.** Independent review approved P1 and P2. The owner accepted Phase 06. The final automated result was **166/166** (135 Vitest and 31 offline diagnostics). The 50 targeted checks are included in that count. [Owner-reported Supabase verification](HOSTED_VERIFICATION.md#phase-06-owner-verification) separately confirmed exact storage of `3.123456789123456789` and review preservation under a simulated SQL manager identity. [Acceptance evidence](ACCEPTANCE_CHECKLIST.md#phase-06-employee-use-cases) distinguishes the remaining coverage limits. No tests were repeated for this update.
+
+### Historical pre-correction results
+
+2026-12-16 on feature/employee-use-cases, based on 1fc4cc8. Independent specification and plan reviews approved. Implementation review pending. All new requests used synthetic fixtures. No hosted access or changes to the database, dependencies or environment configuration.
+
+| Command | Result |
+|---|---|
+| npm.cmd test | Before edits 79/79. Final 131/131 across 12 files. Retained 5 application and 74 authentication tests. Added 1 bearer mismatch, 16 model, 17 repository and 18 workspace tests. |
+| node --test tests/database/diagnostics.test.ts tests/database/report.test.ts | 31/31 offline diagnostics. Executed once, unchanged inputs. |
+| npm.cmd run typecheck | Both TypeScript projects passed. |
+| npm.cmd run lint | Passed with zero warnings. |
+| npm.cmd run build | Baseline and final passed. Existing Vite future native loader warning about the extensionless config import remains. |
+| node build/browser06.mjs | Both Chrome workflows passed. Local ignored harness uses existing Playwright Core, an isolated Vite preview copy with a synthetic fingerprint, loopback and intercepted requests. |
+| git diff --check | Checked tracked changes. No formatter script is configured. |
+
+Total 162 distinct automated tests passed, zero failed or skipped. Intermediate checks used npm.cmd test -- tests/useCases, focused workspace and auth/throttle suites. Corrected projection result typing, parameterized array fixtures, missing jsdom dialog methods and initial loading readiness. The final suite includes all affected checks. vite.config.ts now discovers the new .test.ts files.
+
+### Acceptance and evidence
+
+| Criteria | Evidence and limits |
+|---|---|
+| AC-01, TC-01 | Real SDK with stubbed fetch verified owner filters, timestamp and UUID order, microsecond cursor encoding, short pages, duplicate IDs, malformed rows and failed continuations. Both role fixtures exercise the same list. No snapshot guarantee during pagination. |
+| AC-02 and AC-03, TC-02–04 | Both roles, five tools, exact numeric limits, retained fields, department removal, lookup recovery and insert projection. Chrome inspected the submitted long fraction. Real persistence pending. |
+| AC-04, TC-05 | Both roles and four statuses, latest values, cancellation, changed fields only, concurrent review response and refreshed comments. Verified title-only payload omits precise hours. Real concurrent timing and older-row ordering after an integrated edit remain unobserved. |
+| AC-05, TC-06 | Duplicate titles, selected ID, cancel, Escape, confirmation, denial, missing row, final empty list and focus. Fresh simulated reads confirmed removal. |
+| AC-06, TC-07–08 | Reused real Phase 03 evidence below for unchanged controls. New owner filtering verified offline. |
+| AC-07, TC-09–10 | Delayed validation and reads, double activation, bearer mismatch before fetch, pagehide, revoked profile, same-role change, zero responses, failed refresh, single and multiple identical candidates, delayed appearance and review barrier. A match cannot prove request identity. No retries. Cross-tab or independent reload exactly-once delivery remains outside the guarantee. |
+| AC-08, TC-11 | Chrome at 360 × 820 as employee and 1280 × 820 as manager. Signed-out redirect, keyboard creation, invalid field focus, edit with review change, modal Escape and deletion, focus restoration, inert markup, multiline text, long values and document width checks. Back navigation discarded drafts. Also dispatched persisted pagehide/pageshow and checked concealment and fresh load. Actual browser cache admission was not measured. Logout and Back returned to login. |
+| AC-09, TC-12 | Baseline and quality results above. No remote workflow. |
+
+To repeat browser checks offline, use the local harness where available. In a disposable preview intercept every non-loopback request before navigation, simulate login, profile and departments, return owned rows followed by empty cursor pages, and capture POST, PATCH and DELETE. Use Tab and Enter, submit blank first, then enter a long markup title and multiline problem, choose a tool and department, and enter 0.1234567890123456789. Edit only the title while returning Testing and a multiline comment. Dismiss deletion with Escape before confirming. Check focus, navigation and session recovery as above.
+
+### Reused real evidence and gaps at the time of offline testing
+
+The [2026-12-15 foundation matrix](PHASE_03_TRACEABILITY.md) FR-07–11 and SEC-01–07, [hosted record](HOSTED_VERIFICATION.md) and Phase 03 ledger here record 74 setup and 4,121 verification assertions. TC-07 reuses anonymous denials, two employees with independent identities, owner CRUD, cross-author isolation, manager-wide reads, permitted reviews and refused foreign business edits and deletes. TC-08 reuses forged author, protected insert, reassignment, employee review, invalid tool, stale department and negative hours denials with independent snapshots, plus defaults and advancing edit/review timestamps. These checks predate the new UI.
+
+No Docker or Podman CLI was available for the isolated local procedure. No hosted testing was authorized. In a separately authorized isolated environment, verify the new hours_saved_per_week::text projection and decimal string writes through PostgREST, including precision after reload and title-only updates. Check returned representations, account-specific list order after editing an older case during a real manager review, and persistence after deletion with independent reads. Follow [isolation and cleanup](SECURITY.md). Do not repeat unchanged authorization probes without a new evidence gap.
+
+### Phase 06 independent review corrections, 2026-12-16
+
+P1 retains comparison data in memory across verified generations for the same author and session tag. An outstanding write blocks further submissions. Fresh owner reads and explicit review are required after uncertain outcomes. No request is replayed. Account or session replacement discards the barrier. This does not provide cross-tab or full reload idempotency.
+P2 exercises the real client with synthetic login and intercepted fetch. Matching bearer sent one insert, mismatch sent none.
+
+- npm.cmd test -- tests/useCases/workspace.test.tsx tests/auth/throttle.test.ts tests/auth/session.test.tsx passed 50/50.
+- npm.cmd test passed 135/135. node --test tests/database/diagnostics.test.ts tests/database/report.test.ts passed 31/31. Total 166/166, including four new regressions. No failures or skips.
+- npm.cmd run typecheck, npm.cmd run lint, npm.cmd run build and git diff --check passed. Existing Vite warning unchanged.
+- The correction run included no new browser or hosted tests. Independent approval and manual verification followed this run. See the final review update above.

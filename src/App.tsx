@@ -6,7 +6,7 @@ import NotFound from './pages/NotFound'
 
 export default function App() {
   const path = window.location.pathname
-  const account = ['/login', '/register', '/account', '/manager'].includes(path)
+  const account = ['/login', '/register', '/account', '/manager', '/my-use-cases'].includes(path)
   return (
     <AuthProvider>
       <Layout>

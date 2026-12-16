@@ -8,7 +8,7 @@ vi.mock('../../src/auth/client', () => ({
   client: async () => ({
     current: async () => ({ access_token: 'mock', user: { user_metadata: { role: 'manager' } },
       expires_at: Date.now()/1000 + 1000 }),
-    tag: async () => 'tag', subscribe: () => () => {}, profile,
+    cases: () => ({}), tag: async () => 'tag', subscribe: () => () => {}, profile,
   }),
 }))
 afterEach(() => { cleanup(); profile.mockReset() })

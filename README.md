@@ -4,7 +4,7 @@ AI Use-Case Tracker is an educational web application for the AI Implementers Ac
 
 ## Current Project State
 
-Phase 02 provides a public introduction at `/` and a recovery page for unknown paths. Phase 03 adds a versioned database migration verified in two clean CI environments and on the dedicated Supabase Free project. Phase 04 adds authentication and minimal protected screens. Real Supabase authentication was verified from local preview. See the [Phase 04 review](docs/PHASE_04_CLOSURE.md) and [traceability matrix](docs/PHASE_04_TRACEABILITY.md). The published release passed signed-out route checks. Independent review and owner acceptance are complete. Publication remains pending. Phase 05 covers Initial Netlify Deployment. Phase 06 covers Employee Use Cases. See [project status](docs/PROJECT_STATUS.md).
+Phase 02 provides a public introduction at `/` and a recovery page for unknown paths. Phase 03 adds a versioned database migration verified in two clean CI environments and on the dedicated Supabase Free project. Phase 04 adds authentication and minimal protected screens. Real Supabase authentication was verified from local preview. See the [Phase 04 review](docs/PHASE_04_CLOSURE.md) and [traceability matrix](docs/PHASE_04_TRACEABILITY.md). The published release passed signed-out route checks. Independent review and owner acceptance are complete. Phase 05 closed after publication. Phase 06 passed independent review after P1/P2 corrections. The owner accepted the implementation and [recorded manual Supabase checks](docs/HOSTED_VERIFICATION.md#phase-06-owner-verification). Commit approval is pending. See [project status](docs/PROJECT_STATUS.md).
 
 ## Official Requirements
 
@@ -43,7 +43,7 @@ The approved target stack is:
 
 Public navigation, offline tests and the build work without credentials. For separately authorized live use, supply both values in ignored .env.local before starting Vite or building. Use exactly https://ljeazwtczjdmlegroeha.supabase.co and its approved public publishable or anon key. Restart Vite after changes. Key rotation requires reviewed SHA-256 fingerprints in src/auth/config.ts. Keep .env.example blank. Use localhost or HTTPS with Web Crypto and working storage. Without valid configuration, login and signup show an unavailable state.
 
-The public home links to /login and /register. Both roles may enter /account. Only verified managers may enter /manager. See [security and recovery](docs/SECURITY.md) and [local evidence](docs/TEST_REPORT.md).
+The public home links to /login and /register. Both roles may enter /account and follow **My use cases** to /my-use-cases. Each person sees only their own entries, even as a manager. Use Refresh to retrieve current reviews. Estimates remain decimal strings in src/useCases/ and are independent of dashboard savings. If a write cannot be confirmed, review the refreshed list before starting another action. Never repeat an uncertain submission. Session changes and hiding the page discard drafts. Only verified managers may enter /manager. See [security and recovery](docs/SECURITY.md) and [local evidence](docs/TEST_REPORT.md).
 
 - `VITE_SUPABASE_URL`
 - `VITE_SUPABASE_ANON_KEY`

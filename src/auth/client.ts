@@ -1,4 +1,5 @@
 import { createClient, type Session } from '@supabase/supabase-js'
+import { repository } from '../useCases/repository'
 import { approvedKey, digest, origin } from './config'
 import type { Credentials } from './validation'
 import { cooldown, recordLimit } from './cooldown'
@@ -21,6 +22,7 @@ export function checkedURL(input: RequestInfo | URL) {
 }
 
 function connect(key: string) {
+  const bindings = new WeakMap<AbortSignal, { bearer: string, verify: () => Promise<void> }>()
   let rejected = false
   let logoutTarget = ''
   let revoked = false
@@ -30,6 +32,14 @@ function connect(key: string) {
       fetch: async (input, init) => {
         const url = checkedURL(input)
         if (rejected) throw configurationError
+        if (/^\/rest\/v1\/(use_cases|departments)$/.test(url.pathname)) {
+          const expected = init?.signal && bindings.get(init.signal)
+          if (!expected || init?.signal?.aborted) throw new Error()
+          if (new Headers(init?.headers).get('Authorization') !== expected.bearer) {
+            await expected.verify()
+            throw new Error()
+          }
+        }
         const logout = url.pathname === '/auth/v1/logout'
         if (logout) {
           const token = new Headers(init?.headers).get('Authorization')?.split(' ')[1]
@@ -66,6 +76,13 @@ function connect(key: string) {
   }
 
   return {
+    cases(session: Session, scope: AbortSignal, verify: () => Promise<void>) {
+      return repository(sdk, session.user.id, verify, signal => {
+        const bound = AbortSignal.any([scope, signal, AbortSignal.timeout(20000)])
+        bindings.set(bound, { bearer: 'Bearer ' + session.access_token, verify })
+        return bound
+      })
+    },
     subscribe(change: () => void) {
       const { data } = sdk.auth.onAuthStateChange(() => { change() })
       return () => data.subscription.unsubscribe()

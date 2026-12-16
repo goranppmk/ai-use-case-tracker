@@ -1,5 +1,5 @@
 import { client, configurationError, unavailable, type Client } from './client'
-import { pendingKey, pendingLogout, storageFailure, type State } from './state'
+import { pendingKey, pendingLogout, storageFailure, type Access, type State } from './state'
 import type { Credentials } from './validation'
 
 const waitMessage = 'This request is taking too long. Reload to check your session before trying again.'
@@ -16,6 +16,15 @@ const config: State = {
 export function controller(render: (state: State) => void) {
   let api: Client
   let unsubscribe: (() => void) | undefined
+  let scope: AbortController | undefined
+  // A verified generation can expire without ending the underlying session.
+  let owner = ''
+  let barrier: Access['barrier'] = {}
+  function clearBarrier() {
+    delete barrier.current
+    barrier = {}
+    owner = ''
+  }
   let generation = 0
   let stopped = false
   let busy = false
@@ -32,6 +41,11 @@ export function controller(render: (state: State) => void) {
   }
 
   function invalidate() {
+    if (scope) {
+      scope.abort()
+      scope = undefined
+      document.querySelector<HTMLElement>('[data-private]')?.setAttribute('hidden', '')
+    }
     window.clearTimeout(timer)
     window.clearTimeout(expiry)
     window.clearTimeout(scheduled)
@@ -76,6 +90,7 @@ export function controller(render: (state: State) => void) {
       if (pending === 'unknown' && session) return show(unmatched)
       const tag = session ? await api.tag(session) : ''
       if (id !== generation) return
+      if (!session || tag !== target || owner !== session.user.id) clearBarrier()
       target = tag
       if (pending) {
         show(session && pending !== tag ? unmatched : {
@@ -98,9 +113,27 @@ export function controller(render: (state: State) => void) {
       const remaining = (session.expires_at ?? 0) * 1000 - Date.now()
       if (remaining <= 0) throw new Error()
       expiry = window.setTimeout(change, Math.min(remaining, 2147483647))
-      show({ phase: role })
+      owner = session.user.id
+      scope = new AbortController()
+      const signal = scope.signal
+      const cases = api.cases(session, signal, async () => {
+        if (signal.aborted) throw new Error()
+        try {
+          if ((await api.current())?.access_token !== session.access_token || signal.aborted ||
+            marker() !== null || await api.profile(session) !== role || signal.aborted ||
+            (await api.current())?.access_token !== session.access_token) throw new Error()
+        } catch {
+          if (!signal.aborted) {
+            invalidate()
+            fail(undefined)
+          }
+          throw new Error()
+        }
+      })
+      show({ phase: role, access: { generation: id, signal, cases, barrier } })
     } catch (error) {
       if (id !== generation) return
+      if (scope) invalidate()
       if (pending === 'unknown') show(unmatched)
       else if (pending) show({ phase: 'unconfirmed', message: uncertain, recovery: 'reload' })
       else fail(error)
@@ -169,6 +202,7 @@ export function controller(render: (state: State) => void) {
   async function logout() {
     if (busy || stopped || !api) return
     busy = true
+    clearBarrier()
     const lastRecovery = last.recovery
     const id = begin('loggingOut')
     const original = target
@@ -261,7 +295,8 @@ export function controller(render: (state: State) => void) {
   function restore(event: PageTransitionEvent) {
     if (event.persisted) {
       conceal()
-      location.reload()
+      if (barrier.current) change()
+      else location.reload()
     }
   }
   return {
@@ -275,6 +310,7 @@ export function controller(render: (state: State) => void) {
       void start()
       return () => {
         stopped = true
+        clearBarrier()
         invalidate()
         unsubscribe?.()
         window.removeEventListener('pagehide', conceal)
