@@ -4,7 +4,13 @@ AI Use-Case Tracker is an educational web application for the AI Implementers Ac
 
 ## Current Project State
 
-Phase 02 provides a public introduction at `/` and a recovery page for unknown paths. Phase 03 adds a versioned database migration verified in two clean CI environments and on the dedicated Supabase Free project. Phase 04 adds authentication and minimal protected screens. Real Supabase authentication was verified from local preview. See the [Phase 04 review](docs/PHASE_04_CLOSURE.md) and [traceability matrix](docs/PHASE_04_TRACEABILITY.md). The published release passed signed-out route checks. Independent review and owner acceptance are complete. Phase 05 closed after publication. Phase 06 passed independent review after P1/P2 corrections. The owner accepted the implementation and [recorded manual Supabase checks](docs/HOSTED_VERIFICATION.md#phase-06-owner-verification). Commit approval is pending. See [project status](docs/PROJECT_STATUS.md).
+Phase 02 provides a public introduction at `/` and a recovery page for unknown paths. Phase 03 adds a versioned database migration verified in two clean CI environments and on the dedicated Supabase Free project. Phase 04 adds authentication and minimal protected screens. Real Supabase authentication was verified from local preview. See the [Phase 04 review](docs/PHASE_04_CLOSURE.md) and [traceability matrix](docs/PHASE_04_TRACEABILITY.md). The published release passed signed-out route checks. Independent review and owner acceptance are complete. Phase 05 closed after publication. Phase 06 passed independent review after P1/P2 corrections. The owner accepted the implementation and [recorded manual Supabase checks](docs/HOSTED_VERIFICATION.md#phase-06-owner-verification). Phase 06 closed on 2026-12-16 after PR #5 and production smoke checks. See [project status](docs/PROJECT_STATUS.md).
+
+## Phase 07 local review
+
+Verified managers can open Manager access from My account or visit /manager. Manager Review lists all cases with author names. Department and status filters intersect. Use Review to change status, comment or both. Clear the comment to remove it. Reopen after a conflict to inspect the current values. My use cases remains personal for both roles.
+
+An interrupted save may still execute. Refresh checks current records without resending. A matching value alone cannot confirm completion. If the server outcome remains unknown, further review changes stay blocked in this session. Do not repeat the write. See [local results](docs/TEST_REPORT.md#phase-07-local-review) and [pending real checks](tests/managerReview/verification.md).
 
 ## Official Requirements
 

@@ -1,6 +1,12 @@
 # Initial Netlify Deployment
 
-Phase 05 remains open. The owner reported two successful manual releases before specification approval, with production variables configured between them, processed redirects and working HTTPS. Published identity requires separate verification.
+## Phase 06 release
+
+Owner-confirmed closure on 2026-12-16. PR #5 merged at 2f7086ba173c09c8884557c35a140758fb50fdcd. The Netlify production publication displayed 21:36 with unverified timezone. Owner smoke checks passed 5/5. Local main was clean and synchronized (0 ahead, 0 behind).
+
+## Historical Phase 05 evidence
+
+Phase 05 was open at this point. The owner reported two successful manual releases before specification approval, with production variables configured between them, processed redirects and working HTTPS. Published identity requires separate verification.
 
 ## Step 2 — Capacity and charge protection
 

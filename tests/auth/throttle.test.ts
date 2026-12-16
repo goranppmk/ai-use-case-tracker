@@ -99,3 +99,90 @@ it('sends one bound insert with the matching SDK session bearer', async () => {
   expect(JSON.parse(String(init?.body))).toEqual(fields)
   expect(verify).not.toHaveBeenCalled()
 })
+
+it.each([true, false])('binds manager pages and the author RPC to the session (match %s)', async match => {
+  const user = { id: crypto.randomUUID() }
+  const send = vi.fn<typeof fetch>()
+    .mockResolvedValueOnce(Response.json({ user, access_token: 'offline-manager', refresh_token: 'offline-refresh',
+      token_type: 'bearer', expires_in: 3600 }))
+    .mockImplementation(async () => Response.json([]))
+  vi.stubGlobal('fetch', send)
+  const api = await (await import('../../src/auth/client')).client()
+  expect(await api.submit(input)).toBeNull()
+  const session = await api.current()
+  if (!session) throw new Error('Missing fixture')
+  send.mockClear()
+  const signal = new AbortController().signal
+  const manager = api.reviews(match ? session : { ...session, access_token: 'other' }, signal, async () => {})
+  if (!match) {
+    await expect(manager.load(signal)).rejects.toThrow()
+    expect(send).not.toHaveBeenCalled()
+    return
+  }
+  expect((await manager.load(signal)).rows).toEqual([])
+  expect(send.mock.calls.map(([url]) => new URL(String(url)).pathname).sort()).toEqual([
+    '/rest/v1/departments', '/rest/v1/rpc/case_authors', '/rest/v1/use_cases',
+  ])
+  for (const [, init] of send.mock.calls) {
+    expect(new Headers(init?.headers).get('Authorization')).toBe('Bearer offline-manager')
+  }
+})
+
+it.each([true, false])('distinguishes a blocked bearer from a lost PATCH (match %s)', async match => {
+  const user = { id: crypto.randomUUID() }
+  const send = vi.fn<typeof fetch>()
+    .mockResolvedValueOnce(Response.json({ user, access_token: 'offline-manager', refresh_token: 'offline-refresh',
+      token_type: 'bearer', expires_in: 3600 }))
+    .mockRejectedValue(new TypeError('lost'))
+  vi.stubGlobal('fetch', send)
+  const api = await (await import('../../src/auth/client')).client()
+  expect(await api.submit(input)).toBeNull()
+  const session = await api.current()
+  if (!session) throw new Error()
+  send.mockClear()
+  const signal = new AbortController().signal
+  const manager = api.reviews(match ? session : { ...session, access_token: 'other' }, signal, async () => {})
+  const id = crypto.randomUUID()
+  const pending = { id, patch: { status: 'Testing' }, state: 'sending' } as const
+  await manager.write({ id, status: 'Idea', user_id: user.id, title: 'Report', problem: 'Text',
+    ai_tool: 'Other', department_id: crypto.randomUUID(), manager_comment: null,
+    hours_saved_per_week: '1', created_at: '2026-12-16T12:00:00Z' }, pending, signal)
+  expect(send).toHaveBeenCalledTimes(match ? 1 : 0)
+  expect(pending.state).toBe(match ? 'unknown' : 'rejected')
+})
+
+it.each(['before', 'during SDK preparation', 'after'])('aborts %s actual PATCH dispatch', async when => {
+  const user = { id: crypto.randomUUID() }
+  const scope = new AbortController()
+  const send = vi.fn<typeof fetch>()
+    .mockResolvedValueOnce(Response.json({ user, access_token: 'offline-manager', refresh_token: 'offline-refresh',
+      token_type: 'bearer', expires_in: 3600 }))
+    .mockImplementation(async () => {
+      scope.abort()
+      throw new DOMException('Cancelled', 'AbortError')
+    })
+  vi.stubGlobal('fetch', send)
+  const api = await (await import('../../src/auth/client')).client()
+  expect(await api.submit(input)).toBeNull()
+  const session = await api.current()
+  if (!session) throw new Error()
+  send.mockClear()
+  const signal = new AbortController().signal
+  const manager = api.reviews(session, scope.signal, async () => {})
+  if (when === 'before') scope.abort()
+  if (when === 'during SDK preparation') {
+    const combine = AbortSignal.any.bind(AbortSignal)
+    vi.spyOn(AbortSignal, 'any').mockImplementationOnce(signals => {
+      const bound = combine(signals)
+      queueMicrotask(() => scope.abort())
+      return bound
+    })
+  }
+  const id = crypto.randomUUID()
+  const pending = { id, patch: { status: 'Testing' }, state: 'sending' } as const
+  await manager.write({ id, status: 'Idea', user_id: user.id, title: 'Report', problem: 'Text',
+    ai_tool: 'Other', department_id: crypto.randomUUID(), manager_comment: null,
+    hours_saved_per_week: '1', created_at: '2026-12-16T12:00:00Z' }, pending, signal)
+  expect(send).toHaveBeenCalledTimes(when === 'after' ? 1 : 0)
+  expect(pending.state).toBe(when === 'after' ? 'unknown' : 'rejected')
+})

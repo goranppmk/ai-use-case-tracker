@@ -71,7 +71,13 @@ export function matches(row: Case, patch: Partial<Fields>) {
 }
 
 export function decode(row: Case, owner: string): Case {
-  if (row.user_id !== owner || typeof row.id !== 'string' || typeof row.department_id !== 'string' ||
+  if (row.user_id !== owner) throw new Error()
+  return decodeCase(row)
+}
+
+export function decodeCase(row: Case): Case {
+  if (typeof row.user_id !== 'string' || !uuid.test(row.user_id) ||
+    typeof row.id !== 'string' || typeof row.department_id !== 'string' ||
     typeof row.created_at !== 'string' || !uuid.test(row.id) || !uuid.test(row.department_id) ||
     !timestamp.test(row.created_at) || !statuses.includes(row.status) ||
     !tools.includes(row.ai_tool) || typeof row.title !== 'string' || typeof row.problem !== 'string' ||

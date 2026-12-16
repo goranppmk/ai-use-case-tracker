@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { changes, decode, matches, uuid, type Case, type Department, type Fields } from './model'
 
-const projection = 'id,user_id,created_at,title,problem,ai_tool,department_id,hours_saved_per_week::text,status,manager_comment'
+export const projection = 'id,user_id,created_at,title,problem,ai_tool,department_id,hours_saved_per_week::text,status,manager_comment'
 export type Intent =
   | { kind: 'create', input: Fields, baseline: Set<string> }
   | { kind: 'update', input: Fields, original: Case }
@@ -10,7 +10,11 @@ export type Outcome = 'missing' | 'rejected' | 'department' | 'uncertain' | { id
 
 type Result = { data: unknown, error: { code: string } | null, status: number }
 
-export function repository(sdk: SupabaseClient, owner: string, verify: () => Promise<void>,
+export function beforeCase({ created_at: time, id }: Case) {
+  return `created_at.lt.${time},and(created_at.eq.${time},id.lt.${id})`
+}
+
+export function readSupport(sdk: SupabaseClient, verify: () => Promise<void>,
   bind: (signal: AbortSignal) => AbortSignal) {
   async function rows(request: PromiseLike<Result>) {
     const { data, error, status } = await request
@@ -37,6 +41,12 @@ export function repository(sdk: SupabaseClient, owner: string, verify: () => Pro
     }
   }
 
+  return { rows, departments }
+}
+
+export function repository(sdk: SupabaseClient, owner: string, verify: () => Promise<void>,
+  bind: (signal: AbortSignal) => AbortSignal) {
+  const { rows, departments } = readSupport(sdk, verify, bind)
   function owned() {
     return sdk.from('use_cases').select(projection).eq('user_id', owner)
   }
@@ -48,10 +58,7 @@ export function repository(sdk: SupabaseClient, owner: string, verify: () => Pro
     for (;;) {
       const query = owned().order('created_at', { ascending: false })
         .order('id', { ascending: false }).limit(50)
-      if (cursor) {
-        const { created_at: time, id } = cursor
-        query.or(`created_at.lt.${time},and(created_at.eq.${time},id.lt.${id})`)
-      }
+      if (cursor) query.or(beforeCase(cursor))
       const batch = await rows(query.abortSignal(bind(signal)).retry(false))
       if (!batch.length) {
         // An empty page can also mean that profile access disappeared mid-read.
