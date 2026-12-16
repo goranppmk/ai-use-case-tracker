@@ -1,5 +1,19 @@
 # Mandatory Acceptance Checklist
 
+## Phase 05 review candidate
+
+| Criteria | Evidence | State |
+|---|---|---|
+| AC-01 | [First-parent inventory](PHASE_04_CLOSURE.md) | Verified |
+| AC-02 | [Provider screenshot review and exception](DEPLOYMENT.md) | ACCEPTED with timestamp limitation: publication timezone unavailable |
+| AC-03 | [Signed-out Chrome checks](TEST_REPORT.md) | PASS: original routes plus four supplemental protected document and redirect checks |
+| AC-04 | [15 owner passes and deletion](HOSTED_VERIFICATION.md) | Recorded |
+| AC-05 | [Timestamped database snapshot](HOSTED_VERIFICATION.md) | Passed |
+| AC-06 | [Free capacity and controls](DEPLOYMENT.md) | Passed for executed work only |
+| AC-07 | [Recovery](DEPLOYMENT.md) and [test evidence](TEST_REPORT.md) | APPROVED: second independent review and owner acceptance on 2026-12-16 |
+
+No formal closure or publication approval. A checked configuration item does not prove a subsequent automatic deployment.
+
 Status values:
 
 - `[ ]` Not verified
@@ -106,19 +120,19 @@ Verified at the database/API layer only. See the [evidence matrix](PHASE_03_TRAC
 - [x] `.env.example` is tracked and contains no real values
 - [x] The frontend uses only the Supabase anon/publishable key
 - [ ] The service-role key is absent from frontend code, GitHub, Netlify, logs, and public documentation
-- [ ] Netlify is connected to the GitHub repository
-- [ ] Automatic deployment from main is configured
-- [ ] Netlify environment variables are configured
+- [x] Netlify is connected to the GitHub repository
+- [x] Automatic deployment from main is configured
+- [x] Netlify environment variables are configured
 - [x] `public/_redirects` contains `/* /index.html 200`
-- [ ] Supabase Auth Site URL uses the Netlify URL
-- [x] Email confirmation is disabled for the demonstration project
-- [ ] The live application uses HTTPS
-- [ ] Refreshing protected and public routes does not return a 404
+- [x] Supabase Auth Site URL uses the Netlify URL
+- [x] Email confirmation is disabled for the demonstration project (owner-supplied provider screenshot independently inspected by ChatGPT)
+- [x] The live application uses HTTPS
+- [x] Refreshing protected and public routes does not return a 404
 - [x] The footer repository link is correct
 
 ## Submission Verification
 
-- [ ] Live Netlify URL opens without errors
+- [x] Live Netlify URL opens without errors
 - [ ] Login page loads
 - [ ] New employee sign-up, login, and logout work
 - [ ] A new employee use case starts with status Idea
@@ -129,5 +143,5 @@ Verified at the database/API layer only. See the [evidence matrix](PHASE_03_TRAC
 - [ ] Manager can change status and add comments
 - [ ] Employee account sees updated status and comments
 - [ ] Dashboard numbers match database records
-- [ ] Route refresh does not return a 404
+- [x] Route refresh does not return a 404
 - [ ] GitHub footer link works

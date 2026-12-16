@@ -1,5 +1,89 @@
 # Verification report
 
+## Phase 05 — Regression and production routing, 2026-12-16
+
+Revision b92c40f664ffbda39205b0c204bfbd8f6ff5bdd1. While capacity reinspection was temporarily blocked, offline checks were started early. The owner then explicitly reauthorized fresh dashboard reads. Hosted operations followed the capacity gate. No application change followed regression.
+
+### TC-08 offline
+
+Used git archive HEAD and tar extraction in ignored build/phase05-offline. Copied existing node_modules via robocopy /E /XJ without installs. No private environment file or configured frontend credentials. npm_config_offline=true. Node 26.15.0, npm 11.21.3, Vitest 5.1.2, Vite 8.4.2.
+
+| Command or check | Outcome | Exit |
+|---|---|---|
+| npm.cmd ls | dependency tree valid | 0 |
+| npm.cmd test | 9 files, 79 passed (5 app and 74 auth by suite composition) | 0 |
+| node --test tests/database/diagnostics.test.ts tests/database/report.test.ts | 31 passed, 0 skipped | 0 |
+| npm.cmd run typecheck | both TS projects passed | 0 |
+| npm.cmd run lint | no lint errors or warnings | 0 |
+| npm.cmd run build | 76 modules, dist generated | 0 |
+| Get-FileHash on public/_redirects and dist/_redirects | SHA-256 equal | matched |
+| node check.mjs | Vite preview API on loopback only, home and unknown route direct and reload, Return home passed | 0 |
+
+110 passed, 0 failed, 0 skipped. The first wrapper stopped on Vite stderr (PowerShell exit 1, no complete test result). The completed run captured native exit codes. Vite warns about the extensionless config import with the future native loader. No warning suppression or source edits. Existing Playwright Core and Chrome 158.0.8127.109 ran an isolated temporary harness. Local preview ended 17:04:23 UTC with 15 allowed requests, zero blocked and no page errors.
+
+### TC-03 live
+
+One signed-out ephemeral Chrome context, service workers blocked, node check.mjs live exit 0 at 17:04:51 UTC. HTTPS production origin only. GET allowlist limited to the six paths, static assets and favicon. The harness counted 51 allowed requests and 17 blocked attempts, with no page errors. Blocked URLs were not logged. Results cover rendered headings and final paths under this filter, without continuous frame inspection or authenticated API validation.
+
+| Original path | Direct document / reload | Rendered result both times |
+|---|---|---|
+| / | 200 / 200 | AI Use-Case Tracker |
+| /login | 200 / 200 | Log in |
+| /register | 200 / 200 | Create account |
+| /account | 200 / 200 | /login, Log in |
+| /manager | 200 / 200 | /login, Log in |
+| /phase05-missing | 200 / 200 | Page not found, Return home reached / |
+
+For protected reloads the harness restored the original path in browser history before reload. Refresh fetched the protected URL. No account actions. See [hosted evidence](HOSTED_VERIFICATION.md), [capacity and recovery](DEPLOYMENT.md) and [acceptance mapping](ACCEPTANCE_CHECKLIST.md).
+
+### Routing evidence limits for independent review
+
+The original run alone left AC-03 partial. The 51 eligible requests stayed below 65, so all 17 aborts failed the method, origin or path test. Their methods, destinations, types and timing were never recorded. Same-origin GETs for the six paths, /assets/ prefix and /favicon.ico qualified. Any attempted cross-origin Supabase call would have been aborted. No count can be assigned to that category. Service workers were separately disabled. Successful rendering does not prove every resource loaded. Blocking could affect session resolution or error handling.
+
+The test asserted initial document status, visible final heading, final URL and no page errors. It did not observe [data-private] or protected headings throughout navigation. A missing session leads to signedOut in the controller, but the run did not log its execution path. No disclosure was established or excluded. Additional checks require fresh capacity and separate approval.
+
+### Supplemental TC-03 — PASS within the approved signed-out scope
+
+Completed 2026-12-16T17:16:36.116Z in fresh Chrome 158.0.8127.109 after the [capacity check](DEPLOYMENT.md). Local controls with node supplement.mjs detected same-task insertion and removal of a private section, manager heading and verified-role paragraph while ignoring a public account link. One authorized node supplement.mjs approved-live run exited 0.
+
+| Stage | Protected URL | Entry | Protected document | Final login | Protected markers | Requests |
+|---|---|---|---|---|---|---|
+| 1 | /account | Direct | 200 | /login 200 | None | 8 |
+| 2 | /account | Reload | 200 | /login 200 | None | 8 |
+| 3 | /manager | Direct | 200 | /login 200 | None | 8 |
+| 4 | /manager | Reload | 200 | /login 200 | None | 8 |
+
+Reload restored the original URL using history.replaceState before browser reload. Each protected document showed redirect status and each destination showed Log in. A pre-script MutationObserver checked added and removed nodes, attributes, text and live DOM, draining records at pagehide. Each protected document reset the previous observation and recorded its own path. Login observation continued through the heading plus 550 ms. All eight documents reported early installation and 36 mutation records each.
+
+Markers came from AuthenticatedLayout.tsx, Account.tsx and Manager.tsx: data-private, role panel, account, manager and denial headings, protected paragraphs and secondary logout button. Public links alone do not qualify. No matching insertion was observed. This covers known React DOM markers during initialization and redirection, without pixel-level inspection or claims about other builds, authenticated states or database authorization.
+
+All 32 requests were same-origin GET with HTTP 200 (8 documents, 16 scripts, 8 stylesheets). No failed or blocked requests, Supabase traffic, write attempts or unexpected JavaScript errors. The 40-request ceiling was not reached. Routing interception disables cache and service workers were disabled. No request was denied that could alter observed behavior. The original 17 aborts remain unattributed. The external review ZIP contains both scripts and ac03-results.json with sanitized stage-level evidence. No repeat authorized.
+
+### Step 8 handoff
+
+Review the complete working diff including new spec, plan and deployment record against the merge revision. Review evidence attribution, browser filter limitations, scoped credential scan, SQL counts and future publication costs. The review outcome is recorded below.
+
+### Independent review — 2026-12-16 — CHANGES REQUIRED
+
+- P1 initially identified missing switch-state and timezone evidence. No hosted reads or production reruns during corrections.
+- P2: The earlier nine-file package was reported to have 560 insertions and 15 deletions. The reviewed patch SHA-256 was `54b659c00d2c3958e3c92b0663025aaf93a204d3132f41e1dd7f1cd33ef99dd9`. Before corrections it matched the working tree byte for byte (6 modified, 3 new, 581 insertions, 15 deletions). Supplemental AC-03 documentation increased TEST_REPORT.md from 46 to 63 insertions and DEPLOYMENT.md from 65 to 69. This explains the reported difference of 21 insertions. Checklist and status wording changed without changing their line totals. These counts identify the earlier versions, not the corrected patch.
+- AC-03 accepted within the documented signed-out scope: 4/4, 32/40 requests, 32 HTTP 200, zero blocked, failed, JavaScript errors, protected markers or Supabase requests. No broader security claim.
+- AC-07 and Step 8 were open at first review. The administrative recheck alone did not close P1. AC-03 evidence was compared offline without rerunning tests.
+
+### Review follow-up — 2026-12-16
+
+P1 resolved. AC-02 and TC-02 accepted with the [documented timestamp limitation](DEPLOYMENT.md). ChatGPT independently inspected both owner-supplied provider screenshots. Confirm email was OFF. Netlify displayed December 15 at 22:44 without a timezone. The owner accepted that omission for this release. AC-07 and Step 8 then awaited second independent review. No new hosted or regression tests.
+
+### Second independent ChatGPT review and owner acceptance (2026-12-16)
+
+APPROVED WITH ONE NON-BLOCKING OBSERVATION. Zero blockers. The owner accepted the implementation and review decision. P1 and P2 resolved. AC-02 accepted with the release-specific publication timezone limitation. AC-03 passed within the documented signed-out scope. AC-07 and TC-09 review approved. Step 8 and Phase 05 remain open. Explicit local commit authorization is pending.
+
+Reviewed baseline `b92c40f664ffbda39205b0c204bfbd8f6ff5bdd1`, nine documentation files (six modified, three new), 620 insertions and 17 deletions. Approved patch SHA-256 `96b5344a039a11273b8ce3f4d5059392073572d10176671c7f0fa0abbd0fe390`. Approved ZIP SHA-256 `43ad0a31828258bc03e51209b243ff36ec2808b04e01f82cb0ceee12bfa5cc92`. This acceptance record postdates that snapshot.
+
+OBS-01 (historical provenance): the retained original patch has 548 insertions and 15 deletions. The reported 560/15 intermediate package was not independently reproduced. The 581/15 and 620/17 patches were independently verified.
+
+Earlier phase reports below retain their original statuses.
+
 ## PR #3 corrections | 2026-12-15
 
 At 8c76446, npm.cmd test passed 66 existing cases and npm.cmd run build passed. Adding five reproductions before changing source produced three unexpected manager restorations and two duplicate HTTP submissions. Verification cleared the logout target before a fallible read. The no-target path restarted verification without recording intent. The pinned auth-js fetch adapter constructs AuthApiError without response headers.

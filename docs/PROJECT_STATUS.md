@@ -1,6 +1,29 @@
 # Project Status
 
-## Current status on 2026-12-15
+## Current status on 2026-12-16
+
+Phase 05 remains open on `feature/initial-netlify-deployment`. The owner approved the [specification](../_specs/initial-netlify-deployment.md) and [plan](../_plans/initial-netlify-deployment.md) and reported no blocking independent planning findings. Manual production deployment and tests preceded approval. Steps 1–7 are documented. The owner authorized one timestamped aggregate read and bounded signed-out routing after capacity verification. Both authorizations have been used. See [release and recovery](DEPLOYMENT.md), [hosted results](HOSTED_VERIFICATION.md) and [regression and review limitations](TEST_REPORT.md). Additional cost $0. AC-03 passed the separately authorized supplemental observation at 17:16:36 UTC. No authorization remains for repeats. Independent implementation review on 2026-12-16 returned CHANGES REQUIRED. [P1 resolved on 2026-12-16](DEPLOYMENT.md) following independent ChatGPT inspection of owner-supplied screenshots. AC-02 and TC-02 accepted with the owner-approved publication timezone exception. AC-03 accepted within the signed-out scope. The second independent ChatGPT review approved AC-07 with [one non-blocking observation](TEST_REPORT.md). The owner accepted the implementation on 2026-12-16. Step 8 awaits explicit local commit authorization. No publication is authorized. Refresh quota and trigger evidence before each publication. No merge or final release verification yet.
+
+[Phase 04](PHASE_04_CLOSURE.md) closed on 2026-12-15 via PR #3 at b92c40f664ffbda39205b0c204bfbd8f6ff5bdd1. Historical post-merge results include 110/110 tests, types, lint, build and local Chrome checks. No rerun during Step 1.
+
+## Owner-approved roadmap
+
+Phases 00–04 are formally complete. Phase 05 is in progress. Phases 06–11 have not started.
+
+- Phase 00 — Documentation & Methodology
+- Phase 01 — Project Bootstrap
+- Phase 02 — Application Foundation
+- Phase 03 — Database Foundation & Security
+- Phase 04 — Authentication
+- Phase 05 — Initial Netlify Deployment
+- Phase 06 — Employee Use Cases
+- Phase 07 — Manager Review
+- Phase 08 — Dashboard Custom Skill
+- Phase 09 — Management Dashboard
+- Phase 10 — Sample Data & UI
+- Phase 11 — Final Validation & Submission
+
+## Historical pre-merge status on 2026-12-15
 
 PR #3 remains open. The owner accepted both corrections and authorized commit and push to the existing branch. Await second independent GitHub review and explicit merge approval.
 

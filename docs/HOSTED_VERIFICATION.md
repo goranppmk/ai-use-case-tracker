@@ -1,5 +1,43 @@
 # Hosted verification
 
+## Phase 05 — Production evidence, 2026-12-16
+
+The owner reported the following manual outcomes before formal reconciliation. Original test times unavailable. No authentication or role operations repeated.
+
+| ID | Owner-reported PASS |
+|---|---|
+| 1 | Website accessible |
+| 2 | Registration page accessible |
+| 3 | Real Supabase registration |
+| 4 | Employee assigned automatically |
+| 5 | Protected account accessible |
+| 6 | Session survives refresh |
+| 7 | Employee denied manager access |
+| 8 | Logout |
+| 9 | Existing account login |
+| 10 | Administrative promotion |
+| 11 | Manager route allowed after promotion |
+| 12 | Manager privilege removal |
+| 13 | Manager denied after demotion and refresh |
+| 14 | Mobile browser access |
+| 15 | Mobile login and logout |
+
+Separate owner confirmation of deletion of the temporary Production employee. No repeat signups or role changes.
+
+### AC-02 and TC-02 — Accepted with timestamp limitation (2026-12-16)
+
+Earlier provider checks of auto-confirm predate the production verification. The owner confirmed OFF. Automation observed the Site URL and the setting label only. The 18:19:25 UTC recheck again exposed no switch state. ChatGPT subsequently verified Confirm email OFF from the owner-supplied Supabase screenshot on 2026-12-16. The owner accepted the missing Netlify publication timezone as a specific [documentation exception](DEPLOYMENT.md). This does not change the historical findings below.
+
+### Newly executed TC-05
+
+After capacity checks, one owner-authorized SQL Editor execution against ljeazwtczjdmlegroeha used the exact [approved read-only transaction](../_plans/initial-netlify-deployment.md#database-changes) including CURRENT_TIMESTAMP and ROLLBACK. Database timestamp 2026-12-16 17:03:31.912081+00 (UTC).
+
+| users | profiles | use_cases | departments | sessions | non_revoked |
+|---:|---:|---:|---:|---:|---:|
+| 0 | 0 | 0 | 5 | 0 | 0 |
+
+All six counts matched. No rows changed. This snapshot does not establish prior role transitions. See [production routing](TEST_REPORT.md) and [provider evidence](DEPLOYMENT.md). Earlier material below is historical.
+
 ## Phase 04 Step 6 | Accepted real hosted evidence, 2026-12-15
 
 The owner accepted the controlled verification. The [protocol](../tests/auth/hosted.md) records scope. Its authorization has been consumed. No rerun is implied. The application used the public publishable key and real Supabase sessions in isolated Chrome contexts against ljeazwtczjdmlegroeha. Administrative reads and cleanup used separate CLI operations. The browser harness checked the destination, public key, user token role and permitted endpoints. No administrator credential was used for ordinary requests. This was a local application preview connected to hosted Supabase, before Netlify deployment.
