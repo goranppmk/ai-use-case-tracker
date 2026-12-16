@@ -8,6 +8,7 @@ vi.mock('../../src/auth/client', () => ({
   client: async () => ({
     current: async () => ({ access_token: 'mock', user: { user_metadata: { role: 'manager' } },
       expires_at: Date.now()/1000 + 1000 }),
+    reviews: () => ({ load: async () => ({ rows: [], departments: [], authors: new Map() }) }),
     cases: () => ({}), tag: async () => 'tag', subscribe: () => () => {}, profile,
   }),
 }))

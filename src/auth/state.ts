@@ -8,7 +8,13 @@ export type PendingCase = { inFlight: boolean } & (
   | { kind: 'update', id: string, values: Partial<import('../useCases/model').Fields> }
   | { kind: 'delete', id: string }
 )
+export type ReviewAccess = {
+  api: ReturnType<import('./client').Client['reviews']>
+  barrier: { current?: import('../managerReview/model').ReviewMarker }
+  signal: AbortSignal
+}
 export type Access = {
+  review?: ReviewAccess
   barrier: { current?: PendingCase }
   generation: number
   signal: AbortSignal

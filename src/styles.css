@@ -80,3 +80,10 @@ button:disabled { @apply cursor-wait bg-slate-500; }
 .workspace dialog::backdrop { @apply bg-slate-950/60; }
 .workspace .danger:enabled { @apply bg-red-800 text-white hover:bg-red-900; }
 .workspace button:disabled { @apply cursor-not-allowed bg-slate-200 text-slate-700; }
+
+.panel:has(.reviews) { @apply max-w-3xl; }
+.reviews { @apply mt-6 border-t border-slate-200 pt-5; }
+.reviews h3 { @apply mb-2 whitespace-pre-wrap text-xl font-bold; }
+.review-filters { @apply my-4 grid grid-cols-1 gap-4 sm:grid-cols-2; }
+.reviews [role=alert] { @apply my-3 rounded-lg bg-amber-50 p-3 text-amber-950; }
+.reviews [role=status] { @apply mb-3; }

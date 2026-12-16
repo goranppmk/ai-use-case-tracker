@@ -2,7 +2,11 @@
 
 ## Current status on 2026-12-16
 
-Phase 06 on `feature/employee-use-cases`. The owner confirmed [specification](../_specs/employee-use-cases.md) approval after independent review with zero blockers. The owner approved the [plan](../_plans/employee-use-cases.md) after independent review with zero blockers. All six steps have local implementation or evidence. Independent review approved both P1 and P2 corrections. The owner accepted the implementation and completed manual verification. [Offline verification](TEST_REPORT.md#phase-06-offline-implementation) passed 166/166 including the unchanged 110-test baseline. Types, lint and build passed. The two Chrome workflows predate these corrections. [Owner verification](HOSTED_VERIFICATION.md#phase-06-owner-verification) confirmed exact decimal storage and cleanup. An authenticated SQL simulation supplied the manager review during editing. No concurrent Manager API request was tested in this phase. See the [acceptance record](ACCEPTANCE_CHECKLIST.md#phase-06-employee-use-cases). Await explicit commit approval. No Phase 06 commit, push, PR, merge or deployment.
+Phase 07 Manager Review on `feature/manager-review`, base `2f7086ba173c09c8884557c35a140758fb50fdcd`. The owner confirmed approval of the [specification](../_specs/manager-review.md), [plan](../_plans/manager-review.md) and independent code review. [Prior offline results](TEST_REPORT.md#phase-07-local-review) passed 232/232, types, lint and build. [Authorized live checks](HOSTED_VERIFICATION.md#phase-07-live-api-verification) passed including AC-05, competing writes, security checks and Chrome at both widths. All fixtures removed and baseline verified at 23:32:38 Europe/Skopje. Additional cost $0. [Coverage limits](TEST_REPORT.md#phase-07-hosted-results) recorded. Await owner acceptance and separate version control authorization. No commit, push, PR or deployment. No further hosted work authorized.
+
+## Phase 06 closure
+
+Owner-confirmed closure on 2026-12-16 for `feature/employee-use-cases`. PR #5 merged at `2f7086ba173c09c8884557c35a140758fb50fdcd`. Netlify production publication displayed 21:36, timezone unverified. Owner smoke checks passed 5/5. Local main was clean at 0 ahead and 0 behind. The owner confirmed [specification](../_specs/employee-use-cases.md) approval after independent review with zero blockers. The owner approved the [plan](../_plans/employee-use-cases.md) after independent review with zero blockers. All six steps have local implementation or evidence. Independent review approved both P1 and P2 corrections. The owner accepted the implementation and completed manual verification. [Offline verification](TEST_REPORT.md#phase-06-offline-implementation) passed 166/166 including the unchanged 110-test baseline. Types, lint and build passed. The two Chrome workflows predate these corrections. [Owner verification](HOSTED_VERIFICATION.md#phase-06-owner-verification) confirmed exact decimal storage and cleanup. An authenticated SQL simulation supplied the manager review during editing. No concurrent Manager API request was tested in this phase. See the [acceptance record](ACCEPTANCE_CHECKLIST.md#phase-06-employee-use-cases).
 
 Phase 05 closed with owner acceptance on 2026-12-16 per local record `build/phase-05-closure-1fc4cc8.md`. PR #4 merged at `1fc4cc808357ff174df91db20850c87961d4da40`. Published Netlify deploy `6b22e15c6e95b375f10b0ad8` displayed matching revision 1fc4cc8 at 20:07 on December 16. Publication timezone and seconds unavailable. The earlier AC-02 timezone exception covers only the initial release. Six owner smoke checks passed (Home, Login, Registration, signed-out Account and Manager redirects, Login/Register refresh without 404). No security rerun. Additional cost $0. Historical approvals are spent.
 
@@ -14,7 +18,7 @@ Phase 05 remains open on `feature/initial-netlify-deployment`. The owner approve
 
 ## Owner-approved roadmap
 
-Phases 00–05 are formally complete. Phase 06 has owner acceptance and awaits commit approval. Phases 07–11 have not started.
+Phases 00–06 are formally complete. Phase 07 is in progress. Phases 08–11 have not started.
 
 - Phase 00 — Documentation & Methodology
 - Phase 01 — Project Bootstrap

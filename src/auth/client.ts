@@ -1,4 +1,5 @@
 import { createClient, type Session } from '@supabase/supabase-js'
+import { reviewRepository } from '../managerReview/repository'
 import { repository } from '../useCases/repository'
 import { approvedKey, digest, origin } from './config'
 import type { Credentials } from './validation'
@@ -8,7 +9,7 @@ export const configurationError = new Error('Authentication unavailable')
 export const unavailable = 'We could not verify your account. Check your connection and try again.'
 
 async function sessionTag(token: string) {
-  // For logout correlation only. Authorization always requires a server lookup.
+  // For session correlation only. Authorization always requires a server lookup.
   const part = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')
   const { session_id } = JSON.parse(atob(part))
   if (typeof session_id !== 'string' || !session_id) throw new Error()
@@ -22,7 +23,7 @@ export function checkedURL(input: RequestInfo | URL) {
 }
 
 function connect(key: string) {
-  const bindings = new WeakMap<AbortSignal, { bearer: string, verify: () => Promise<void> }>()
+  const bindings = new WeakMap<AbortSignal, { bearer: string, refused?: () => void, verify: () => Promise<void> }>()
   let rejected = false
   let logoutTarget = ''
   let revoked = false
@@ -32,10 +33,17 @@ function connect(key: string) {
       fetch: async (input, init) => {
         const url = checkedURL(input)
         if (rejected) throw configurationError
-        if (/^\/rest\/v1\/(use_cases|departments)$/.test(url.pathname)) {
+        if (/^\/rest\/v1\/(use_cases|departments|rpc\/case_authors|profiles)$/.test(url.pathname)) {
           const expected = init?.signal && bindings.get(init.signal)
-          if (!expected || init?.signal?.aborted) throw new Error()
+          if (!expected) throw new Error()
+          // No await between disarming the refusal listener and starting a bound fetch.
+          if (expected.refused) init?.signal?.removeEventListener('abort', expected.refused)
+          if (init?.signal?.aborted) {
+            expected.refused?.()
+            throw new Error()
+          }
           if (new Headers(init?.headers).get('Authorization') !== expected.bearer) {
+            expected.refused?.()
             await expected.verify()
             throw new Error()
           }
@@ -75,13 +83,22 @@ function connect(key: string) {
     return data.session
   }
 
+  function binder(session: Session, scope: AbortSignal, verify: () => Promise<void>) {
+    return (signal: AbortSignal, refused?: () => void) => {
+      const bound = AbortSignal.any([scope, signal, AbortSignal.timeout(20000)])
+      // Also cover SDK cancellation before the transport wrapper is entered.
+      if (refused) bound.addEventListener('abort', refused, { once: true })
+      bindings.set(bound, { bearer: 'Bearer ' + session.access_token, verify, refused })
+      return bound
+    }
+  }
+
   return {
     cases(session: Session, scope: AbortSignal, verify: () => Promise<void>) {
-      return repository(sdk, session.user.id, verify, signal => {
-        const bound = AbortSignal.any([scope, signal, AbortSignal.timeout(20000)])
-        bindings.set(bound, { bearer: 'Bearer ' + session.access_token, verify })
-        return bound
-      })
+      return repository(sdk, session.user.id, verify, binder(session, scope, verify))
+    },
+    reviews(session: Session, scope: AbortSignal, verify: () => Promise<void>) {
+      return reviewRepository(sdk, verify, binder(session, scope, verify))
     },
     subscribe(change: () => void) {
       const { data } = sdk.auth.onAuthStateChange(() => { change() })
@@ -89,12 +106,14 @@ function connect(key: string) {
     },
     current,
     tag: (session: Session) => sessionTag(session.access_token),
-    async profile(session: Session) {
+    async profile(session: Session, scope = new AbortController().signal) {
       const user = await sdk.auth.getUser(session.access_token)
       checkKey()
       if (user.error || !user.data.user || user.data.user.id !== session.user.id) throw new Error()
       const id = user.data.user.id
-      const { data, error } = await sdk.from('profiles').select('id,role').eq('id', id).single()
+      const bound = binder(session, scope, async () => { throw new Error() })(scope)
+      const { data, error } = await sdk.from('profiles').select('id,role').eq('id', id)
+        .abortSignal(bound).single()
       checkKey()
       if (error || data?.id !== id || (data.role !== 'employee' && data.role !== 'manager')) {
         throw new Error()

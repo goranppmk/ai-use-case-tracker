@@ -3,7 +3,7 @@ import { controller } from '../../src/auth/controller'
 import { pendingKey, type State } from '../../src/auth/state'
 
 const api = vi.hoisted(() => ({
-  cases: vi.fn(), current: vi.fn(), tag: vi.fn(), profile: vi.fn(), subscribe: vi.fn(), submit: vi.fn(), logout: vi.fn(),
+  reviews: vi.fn(), cases: vi.fn(), current: vi.fn(), tag: vi.fn(), profile: vi.fn(), subscribe: vi.fn(), submit: vi.fn(), logout: vi.fn(),
 }))
 vi.mock('../../src/auth/client', () => ({
   client: async () => api, configurationError: new Error(), unavailable: 'Try later',
@@ -226,4 +226,45 @@ it('requires deliberate recovery after an unknown session disappears', async () 
   expect(state.recovery).toBe('fresh')
   expect(localStorage.getItem(pendingKey)).toBe('unknown')
   expect(api.logout).not.toHaveBeenCalled()
+})
+
+it('keeps only the same manager session barrier and clears it on demotion', async () => {
+  await tick()
+  const review = state.access!.review!
+  review.barrier.current = { id: 'sample', patch: { status: 'Testing' }, state: 'unknown' }
+  api.current.mockResolvedValue(second)
+  api.tag.mockResolvedValue('first')
+  change()
+  await tick()
+  expect(review.signal.aborted).toBe(true)
+  expect(state.access?.review?.barrier).toBe(review.barrier)
+  expect(state.access?.review?.barrier.current?.state).toBe('unknown')
+  api.profile.mockResolvedValue('employee')
+  change()
+  await tick()
+  expect(state.phase).toBe('employee')
+  expect(state.access?.review).toBeUndefined()
+  expect(review.barrier.current).toBeUndefined()
+})
+
+it('restores only the fingerprint and live outcome after losing manager access', async () => {
+  await tick()
+  const review = state.access!.review!
+  const pending: import('../../src/managerReview/model').PendingReview = {
+    id: crypto.randomUUID(), fingerprint: 'a'.repeat(64), patch: { manager_comment: 'Draft' },
+    original: { manager_comment: 'Original' }, state: 'unknown',
+  }
+  review.barrier.current = pending
+  api.profile.mockResolvedValue('employee')
+  change()
+  await tick()
+  expect(review.barrier.current).toBeUndefined()
+  api.profile.mockResolvedValue('manager')
+  change()
+  await tick()
+  const restored = state.access!.review!.barrier.current
+  expect(restored).toStrictEqual({ fingerprint: pending.fingerprint, state: 'unknown' })
+  pending.state = 'confirmed'
+  expect(restored?.state).toBe('confirmed')
+  expect(state.access!.review!.barrier.current).toBe(restored)
 })

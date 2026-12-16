@@ -1,8 +1,23 @@
 # Mandatory Acceptance Checklist
 
+## Phase 07 integrated verification
+
+The owner approved independent code review. See [hosted evidence](HOSTED_VERIFICATION.md#phase-07-live-api-verification), [local evidence](TEST_REPORT.md#phase-07-local-review) and [verification procedure](../tests/managerReview/verification.md). Final implementation acceptance and release remain separate.
+
+| Criterion | Evidence |
+|---|---|
+| AC-01 | Live employee denial, verified manager access, personal isolation for all four sessions and role change during collection. Signed-out routing also covered offline. |
+| AC-02 | Live limit-two author, case and department pagination matched the independent inventory and both browser views. Offline coverage exceeds the UI page size. |
+| AC-03 | Live department and status intersections, empty results, clearing, department mismatch and removal after save. |
+| AC-04 | Live four statuses, independent and combined saves, comment add/edit/clear, cancel and employee visibility. Invalid form input covered offline. |
+| AC-05 | Passed with concurrent live A/M sessions on the original open form, independent reads, ordering and exact decimal preservation. |
+| AC-06 | Live self-only profile reads, author restrictions, independent snapshots after 11 negative requests and [unchanged database controls](PHASE_03_TRACEABILITY.md). |
+| AC-07 | Live stale competing edits, disjoint writes and business-field preservation. Deleted-record recovery, network ambiguity, failed lookups and delayed completions covered offline. |
+| AC-08 | Live Chrome 360 and 1280 px, keyboard focus, cancel, filters, editing and overflow checks. Prior offline inert-text checks, 232/232 automated checks, types, lint and production build. |
+
 ## Phase 06 employee use cases
 
-Independent review approved the P1/P2 corrections. The owner accepted the implementation. Checks below reflect combined evidence within the stated scope. Commit approval and publication remain pending.
+Independent review approved the P1/P2 corrections. The owner accepted the implementation. Checks below reflect combined evidence within the stated scope. The owner confirmed [release and closure](DEPLOYMENT.md#phase-06-release) on 2026-12-16.
 
 | Criteria | Evidence and scope |
 |---|---|

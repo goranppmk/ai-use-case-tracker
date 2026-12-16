@@ -5,7 +5,7 @@ import type { Access } from '../../src/auth/state'
 import { tools, statuses } from '../../src/useCases/model'
 
 const auth = vi.hoisted(() => ({
-  subscribe: vi.fn(), profile: vi.fn(), current: vi.fn(), tag: vi.fn(), cases: vi.fn(),
+  subscribe: vi.fn(), profile: vi.fn(), current: vi.fn(), tag: vi.fn(), reviews: vi.fn(), cases: vi.fn(),
 }))
 vi.mock('../../src/auth/client', () => ({
   client: async () => auth, configurationError: new Error(), unavailable: 'Unavailable',

@@ -9,7 +9,7 @@ vi.mock('../../src/auth/config', () => ({ origin: 'https://example.invalid', app
 vi.mock('@supabase/supabase-js', () => ({
   createClient: () => ({
     auth: { getUser: mocks.getUser, signInWithPassword: mocks.login, signUp: mocks.signup },
-    from: () => ({ select: () => ({ eq: () => ({ single: mocks.single }) }) }),
+    from: () => ({ select: () => ({ eq: () => ({ abortSignal: () => ({ single: mocks.single }) }) }) }),
   }),
 }))
 const session = { user: { id: 'a' }, access_token: 'synthetic' } as Session

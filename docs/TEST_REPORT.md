@@ -1,5 +1,74 @@
 # Verification report
 
+## Phase 07 hosted results
+
+Independent code review approved. The owner authorized a bounded real API run on 2026-12-16. See [UTC evidence and cleanup](HOSTED_VERIFICATION.md#phase-07-live-api-verification) for the reviewed revision, role aliases, request outcomes and administrative recovery. The one-time local commands were `node build/real07.mjs` (registration, then stopped at CLI confirmation) and `node build/real07b.mjs` (approved credential renewal, verified login, tests and cleanup). These ignored harnesses are not general test commands. Do not rerun under the spent authorization.
+
+- Verified 4 real identities, 4 cases, 3 distinct authors and 5 departments. Paged GETs reached an empty page. UI filters matched the independent case inventory.
+- All 11 negative case probes left the complete snapshot unchanged. Additional author, profile, route and mid-read demotion checks passed. See [Phase 03 security mapping](PHASE_03_TRACEABILITY.md) for unchanged controls outside this run.
+- AC-05 passed on the original visible employee editor with a real manager save. The reciprocal open-manager edit preserved an intervening employee title change.
+- 18 manager UI conditional PATCH requests returned HTTP 200. Twelve affected one row each. Six stale saves affected zero and showed a conflict. Verified both disjoint orders, exact nullable comparisons and no duplicate requests. Cancel issued no write.
+- Live Chrome at 360 and 1280 CSS pixels passed list, filters, keyboard navigation from department to status, refresh and review, initial status focus, keyboard cancel, restored focus, real saves and horizontal fit checks. No deliberate network failures. The four-case cap excluded a live 50-row UI page boundary. Other demotion timings, deleted-case recovery, delayed responses, transport limits, malformed data and invalid input retain earlier offline evidence. No deployment verification was performed.
+
+## Phase 07 local review
+
+### Rejection recovery after case deletion
+
+TC-07 and TC-08. After demotion, deletion and restoration, a failed authorized collection read keeps all three outcomes locked. Once a fresh manager-verified load succeeds, a pre-dispatch refusal or definitive HTTP 414 releases the matching barrier before fingerprint lookup. Neither can have modified the deleted row. Uncertain requests still require reconciliation and remain blocked if the case is missing.
+
+Before correction, npm.cmd test -- tests/managerReview/workspace.test.tsx -t "restores access after" reproduced both rejection failures and passed the uncertain case. After correction, the full commands below passed 201 Vitest tests including all 198 previous names and 31 offline diagnostics (232/232, zero skipped). Typecheck, lint and production build passed. The existing Vite native loader warning remains. Chrome evidence predates this correction.
+
+### Second independent review corrections
+
+229/229 passed, zero skipped. Repeated npm.cmd test -- --reporter=json --outputFile=build/phase07-vitest.json (198 Vitest, all 192 previous names retained), node --test tests/database/diagnostics.test.ts tests/database/report.test.ts (31 offline), npm.cmd run typecheck, npm.cmd run lint and npm.cmd run build. Existing Vite native loader warning remains. The focused npm.cmd test -- tests/managerReview tests/auth/throttle.test.ts run passed 70 before adding two more regression cases.
+
+- TC-08. Tests distinguish cancellation before binding, during SDK preparation and after fetch starts. Only pre-dispatch cancellation proves refusal. The abort listener is removed synchronously before fetch.
+- TC-07 and TC-08. Tests cover role loss and restoration, late settlement, unavailable records, different review values between reads and a filtered-out case.
+- TC-09. Repeated node build/browser07.mjs with intercepted synthetic traffic at 360 and 1280 px. The new second PATCH fixture returns duplicate confirmations. Keyboard recovery displayed the exact case reference, status and multiline comment outside the active filter. No overflow or additional writes occurred.
+
+#### Session recovery and confidentiality
+
+The editor computes SHA-256 over the case UUID before saving. On confirmed demotion the controller discards the raw identifier, original comparisons and patch, detaches the previous capability and retains only the fingerprint and live outcome in the same account and session. Unmounting clears filters, selections, results and drafts. Nothing is persisted. The fingerprint supports equality matching against high-entropy UUIDs and is neither a credential nor proof of authorization. Someone with candidate IDs can test for a match.
+
+For outcomes requiring reconciliation after fresh manager authorization, match exactly one case in the complete authorized collection and independently reread it. Both reads must agree on identity, status and nullable comment. Missing correlation, inaccessible rows, inconsistent evidence or failed reads keep recovery blocked. A detached response can update only its outcome. Reads started before settlement cannot authorize acknowledgement. A settled result requiring acknowledgement displays current review evidence independently of filters. Unknown or potentially executing writes remain blocked even when observed values match. No mutation is replayed.
+
+### Independent review corrections
+
+All 223 checks passed with zero failures or skips. The full commands below were repeated for 192 Vitest tests and 31 offline diagnostics. Type checking, lint and production build passed. The original 212 checks remain covered. The focused run (npm.cmd test -- tests/managerReview tests/auth/throttle.test.ts) passed 65 before the final inconsistent-read test was added. Browser observations below predate these corrections.
+
+- TC-08. Same-session demotion strips original and intended values. A late completion cannot unlock the restored view. Recheck the case and collection after settlement and acknowledge cleared results. Unknown transmission remains blocked.
+- TC-08. A refused bearer prevents fetch. A lost dispatched PATCH remains uncertain.
+- TC-07. Plain HTTP 414 reports the URL limit. A 503 keeps protection. Both preserve the full comparison and issue one request.
+- TC-07. The SDK test now expects a neutral zero result. Authorized detail and collection reads distinguish missing rows, changed intended fields and unexplained zeros. Inconsistent observations require another refresh.
+
+### Original candidate
+
+Branch feature/manager-review based on 2f7086b. The owner approved the specification and plan. Local implementation is ready for independent review. No external calls to hosted services, database changes, dependency installation or publication. Additional cost $0.
+
+| Check | Observed result |
+|---|---|
+| Baseline npm.cmd test and npm.cmd run build | 135/135 Vitest in 12 files and successful production build |
+| node --test tests/database/diagnostics.test.ts tests/database/report.test.ts | 31/31 offline diagnostics before and after implementation |
+| npm.cmd test -- --reporter=json --outputFile=build/phase07-vitest.json | 181/181 Vitest across 15 files. All 135 prior tests retained. No failed or skipped tests |
+| npm.cmd run typecheck and npm.cmd run lint | Both TypeScript projects and ESLint passed |
+| npm.cmd run build | Production build passed. Existing Vite future native loader warning about the extensionless config import remains |
+| node build/browser07.mjs | Isolated synthetic Chrome preview passed at 360 × 820 and 1280 × 820 |
+| node build/browser06.mjs | Employee mobile and manager desktop personal workspace regression checks passed |
+| git diff --check | Tracked whitespace checks passed. No formatter script configured |
+
+Total 212 distinct automated checks (166 baseline plus 46 new). Targeted suites and browser observations are separate from this count. The final JSON file list was compared against each .test.ts and .test.tsx under tests/managerReview. Each was executed once with nonzero assertions. model.test.ts passed 7, repository.test.ts passed 21 and workspace.test.tsx passed 15. The other three additions are one session lifecycle and two matching/mismatching transport tests under tests/auth. Existing fixture extensions account for bound profile requests and the new manager capability.
+
+### Phase 07 evidence map
+
+- TC-01, TC-08 — Employee denial, bound author and case requests, profile loss, same-session recovery, delayed completion, account switch, pagehide and bearer mismatch. Chrome used a simulated role demotion on refresh. An idle administrative change is detected on verification, not continuously.
+- TC-02, TC-03 — SDK requests against stubbed fetch with 58 cases, authors and departments in short pages, precise hours and tied timestamps. Invalid order, loops, incomplete names and response failures fail closed. Intersections, changing selections and removal covered.
+- TC-04, TC-07 — Review-only conditional PATCH, null versus literal text, punctuation, clearing, disjoint changes, affected-row conflicts, disappearance, cancellation and failed refresh. An abort, timeout or unknown server error keeps writes blocked even after matching reads. A terminal but malformed representation requires fresh matching reads and acknowledgement. No automatic replay. The barrier is in memory for same-session re-verification. It does not guarantee cross-tab or full document reload idempotency.
+- TC-05 — Pending real employee form plus authenticated manager write. The owner used SQL simulation in Phase 06.
+- TC-06 — Reuse [Phase 03](PHASE_03_TRACEABILITY.md) SEC-01–07 for the unchanged anonymous and two-employee restrictions, limited author lookup, immutable ownership, protected reviews and foreign manager business/delete denials. New RPC pagination, conditional writes, real concurrent conflicts and any uncovered probes require [separate authorization](../tests/managerReview/verification.md). Offline tests do not verify database enforcement.
+- TC-09 — The local ignored browser harness used a disposable preview copy with a synthetic key fingerprint, intercepted non-loopback requests and blocked service workers. Keyboard checks covered signed-out redirect, filters, cancel, saving both fields, focus after the last match disappeared, exact text, multiline markup, no page overflow, reload and demotion. The Phase 06 harness used the same isolation model. No browser credentials or traces are needed in the evidence.
+
+Limitations include non-snapshot collection reads and transport limits on exact original-comment predicates. Do not log filter URLs or use sensitive data. The [acceptance checklist](ACCEPTANCE_CHECKLIST.md#phase-07-local-review) records pending criteria.
+
 ## Phase 05 — Regression and production routing, 2026-12-16
 
 Revision b92c40f664ffbda39205b0c204bfbd8f6ff5bdd1. While capacity reinspection was temporarily blocked, offline checks were started early. The owner then explicitly reauthorized fresh dashboard reads. Hosted operations followed the capacity gate. No application change followed regression.

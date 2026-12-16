@@ -1,5 +1,5 @@
 import { client, configurationError, unavailable, type Client } from './client'
-import { pendingKey, pendingLogout, storageFailure, type Access, type State } from './state'
+import { pendingKey, pendingLogout, storageFailure, type Access, type ReviewAccess, type State } from './state'
 import type { Credentials } from './validation'
 
 const waitMessage = 'This request is taking too long. Reload to check your session before trying again.'
@@ -20,7 +20,26 @@ export function controller(render: (state: State) => void) {
   // A verified generation can expire without ending the underlying session.
   let owner = ''
   let barrier: Access['barrier'] = {}
+  let reviewBarrier: ReviewAccess['barrier'] = {}
+  function concealReviews() {
+    const pending = reviewBarrier.current
+    if (!pending?.id) return
+    // Detach the old capability. A late response may only settle this marker.
+    delete reviewBarrier.current
+    pending.id = ''
+    pending.patch = {}
+    delete pending.original
+    reviewBarrier = { current: {
+      fingerprint: pending.fingerprint,
+      get state() { return pending.state },
+    } }
+  }
+  function clearReviews() {
+    delete reviewBarrier.current
+    reviewBarrier = {}
+  }
   function clearBarrier() {
+    clearReviews()
     delete barrier.current
     barrier = {}
     owner = ''
@@ -104,6 +123,7 @@ export function controller(render: (state: State) => void) {
       }
       const role = await api.profile(session)
       if (id !== generation) return
+      if (role !== 'manager') concealReviews()
       const latest = await api.current()
       if (id !== generation) return
       if (latest?.access_token !== session.access_token || marker() !== null) {
@@ -116,12 +136,20 @@ export function controller(render: (state: State) => void) {
       owner = session.user.id
       scope = new AbortController()
       const signal = scope.signal
-      const cases = api.cases(session, signal, async () => {
+      const recheck = async () => {
         if (signal.aborted) throw new Error()
         try {
           if ((await api.current())?.access_token !== session.access_token || signal.aborted ||
-            marker() !== null || await api.profile(session) !== role || signal.aborted ||
-            (await api.current())?.access_token !== session.access_token) throw new Error()
+            marker() !== null) throw new Error()
+          const currentRole = await api.profile(session, signal)
+          signal.throwIfAborted()
+          if (currentRole !== role) {
+            concealReviews()
+            change()
+            throw new Error()
+          }
+          if ((await api.current())?.access_token !== session.access_token ||
+            marker() !== null || signal.aborted) throw new Error()
         } catch {
           if (!signal.aborted) {
             invalidate()
@@ -129,8 +157,12 @@ export function controller(render: (state: State) => void) {
           }
           throw new Error()
         }
-      })
-      show({ phase: role, access: { generation: id, signal, cases, barrier } })
+      }
+      const cases = api.cases(session, signal, recheck)
+      const review = role === 'manager' ? {
+        api: api.reviews(session, signal, recheck), signal, barrier: reviewBarrier,
+      } : undefined
+      show({ phase: role, access: { generation: id, signal, cases, barrier, review } })
     } catch (error) {
       if (id !== generation) return
       if (scope) invalidate()
@@ -295,7 +327,7 @@ export function controller(render: (state: State) => void) {
   function restore(event: PageTransitionEvent) {
     if (event.persisted) {
       conceal()
-      if (barrier.current) change()
+      if (barrier.current || reviewBarrier.current) change()
       else location.reload()
     }
   }
