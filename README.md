@@ -4,7 +4,7 @@ AI Use-Case Tracker is an educational web application for the AI Implementers Ac
 
 ## Current Project State
 
-Phase 02 provides a public introduction at `/` and a recovery page for unknown paths. Phase 03 adds a versioned database migration verified in two clean CI environments and on the dedicated Supabase Free project. Phase 04 adds authentication and minimal protected screens. Real Supabase authentication was verified from local preview. See the [Phase 04 review](docs/PHASE_04_CLOSURE.md) and [traceability matrix](docs/PHASE_04_TRACEABILITY.md). Netlify verification is pending. Phase 05 covers Initial Netlify Deployment. Phase 06 covers Employee Use Cases. See [project status](docs/PROJECT_STATUS.md).
+Phase 02 provides a public introduction at `/` and a recovery page for unknown paths. Phase 03 adds a versioned database migration verified in two clean CI environments and on the dedicated Supabase Free project. Phase 04 adds authentication and minimal protected screens. Real Supabase authentication was verified from local preview. See the [Phase 04 review](docs/PHASE_04_CLOSURE.md) and [traceability matrix](docs/PHASE_04_TRACEABILITY.md). The published release passed signed-out route checks. Independent review and owner acceptance are complete. Publication remains pending. Phase 05 covers Initial Netlify Deployment. Phase 06 covers Employee Use Cases. See [project status](docs/PROJECT_STATUS.md).
 
 ## Official Requirements
 
@@ -36,7 +36,7 @@ The approved target stack is:
 - `src/main.tsx` and `src/App.tsx` — React entry and pathname selection
 - `src/pages/` — home and missing-page content
 - `src/components/Layout.tsx` and `src/styles.css` — shared landmarks, footer and Tailwind theme
-- `public/_redirects` — future Netlify fallback copied to `dist/` by Vite
+- `public/_redirects` — Netlify fallback copied to `dist/` by Vite
 - `tests/` — Vitest and Testing Library checks using jsdom
 
 ## Environment Variables
@@ -52,7 +52,7 @@ Never commit real environment values or the Supabase service-role key.
 
 ## Development Commands
 
-Use Git, registry access, [Node.js 26.15.0 LTS](https://nodejs.org/en/blog/release/v26.15.0) and npm 11.21.3. Checked 2026-12-13 against [Vite](https://vite.dev/guide/), [Vitest](https://vitest.dev/guide/) and [Netlify build settings](https://docs.netlify.com/build/configure-builds/manage-dependencies/). The root `.nvmrc` selects the build runtime. Hosting remains unverified.
+Use Git, registry access, [Node.js 26.15.0 LTS](https://nodejs.org/en/blog/release/v26.15.0) and npm 11.21.3. Checked 2026-12-13 against [Vite](https://vite.dev/guide/), [Vitest](https://vitest.dev/guide/) and [Netlify build settings](https://docs.netlify.com/build/configure-builds/manage-dependencies/). The root `.nvmrc` selects the build runtime. The published runtime matches. [AC-02 was accepted with a publication timestamp limitation](docs/DEPLOYMENT.md).
 
 From the repository root on the feature revision being reviewed, run these commands. On Windows use `npm.cmd` if PowerShell blocks npm scripts. If Node is missing from PATH, reopen the terminal after installation.
 
@@ -90,4 +90,4 @@ The bootstrap commit is an explicitly approved exception to the normal feature b
 
 ## Deployment
 
-Supabase is configured. Netlify deployment is pending. See the [Phase 03 review](docs/PHASE_03_CLOSURE.md), [requirements matrix](docs/PHASE_03_TRACEABILITY.md) and [hosted record](docs/HOSTED_VERIFICATION.md). Do not reapply the foundation migration.
+Supabase is configured. [Production application](https://ai-use-case-tracker-gp.netlify.app) and [deployment evidence and recovery](docs/DEPLOYMENT.md). See the [Phase 03 review](docs/PHASE_03_CLOSURE.md), [requirements matrix](docs/PHASE_03_TRACEABILITY.md) and [hosted record](docs/HOSTED_VERIFICATION.md). Do not reapply the foundation migration.

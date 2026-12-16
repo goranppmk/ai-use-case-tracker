@@ -1,5 +1,13 @@
 # Phase 04 technical review | Authentication
 
+## Final outcome on 2026-12-15
+
+Phase 04 closed after the owner accepted the second independent review and authorized [PR #3](https://github.com/goranppmk/ai-use-case-tracker/pull/3) to merge. The local closure record reports merge at 21:12:31 UTC and a clean main. Phase 05 verified merge b92c40f664ffbda39205b0c204bfbd8f6ff5bdd1, parents db6911c15a294d74ace0f82feb4f8ce31380b568 and 0eb76b0c180dd324f3b35cb09dfe6ea074b793a0 and tree ebba3fa3b6bcd12d34500fbbf9643f134bb87625 against that record.
+
+The ignored local record `build/phase-04-closure-b92c40f.md` documents post-merge clean archive checks on Node 26.15.0 and npm 11.21.3. The local `build/postmerge04-vitest.log` corroborates 79 passing tests (5 application and 74 authentication per the record). The record adds 31 passing offline diagnostics for 110/110, type checking, lint, build, SPA fallback, credential scans and local Chrome development and preview checks with synthetic sessions. These historical checks did not verify Netlify. The following pre-merge checkpoints are retained for chronology.
+
+## Historical review checkpoint
+
 2026-12-15. **Ready for second independent review of PR #3. Phase remains open.** Branch feature/authentication starts at db6911c15a294d74ace0f82feb4f8ce31380b568. See the [approved specification](../_specs/authentication.md), [plan](../_plans/authentication.md), [traceability](PHASE_04_TRACEABILITY.md), [regression](TEST_REPORT.md) and [hosted record](HOSTED_VERIFICATION.md).
 
 ## Independent review corrections
@@ -44,9 +52,9 @@ The owner approved P1 and P2 corrections for commit and push to PR #3. Await a s
 
 **Phase 06: Employee Use Cases.** Reuse verified identity, the shared protected layout, authenticated department reads and the existing owner-only case contract. Preserve database-controlled identity, timestamps and review fields. Both phases require separate authorization, specification and planning. Neither has started.
 
-## Complete proposed file inventory
+## Verified first-parent inventory (41 files)
 
-Paths are relative to the repository root. Both approved planning documents were present before Step 7 and remain byte-for-byte unchanged. The inventory covers the working tree relative to main including new files.
+Paths are relative to the repository root. Both approved planning documents were present before Step 7 and remain byte-for-byte unchanged. The corrected inventory compares the merge tree with its first parent.
 
 ### Modified (14)
 
@@ -65,7 +73,7 @@ Paths are relative to the repository root. Both approved planning documents were
 - `src/styles.css`
 - `vite.config.ts`
 
-### New (25)
+### New (27)
 
 - `_plans/authentication.md`
 - `_specs/authentication.md`
@@ -75,6 +83,7 @@ Paths are relative to the repository root. Both approved planning documents were
 - `src/auth/client.ts`
 - `src/auth/config.ts`
 - `src/auth/controller.ts`
+- `src/auth/cooldown.ts`
 - `src/auth/state.ts`
 - `src/auth/validation.ts`
 - `src/auth/webauthn.d.ts`
@@ -91,4 +100,5 @@ Paths are relative to the repository root. Both approved planning documents were
 - `tests/auth/registration-error.test.tsx`
 - `tests/auth/routes.test.tsx`
 - `tests/auth/session.test.tsx`
+- `tests/auth/throttle.test.ts`
 - `tests/auth/validation.test.ts`
