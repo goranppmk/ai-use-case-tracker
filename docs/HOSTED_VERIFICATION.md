@@ -1,5 +1,20 @@
 # Hosted verification
 
+## Phase 06 owner verification
+
+The owner reported these manual results against real Supabase. Codex recorded the report without accessing the project or repeating the checks.
+
+- The owner verified registration and role assignment for two temporary accounts, one employee and one manager, and confirmed isolation of their personal workspaces. Registration still defaults to employee.
+- The owner verified creation, editing, refresh, validation, cancellation and confirmed deletion. Zero hours was accepted. A SQL read confirmed the exact stored weekly estimate `3.123456789123456789`. This confirms persistence for the reported value. No separate inspection of every HTTP representation or numeric boundary was reported.
+- With the employee edit form open, the owner simulated the manager identity in an authenticated SQL context. The employee saved the edit and the record retained both `Testing` and the manager comment. The review was applied through SQL. A concurrent review from a real Manager API session was not exercised.
+- The owner deleted both temporary users and reported these final SQL counts.
+
+| users | profiles | use_cases | departments | sessions |
+|---:|---:|---:|---:|---:|
+| 0 | 0 | 0 | 5 | 0 |
+
+See [Phase 03 security evidence](PHASE_03_TRACEABILITY.md) for earlier direct API authorization checks and [Phase 06 automated results](TEST_REPORT.md#phase-06-offline-implementation) for simulated request and recovery scenarios.
+
 ## Phase 05 — Production evidence, 2026-12-16
 
 The owner reported the following manual outcomes before formal reconciliation. Original test times unavailable. No authentication or role operations repeated.

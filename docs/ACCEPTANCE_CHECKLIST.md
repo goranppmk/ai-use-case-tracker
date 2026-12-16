@@ -1,5 +1,16 @@
 # Mandatory Acceptance Checklist
 
+## Phase 06 employee use cases
+
+Independent review approved the P1/P2 corrections. The owner accepted the implementation. Checks below reflect combined evidence within the stated scope. Commit approval and publication remain pending.
+
+| Criteria | Evidence and scope |
+|---|---|
+| AC-01–03 | [Owner checks](HOSTED_VERIFICATION.md#phase-06-owner-verification) covered both personal workspaces, registration, roles, creation, refresh, validation, zero and SQL-confirmed decimal storage. Offline tests cover pagination, tie ordering, tool choices, field boundaries and department changes. |
+| AC-04–05 | Owner verified edits, cancellation and confirmed deletion. An authenticated SQL manager simulation during an open employee edit preserved Testing and the comment. Concurrent Manager API submission and ordering after a live older-row edit were not separately demonstrated. |
+| AC-06 | [Phase 03 direct security checks](PHASE_03_TRACEABILITY.md) established anonymous denial, employee isolation, protected columns, ownership and manager limits on the unchanged database. These historical tests were not repeated during owner verification. |
+| AC-07–09 | [Automated evidence](TEST_REPORT.md#phase-06-offline-implementation) includes 166/166 passes, same-session recovery and matching and mismatching bearer tests. Earlier Chrome checks covered keyboard workflows at 360 and 1280 pixels with simulated data. Types, lint and build passed. |
+
 ## Phase 05 review candidate
 
 | Criteria | Evidence | State |
@@ -34,22 +45,22 @@ Verified in the local application against real Supabase with separate role admin
 
 ## Employee Use Cases
 
-- [ ] Employees can create use cases
-- [ ] The title field is required
-- [ ] The problem field is required
-- [ ] AI tool is limited to ChatGPT, Claude, Copilot, Gemini, and Other
-- [ ] Department is loaded from the database
-- [ ] Hours saved per week accepts only numeric values of zero or more
-- [ ] New use cases start with status Idea
-- [ ] Employees see only their own use cases
-- [ ] Employee use cases are listed newest first
-- [ ] Employee use case lists show title, AI tool, weekly hours saved, and status
-- [ ] Employees can edit their own use cases
-- [ ] Employees can delete their own use cases
-- [ ] Employees can see status and manager comments
-- [ ] Employees cannot edit status or manager_comment
-- [ ] Employees cannot read or modify another employee's use cases
-- [ ] Ownership cannot be changed by an employee
+- [x] Employees can create use cases
+- [x] The title field is required
+- [x] The problem field is required
+- [x] AI tool is limited to ChatGPT, Claude, Copilot, Gemini, and Other
+- [x] Department is loaded from the database
+- [x] Hours saved per week accepts only numeric values of zero or more
+- [x] New use cases start with status Idea
+- [x] Employees see only their own use cases
+- [x] Employee use cases are listed newest first
+- [x] Employee use case lists show title, AI tool, weekly hours saved, and status
+- [x] Employees can edit their own use cases
+- [x] Employees can delete their own use cases
+- [x] Employees can see status and manager comments
+- [x] Employees cannot edit status or manager_comment
+- [x] Employees cannot read or modify another employee's use cases
+- [x] Ownership cannot be changed by an employee
 
 ## Manager Review
 

@@ -2,13 +2,19 @@
 
 ## Current status on 2026-12-16
 
+Phase 06 on `feature/employee-use-cases`. The owner confirmed [specification](../_specs/employee-use-cases.md) approval after independent review with zero blockers. The owner approved the [plan](../_plans/employee-use-cases.md) after independent review with zero blockers. All six steps have local implementation or evidence. Independent review approved both P1 and P2 corrections. The owner accepted the implementation and completed manual verification. [Offline verification](TEST_REPORT.md#phase-06-offline-implementation) passed 166/166 including the unchanged 110-test baseline. Types, lint and build passed. The two Chrome workflows predate these corrections. [Owner verification](HOSTED_VERIFICATION.md#phase-06-owner-verification) confirmed exact decimal storage and cleanup. An authenticated SQL simulation supplied the manager review during editing. No concurrent Manager API request was tested in this phase. See the [acceptance record](ACCEPTANCE_CHECKLIST.md#phase-06-employee-use-cases). Await explicit commit approval. No Phase 06 commit, push, PR, merge or deployment.
+
+Phase 05 closed with owner acceptance on 2026-12-16 per local record `build/phase-05-closure-1fc4cc8.md`. PR #4 merged at `1fc4cc808357ff174df91db20850c87961d4da40`. Published Netlify deploy `6b22e15c6e95b375f10b0ad8` displayed matching revision 1fc4cc8 at 20:07 on December 16. Publication timezone and seconds unavailable. The earlier AC-02 timezone exception covers only the initial release. Six owner smoke checks passed (Home, Login, Registration, signed-out Account and Manager redirects, Login/Register refresh without 404). No security rerun. Additional cost $0. Historical approvals are spent.
+
+## Historical Phase 05 pre-merge status
+
 Phase 05 remains open on `feature/initial-netlify-deployment`. The owner approved the [specification](../_specs/initial-netlify-deployment.md) and [plan](../_plans/initial-netlify-deployment.md) and reported no blocking independent planning findings. Manual production deployment and tests preceded approval. Steps 1–7 are documented. The owner authorized one timestamped aggregate read and bounded signed-out routing after capacity verification. Both authorizations have been used. See [release and recovery](DEPLOYMENT.md), [hosted results](HOSTED_VERIFICATION.md) and [regression and review limitations](TEST_REPORT.md). Additional cost $0. AC-03 passed the separately authorized supplemental observation at 17:16:36 UTC. No authorization remains for repeats. Independent implementation review on 2026-12-16 returned CHANGES REQUIRED. [P1 resolved on 2026-12-16](DEPLOYMENT.md) following independent ChatGPT inspection of owner-supplied screenshots. AC-02 and TC-02 accepted with the owner-approved publication timezone exception. AC-03 accepted within the signed-out scope. The second independent ChatGPT review approved AC-07 with [one non-blocking observation](TEST_REPORT.md). The owner accepted the implementation on 2026-12-16. Step 8 awaits explicit local commit authorization. No publication is authorized. Refresh quota and trigger evidence before each publication. No merge or final release verification yet.
 
 [Phase 04](PHASE_04_CLOSURE.md) closed on 2026-12-15 via PR #3 at b92c40f664ffbda39205b0c204bfbd8f6ff5bdd1. Historical post-merge results include 110/110 tests, types, lint, build and local Chrome checks. No rerun during Step 1.
 
 ## Owner-approved roadmap
 
-Phases 00–04 are formally complete. Phase 05 is in progress. Phases 06–11 have not started.
+Phases 00–05 are formally complete. Phase 06 has owner acceptance and awaits commit approval. Phases 07–11 have not started.
 
 - Phase 00 — Documentation & Methodology
 - Phase 01 — Project Bootstrap

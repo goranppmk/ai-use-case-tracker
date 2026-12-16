@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useAuth } from '../auth/AuthProvider'
 import { verified } from '../auth/state'
+import MyUseCases from '../pages/MyUseCases'
 import Account from '../pages/Account'
 import Manager from '../pages/Manager'
 import Login from '../pages/Login'
@@ -12,7 +13,7 @@ function Redirect({ path }: { path: '/account' | '/login' }) {
 }
 
 export default function AuthenticatedLayout({ path }: { path: string }) {
-  const { phase, message, recovery, retry, logout } = useAuth()
+  const { phase, access, message, recovery, retry, logout } = useAuth()
   const form = path === '/login' || path === '/register'
   if (phase === 'signedOut' || phase === 'authenticating') {
     if (!form) return <Redirect path="/login" />
@@ -20,9 +21,10 @@ export default function AuthenticatedLayout({ path }: { path: string }) {
   }
   if (verified(phase)) {
     if (form) return <Redirect path="/account" />
-    return <section className="panel" data-private="">
+    return <section key={access?.generation} className={path === '/my-use-cases' ? 'panel workspace' : 'panel'} data-private="">
       <div className="role">{phase === 'manager' ? 'Manager' : 'Employee'}</div>
-      {path === '/manager' ? <Manager /> : <Account />}
+      {path === '/my-use-cases' && access ? <MyUseCases access={access} />
+        : path === '/manager' ? <Manager /> : <Account />}
       <div className="actions">
         <a href="/">Home</a>
         <button className="secondary" onClick={logout}>Log out</button>

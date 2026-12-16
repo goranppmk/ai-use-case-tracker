@@ -65,3 +65,18 @@ button:disabled { @apply cursor-wait bg-slate-500; }
 .secondary { @apply border border-blue-200 bg-white text-link; }
 .secondary:hover { @apply bg-blue-50 text-hover; }
 .panel .primary { @apply mt-5; }
+
+.panel.workspace { @apply max-w-3xl; }
+.workspace p { @apply mx-0; }
+.workspace [role=status] { @apply mt-3; }
+.workspace article { @apply mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-6; }
+.workspace h2, .workspace legend { @apply mb-3 text-xl font-bold; }
+.workspace dl { @apply grid gap-x-4 gap-y-1 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-y-3; }
+.workspace dt { @apply mt-2 font-semibold sm:mt-0; }
+.workspace dd, .workspace h2 { @apply whitespace-pre-wrap; }
+.workspace fieldset { grid-template-columns: minmax(0, 1fr); }
+.workspace textarea { @apply w-full rounded-lg border border-slate-500 p-3; }
+.workspace dialog { @apply fixed m-auto w-[min(26rem,90vw)] rounded-2xl p-5 text-ink shadow-xl; }
+.workspace dialog::backdrop { @apply bg-slate-950/60; }
+.workspace .danger:enabled { @apply bg-red-800 text-white hover:bg-red-900; }
+.workspace button:disabled { @apply cursor-not-allowed bg-slate-200 text-slate-700; }

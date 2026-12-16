@@ -5,6 +5,7 @@ export default function Account() {
   return <>
     <h1>My account</h1>
     <p>You’re signed in to AI Use-Case Tracker.</p>
+    <div><a className="primary" href="/my-use-cases">My use cases</a></div>
     {phase === 'manager' && <a className="primary" href="/manager">Manager access</a>}
   </>
 }

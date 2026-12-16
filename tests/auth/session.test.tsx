@@ -3,12 +3,12 @@ import { controller } from '../../src/auth/controller'
 import { pendingKey, type State } from '../../src/auth/state'
 
 const api = vi.hoisted(() => ({
-  current: vi.fn(), tag: vi.fn(), profile: vi.fn(), subscribe: vi.fn(), submit: vi.fn(), logout: vi.fn(),
+  cases: vi.fn(), current: vi.fn(), tag: vi.fn(), profile: vi.fn(), subscribe: vi.fn(), submit: vi.fn(), logout: vi.fn(),
 }))
 vi.mock('../../src/auth/client', () => ({
   client: async () => api, configurationError: new Error(), unavailable: 'Try later',
 }))
-const account = { access_token: 'first', expires_at: Date.now() / 1000 + 600 }
+const account = { user: { id: 'fixture' }, access_token: 'first', expires_at: Date.now() / 1000 + 600 }
 const second = { ...account, access_token: 'second' }
 let state: State
 let auth: ReturnType<typeof controller>
