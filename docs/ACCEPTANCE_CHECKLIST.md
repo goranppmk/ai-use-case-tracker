@@ -1,5 +1,39 @@
 # Mandatory Acceptance Checklist
 
+## Phase 11 final evaluation
+
+17 December 2026 · Production release 965f650 · **11/11 owner-confirmed**. Each 1 records an owner pass on the public site. The browser access interruption prevented an independent walkthrough. Earlier zeros indicated missing observations and are superseded by this report.
+
+| Check | Score | Owner evidence |
+|---|---:|---|
+| E01 | 1 | HTTPS and login loaded successfully. |
+| E02 | 1 | Employee registered, logged in and logged out. |
+| E03 | 1 | Employee created a personal case with initial Idea status. |
+| E04 | 1 | Own case editing and deletion worked. |
+| E05 | 1 | Employee access was isolated from other users' cases. |
+| E06 | 1 | Displayed demo manager credentials worked and review included the new employee case. |
+| E07 | 1 | Status and department filters, status changes and comments worked. |
+| E08 | 1 | Employee saw updated manager feedback. |
+| E09 | 1 | Weekly hours were 11 initially, 12.25 after review and 11 after cleanup. |
+| E10 | 1 | All routes refreshed without 404. |
+| E11 | 1 | Footer pointed to https://github.com/goranppmk/ai-use-case-tracker. |
+
+### Mandatory requirement audit
+
+Use the [approved crosswalk](../_plans/final-validation-submission.md#requirement-traceability) for individual field names, types and checks. Evidence sources and limits follow.
+
+| Requirement | Finding |
+|---|---|
+| Roles, login, personal forms and review | E01–08 plus owner-confirmed manager personal CRUD. Prior Phase 06–07 evidence covers validation, ordering, database departments, tools, protected fields, named authors and combined filters. Prior redirect tests reused. |
+| Dashboard and samples | E09 and [independent sample arithmetic](TEST_REPORT.md#phase-11-evidence-audit). Twelve samples across three departments exceed the minimum. Owner confirmed preservation and responsive layouts. |
+| Data model and security | Reviewed supabase/migrations/20261213000100_foundation.sql against departments, profiles and use_cases. Required UUID keys, references, text fields, defaults, numeric bound, timestamps, trigger and RLS are present. Reuse Phase 03 design comparison, rebuild and direct API results plus Phase 07 denials. No fresh hosted catalog inspection. |
+| Git, environment and process | git log --first-parent --oneline -13 shows feature PRs #1–8 in one repository. Meaningful commits include feature work and corrections. git ls-tree at 59dbca6 confirms instructions and three skills before PR #1. AGENTS.md was updated later. git check-ignore .env .env.local matched both. git ls-files .env* showed only the blank two-name example. No service_role or sb_secret_ marker found in tracked src/public. Prior scans and provider evidence reused, without a fresh secret inventory. |
+| Hosting and cost | [Publication audit](DEPLOYMENT.md#phase-11-release-audit), E10–11 and owner capacity confirmation. Free service availability must continue until grading. |
+| Literal differences | Codex and AGENTS.md replace Claude Code and CLAUDE.md. Workflow skills under .agents/skills were committed and used, including all three for this phase. No .claude/skills copy or separate application-specific skill exists. Phase 08 records owner acceptance of the workflow skills. The permanent manager was promoted manually through the Supabase CLI rather than the specified Dashboard. These differences remain relevant to literal grading. |
+| Submission | Functional checks passed under the accepted equivalents. Private browsing mode was requested but not separately confirmed. Submission and future availability are pending. Optional charts, categorization and attachments are outside mandatory scoring. Suggested sequencing is advisory. |
+
+AC-01–06 are supported within the evidence limits above. Full independent production verification and literal conformity are not claimed. See [cleanup evidence](HOSTED_VERIFICATION.md#phase-11-owner-walkthrough).
+
 ## Phase 10 review
 
 | Criterion | Evidence and limits |

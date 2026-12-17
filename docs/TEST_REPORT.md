@@ -1,5 +1,15 @@
 # Verification report
 
+## Phase 11 evidence audit
+
+17 December 2026, 19:28 Europe/Skopje audit checkpoint. Target main 965f650. The owner reported 11/11 production checks passed. Independent evidence covers publication and offline comparisons. No new browser passes claimed by the agent.
+
+- TC-01 / steps 1–2. `git status -sb`, `git rev-parse HEAD`, `git diff --exit-code d9922c4 HEAD` confirmed the reviewed tree matches the release. `git diff --name-only 6cb4811 HEAD -- src` listed only src/components/AuthForm.tsx. Reuse the Phase 10 results below once, 223 Vitest + 31 Node = 254 passes, zero failed or skipped, plus successful typecheck, lint and build with existing Vite warning. No suite, build or CI rerun.
+- TC-02–03 / steps 2–4 and 6. See [owner results](ACCEPTANCE_CHECKLIST.md#phase-11-final-evaluation). Earlier local 360/1280 checks complement the owner's mobile and desktop report. Exact live widths, keyboard review, private-window mode, invalid login, individual validation errors and cancellation sequence were not separately attested.
+- TC-04 / step 5. Independent offline calculation used PowerShell Get-Content on docs/SAMPLE_DATA.md, selecting the twelve P/Q/L sample rows, splitting table fields, assigning zero savings outside In use, then Group-Object and Measure-Object Hours -Sum. Idea 2, Testing 2, In use 6, Rejected 2. Production 4, Quality 3.75, Logistics 3.25 hours. Finance and HR have no sample rows. Tool counts across all statuses and active hours respectively were ChatGPT 4/3.5, Copilot 3/3.75, Claude 2/3, Gemini 2/0.75, Other 1/0. Both totals reconcile to 12 cases and 11 hours. Owner totals give +1.25 then −1.25. No independent live snapshot of intermediate breakdowns. Reuse Phase 09 edge cases.
+- TC-05 / steps 1 and 4. `git diff --name-only e6aa0cd HEAD -- supabase src/auth` returned no changes. [Phase 03 SEC-01–08](PHASE_03_TRACEABILITY.md) covers RLS, anonymous denial, authenticated department reads, employee defaults, blocked role and ownership changes, restricted reviews and manager personal CRUD. [Phase 07 real sessions](HOSTED_VERIFICATION.md#phase-07-live-api-verification) returned zero foreign rows for employee reads, edits and deletes and manager foreign delete. Protected insert, own status, comment, ownership and manager foreign content attempts returned 403. Independent rereads after eleven probes found no changes. Manager review persisted. Reuse Phase 04 signed-out redirect evidence. No fresh API probes or live schema drift check.
+- TC-06 / step 6. Owner confirmed cleanup and capacity. Interruption rule remains to stop on uncertain identity or write outcome and reconcile before acting. No live failure injection. Closing audit was offline with $0 additional spend.
+
 ## Phase 10 review
 
 ### AC-06 individual evidence

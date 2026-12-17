@@ -1,5 +1,13 @@
 # Hosted verification
 
+## Phase 11 owner walkthrough
+
+17 December 2026, production site linked to PR #8. The owner supplied the [eleven results](ACCEPTANCE_CHECKLIST.md#phase-11-final-evaluation), successful public demo login, employee isolation, manager personal CRUD and working mobile and desktop layouts. The owner confirmed Free capacity for both services. No fresh quota figures or provider screenshots were supplied. The second browser session reported the browser access host unavailable. The agent stopped before live tests and created no fixtures.
+
+The owner measured **11 → 12.25 → 11 hours/week** across baseline, review and cleanup. The owner confirmed deletion of temporary cases and the temporary employee account, preservation of four permanent demo accounts and twelve samples. No pending cleanup reported. Exact IDs, session revocation, absence of orphan profiles and field-by-field unchanged state were not independently rechecked. No deletion or reseeding should be repeated.
+
+Prior evidence remains scoped to its original target and date. The Phase 10 statement about no cleanup refers to the permanent samples. The Phase 11 owner report covers only temporary fixtures.
+
 ## Phase 10 permanent samples
 
 17 December 2026, 17:47–17:53 Europe/Skopje. The owner authorized provisioning on ljeazwtczjdmlegroeha and confirmed Free capacity (database 0.027/0.5 GB, active users 15/50,000, egress 0.005/5 GB, storage 0/1 GB), no exceeded quota and no billed overages. No billing changes. Additional cost $0. Despite an incident notice, required calls succeeded.
