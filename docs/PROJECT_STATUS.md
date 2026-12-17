@@ -1,8 +1,18 @@
 # Project Status
 
-## Current status on 2026-12-16
+## Current status on 2026-12-17
 
-Phase 07 Manager Review on `feature/manager-review`, base `2f7086ba173c09c8884557c35a140758fb50fdcd`. The owner confirmed approval of the [specification](../_specs/manager-review.md), [plan](../_plans/manager-review.md) and independent code review. [Prior offline results](TEST_REPORT.md#phase-07-local-review) passed 232/232, types, lint and build. [Authorized live checks](HOSTED_VERIFICATION.md#phase-07-live-api-verification) passed including AC-05, competing writes, security checks and Chrome at both widths. All fixtures removed and baseline verified at 23:32:38 Europe/Skopje. Additional cost $0. [Coverage limits](TEST_REPORT.md#phase-07-hosted-results) recorded. Await owner acceptance and separate version control authorization. No commit, push, PR or deployment. No further hosted work authorized.
+Phase 09 Management Dashboard is locally implemented on `feature/management-dashboard`, based on `e6aa0cdee080dc0fa6979332585100aec95de781`. The owner approved the [specification](../_specs/management-dashboard.md) and [plan](../_plans/management-dashboard.md). Independent review of `build/Phase09-review.zip` passed with zero material defects. [Offline verification](TEST_REPORT.md#phase-09-dashboard) passed 252/252 checks including the 232 baseline, both Chrome widths, type checking, lint and production build. The existing Vite configuration warning remains.
+
+[Focused real API verification](HOSTED_VERIFICATION.md#phase-09-focused-dashboard-verification) passed 7/7. All fixtures were removed and the baseline was restored at 05:56:38 Europe/Skopje on 17 December. Authorization is spent. Only evidence documentation changed after review. No new dependencies, schema changes, commit, push, PR or deployment. Additional cost $0. Await final owner acceptance of the [results](ACCEPTANCE_CHECKLIST.md#phase-09-management-dashboard). Deadline is 17 December 2026 at 19:00 Europe/Skopje.
+
+## Phase 08 satisfied by owner decision
+
+The owner accepts the three existing, tracked and previously used Codex skills (create-spec, create-plan and implement-plan) as satisfying the homework custom skill requirement. This decision supersedes the additional application-specific skill requirement in AGENTS.md section 7 for this project. No extra skill was created.
+
+## Phase 07 closure
+
+The owner confirmed formal closure, PR #6 merged and production smoke checks passed. Local main and its recorded origin/main both pointed to e6aa0cd with a clean working tree before Phase 09. The owner confirmed approval of the [specification](../_specs/manager-review.md), [plan](../_plans/manager-review.md) and independent code review. [Prior offline results](TEST_REPORT.md#phase-07-local-review) passed 232/232, types, lint and build. [Authorized live checks](HOSTED_VERIFICATION.md#phase-07-live-api-verification) passed including AC-05, competing writes, security checks and Chrome at both widths. All fixtures removed and baseline verified at 23:32:38 Europe/Skopje. Additional cost $0. [Coverage limits](TEST_REPORT.md#phase-07-hosted-results) recorded.
 
 ## Phase 06 closure
 
@@ -18,7 +28,7 @@ Phase 05 remains open on `feature/initial-netlify-deployment`. The owner approve
 
 ## Owner-approved roadmap
 
-Phases 00–06 are formally complete. Phase 07 is in progress. Phases 08–11 have not started.
+Phases 00 through 07 are closed. Phase 08 is satisfied by owner decision. Phase 09 awaits final acceptance. Phases 10 and 11 have not started.
 
 - Phase 00 — Documentation & Methodology
 - Phase 01 — Project Bootstrap
@@ -28,7 +38,7 @@ Phases 00–06 are formally complete. Phase 07 is in progress. Phases 08–11 ha
 - Phase 05 — Initial Netlify Deployment
 - Phase 06 — Employee Use Cases
 - Phase 07 — Manager Review
-- Phase 08 — Dashboard Custom Skill
+- Phase 08 — Custom Skill Requirement (satisfied by existing skills)
 - Phase 09 — Management Dashboard
 - Phase 10 — Sample Data & UI
 - Phase 11 — Final Validation & Submission

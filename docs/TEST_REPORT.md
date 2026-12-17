@@ -1,5 +1,44 @@
 # Verification report
 
+## Phase 09 focused real API results
+
+17 December 2026. Independent review approved with zero material defects. **7/7 live checks passed** in a local Chrome preview against the existing Supabase Free project. See the [time-stamped record](HOSTED_VERIFICATION.md#phase-09-focused-dashboard-verification) for revision checks, exact results and verified cleanup. The one-time ignored harness ran as `node build/real09.mjs preflight` and `node build/real09.mjs run`. Authorization has ended.
+
+1. Manager navigation succeeded. Employee navigation omitted the link and direct access was denied.
+2. The empty dashboard displayed the empty message and every expected zero.
+3. TC-02 weekly savings were exactly 3.75.
+4. Status counts were 1 Idea, 1 Testing, 3 In use and 1 Rejected.
+5. Production saved 1.75 hours and Quality 2. All remaining departments showed zero.
+6. Tool counts ranked Gemini 3, ChatGPT 2, Claude 1, Copilot 0 and Other 0. Weekly savings were 0, 3.25, 0.5, 0 and 0 respectively.
+7. After one Testing case moved to In use, refresh showed 10.75 hours, Quality 9, Gemini 7 and counts 1/0/4/1. Tool frequencies were unchanged.
+
+The live run used 1280 px and six cases. It did not repeat mobile, failure injection, large-page or extensive security tests. The separate 252 automated checks and two-width Chrome results below remain historical offline evidence. No production URL was tested.
+
+## Phase 09 dashboard
+
+2026-12-17, local candidate on `feature/management-dashboard` from `e6aa0cd`. Baseline and final checks ran offline. The dashboard uses the existing verified manager collection and performs no mutations. No hosted operations or database changes.
+
+| Command | Result |
+|---|---|
+| `npm.cmd test -- --reporter=json --outputFile=build/base09.json` | 201 prior Vitest tests passed. Baseline build and 31 offline diagnostics passed. |
+| `npm.cmd test -- tests/managerReview/dashboard.test.ts tests/managerReview/dashboardPage.test.tsx` | 20/20 focused tests, 8 calculation and 12 integration/UI checks. |
+| `npm.cmd test -- --reporter=json --outputFile=build/phase09-vitest.json` | 221/221 in 17 files, including every original test. |
+| `node --test tests/database/diagnostics.test.ts tests/database/report.test.ts` | 31/31 offline checks. Combined total 252 distinct tests, zero failed or skipped. Focused tests are counted once. |
+| `npm.cmd run typecheck`, `npm.cmd run lint`, `npm.cmd run build` | Both TypeScript projects, ESLint and production build passed. Existing Vite warning about the future native config loader and extensionless config import remains. |
+| `node build/browser09.mjs` | Isolated Chrome preview passed at 360 × 820 and 1280 × 820. Local ignored harness used a temporary source copy, synthetic configuration, blocked service workers and intercepted every non-loopback browser request. |
+| `git diff --check` | Tracked whitespace checks passed. New files also checked during packaging. |
+
+The planned UI test basename matched the calculation test. TypeScript included only the .ts file. Renaming the UI suite to dashboardPage.test.tsx resolved this. Verified both paths with `node_modules\.bin\tsc.cmd --listFilesOnly`.
+
+- TC-01. Verified account links, direct employee denial, signed-out redirect, demotion during a read, replacement session, page concealment, logout and history. An old successful response did not replace the new collection.
+- TC-02. Six cases produced 3.75 weekly hours, Production 1.75 and Quality 2. Status counts were 1, 1, 3, 1. Gemini led with three cases and zero savings. ChatGPT and Claude contributed 3.25 and 0.5.
+- TC-03. Empty, inactive-only and zero-hour groups, stable ties, 0.1 plus 0.2, carry above safe integer precision and a 16,383-place fraction passed.
+- TC-04. Actual repository with synthetic SDK responses exhausted two short case pages and an empty page under one authorized load. Repeated titles and manager-owned cases contributed separately. Chrome navigated from a filtered review to the complete dashboard and refreshed after simulated status, tool and department changes.
+- TC-05. Delayed loading, a later page failure, invalid hours, unknown status or tool and unresolved department withheld figures. Retry published complete data. No private values or provider errors appeared.
+- TC-06. Chrome verified keyboard focus, personal and review navigation, footer, captions, scoped headers, status and alert feedback, refresh, retry, long decimals and no page overflow. Screen reader audio was not manually assessed.
+
+Security evidence is limited to new offline client checks plus the [unchanged database controls](PHASE_03_TRACEABILITY.md) and [previous real-session verification](HOSTED_VERIFICATION.md#phase-07-live-api-verification). The existing read spans multiple requests and cannot guarantee a transactionally frozen view during concurrent edits. No live dashboard or deployment claims.
+
 ## Phase 07 hosted results
 
 Independent code review approved. The owner authorized a bounded real API run on 2026-12-16. See [UTC evidence and cleanup](HOSTED_VERIFICATION.md#phase-07-live-api-verification) for the reviewed revision, role aliases, request outcomes and administrative recovery. The one-time local commands were `node build/real07.mjs` (registration, then stopped at CLI confirmation) and `node build/real07b.mjs` (approved credential renewal, verified login, tests and cleanup). These ignored harnesses are not general test commands. Do not rerun under the spent authorization.

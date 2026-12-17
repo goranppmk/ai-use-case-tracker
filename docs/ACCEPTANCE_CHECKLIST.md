@@ -1,5 +1,20 @@
 # Mandatory Acceptance Checklist
 
+## Phase 09 Management Dashboard
+
+All six criteria passed [local verification](TEST_REPORT.md#phase-09-dashboard). Independent review was approved with zero material defects. All seven [focused real API checks](HOSTED_VERIFICATION.md#phase-09-focused-dashboard-verification) passed. Final owner acceptance remains open.
+
+| Criterion | Evidence |
+|---|---|
+| AC-01 | TC-01 verified access gating, signed-out redirect, denial, stale results, account changes, logout and history with offline sessions. Existing manager authorization and data access are unchanged. |
+| AC-02 | TC-02 through TC-04 verified exact totals, all four statuses and complete short-page reads independent of review filters. |
+| AC-03 | TC-02 through TC-04 checked department and tool totals, zero groups, long fractions, carry and case department assignment. |
+| AC-04 | TC-02 and TC-03 checked all five tool counts, inactive cases, ranking, ties and zero usage. |
+| AC-05 | TC-03 through TC-05 distinguished empty and zero savings, loading and failures. Retry and reload reflected updated data with no case writes. |
+| AC-06 | TC-06 passed Chrome at 360 and 1280 CSS pixels with keyboard focus, table headers, long values, navigation and aggregate-only content. |
+
+Live evidence supplements AC-01 through AC-05 with verified role access, empty results, exact TC-02 totals, status counts, departments, ranked tool counts and savings, and a refreshed conditional change. AC-06 retains the two-width offline Chrome evidence. The [Phase 03 database evidence](PHASE_03_TRACEABILITY.md) and [Phase 07 live manager checks](HOSTED_VERIFICATION.md#phase-07-live-api-verification) cover existing controls.
+
 ## Phase 07 integrated verification
 
 The owner approved independent code review. See [hosted evidence](HOSTED_VERIFICATION.md#phase-07-live-api-verification), [local evidence](TEST_REPORT.md#phase-07-local-review) and [verification procedure](../tests/managerReview/verification.md). Final implementation acceptance and release remain separate.

@@ -87,3 +87,10 @@ button:disabled { @apply cursor-wait bg-slate-500; }
 .review-filters { @apply my-4 grid grid-cols-1 gap-4 sm:grid-cols-2; }
 .reviews [role=alert] { @apply my-3 rounded-lg bg-amber-50 p-3 text-amber-950; }
 .reviews [role=status] { @apply mb-3; }
+
+.dashboard table { @apply mt-6 w-full table-fixed text-right text-sm sm:text-base; }
+.dashboard caption { @apply mb-3 text-left text-xl font-bold; }
+.dashboard th, .dashboard td { @apply border-b border-slate-200 px-1 py-3 align-top sm:px-3; }
+.dashboard th:first-child { @apply text-left; }
+.dashboard thead { @apply bg-slate-100 text-secondary; }
+.dashboard tbody th { @apply font-medium; }
