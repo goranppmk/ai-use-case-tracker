@@ -1,5 +1,18 @@
 # Mandatory Acceptance Checklist
 
+## Phase 10 review
+
+| Criterion | Evidence and limits |
+|---|---|
+| AC-01 | Twelve hosted cases, correct authors, each employee's four rows, reviews and both filters verified. |
+| AC-02 | Offline recovery and conflict exercises plus fresh hosted reconciliation with zero pending writes. No live fault injection. |
+| AC-03 | Four signups, fresh logins and manager access verified. Shared login instructions checked locally. Final signed-out redirects, logout and grader signup remain in Phase 11. |
+| AC-04 | Dashboard matched all planned counts and hours on two reads. |
+| AC-05 | Seven local routes fit at both widths with correct footer destination. Login keyboard order checked. Final production refresh and accessibility walkthrough remain pending. |
+| AC-06 | [Individual evidence](TEST_REPORT.md#ac-06-individual-evidence) confirms 252 retained plus two new checks, 254 passed and none skipped. Unchanged protections use prior real API evidence. |
+
+After authorized release, record one private HTTPS run for both phases. Check shared login, logout, redirects, separate fictional signup, employee create/edit, manager personal actions, filters and review, employee visibility, dashboard changes and confirmed deletion only of authorized temporary cases. Verify keyboard focus, labels, contrast, footer, refreshed routes, grading availability and the single live URL. Preserve every permanent identity and sample.
+
 ## Phase 09 Management Dashboard
 
 All six criteria passed [local verification](TEST_REPORT.md#phase-09-dashboard). Independent review was approved with zero material defects. All seven [focused real API checks](HOSTED_VERIFICATION.md#phase-09-focused-dashboard-verification) passed. Final owner acceptance remains open.

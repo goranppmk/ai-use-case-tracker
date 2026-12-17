@@ -2,6 +2,14 @@
 
 ## Current status on 2026-12-17
 
+Phase 10 Sample Data & UI is on `feature/sample-data-ui` from synchronized main `6cb4811`. The owner approved the [specification](../_specs/sample-data-ui.md) and [plan](../_plans/sample-data-ui.md). Steps 1–5 are ready for independent review locally. The owner authorized permanent provisioning and the login change. [Hosted verification](HOSTED_VERIFICATION.md#phase-10-permanent-samples) confirmed four retained accounts and twelve cases with 11 weekly hours. Never recreate or clean up these records. The private local ledger and Windows-protected credentials are excluded from review. [Validation](TEST_REPORT.md#phase-10-review) passed 254 checks, types, lint and build with the existing Vite warning. Additional cost $0. No commit, push, PR or deployment. Next review build/Phase10-review.zip before any release action. Share the final production check with Phase 11. Deadline is 17 December 2026 at 19:00 Europe/Skopje.
+
+## Phase 09 closure
+
+The owner accepted and closed Phase 09. PR #7 merged at `6cb4811`, Netlify production was confirmed Live and all six signed-out smoke checks passed. Local main was clean and synchronized (0 ahead, 0 behind). Local evidence is in `build/phase09-closure.json`.
+
+### Phase 09 pre-merge record
+
 Phase 09 Management Dashboard is locally implemented on `feature/management-dashboard`, based on `e6aa0cdee080dc0fa6979332585100aec95de781`. The owner approved the [specification](../_specs/management-dashboard.md) and [plan](../_plans/management-dashboard.md). Independent review of `build/Phase09-review.zip` passed with zero material defects. [Offline verification](TEST_REPORT.md#phase-09-dashboard) passed 252/252 checks including the 232 baseline, both Chrome widths, type checking, lint and production build. The existing Vite configuration warning remains.
 
 [Focused real API verification](HOSTED_VERIFICATION.md#phase-09-focused-dashboard-verification) passed 7/7. All fixtures were removed and the baseline was restored at 05:56:38 Europe/Skopje on 17 December. Authorization is spent. Only evidence documentation changed after review. No new dependencies, schema changes, commit, push, PR or deployment. Additional cost $0. Await final owner acceptance of the [results](ACCEPTANCE_CHECKLIST.md#phase-09-management-dashboard). Deadline is 17 December 2026 at 19:00 Europe/Skopje.
@@ -28,7 +36,7 @@ Phase 05 remains open on `feature/initial-netlify-deployment`. The owner approve
 
 ## Owner-approved roadmap
 
-Phases 00 through 07 are closed. Phase 08 is satisfied by owner decision. Phase 09 awaits final acceptance. Phases 10 and 11 have not started.
+Phases 00 through 09 are closed, including Phase 08 by owner decision. Phase 10 awaits independent implementation review. Phase 11 has not started.
 
 - Phase 00 — Documentation & Methodology
 - Phase 01 — Project Bootstrap
