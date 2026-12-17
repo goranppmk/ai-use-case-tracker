@@ -4,6 +4,7 @@ import { verified } from '../auth/state'
 import MyUseCases from '../pages/MyUseCases'
 import Account from '../pages/Account'
 import Manager from '../pages/Manager'
+import Dashboard from '../pages/Dashboard'
 import Login from '../pages/Login'
 import Register from '../pages/Register'
 
@@ -21,10 +22,11 @@ export default function AuthenticatedLayout({ path }: { path: string }) {
   }
   if (verified(phase)) {
     if (form) return <Redirect path="/account" />
-    return <section key={access?.generation} className={path === '/my-use-cases' ? 'panel workspace' : 'panel'} data-private="">
+    const wide = path === '/my-use-cases' || path === '/dashboard'
+    return <section key={access?.generation} className={wide ? 'panel workspace' : 'panel'} data-private="">
       <div className="role">{phase === 'manager' ? 'Manager' : 'Employee'}</div>
       {path === '/my-use-cases' && access ? <MyUseCases access={access} />
-        : path === '/manager' ? <Manager /> : <Account />}
+        : path === '/manager' ? <Manager /> : path === '/dashboard' ? <Dashboard /> : <Account />}
       <div className="actions">
         <a href="/">Home</a>
         <button className="secondary" onClick={logout}>Log out</button>

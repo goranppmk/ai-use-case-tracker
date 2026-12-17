@@ -6,11 +6,17 @@ AI Use-Case Tracker is an educational web application for the AI Implementers Ac
 
 Phase 02 provides a public introduction at `/` and a recovery page for unknown paths. Phase 03 adds a versioned database migration verified in two clean CI environments and on the dedicated Supabase Free project. Phase 04 adds authentication and minimal protected screens. Real Supabase authentication was verified from local preview. See the [Phase 04 review](docs/PHASE_04_CLOSURE.md) and [traceability matrix](docs/PHASE_04_TRACEABILITY.md). The published release passed signed-out route checks. Independent review and owner acceptance are complete. Phase 05 closed after publication. Phase 06 passed independent review after P1/P2 corrections. The owner accepted the implementation and [recorded manual Supabase checks](docs/HOSTED_VERIFICATION.md#phase-06-owner-verification). Phase 06 closed on 2026-12-16 after PR #5 and production smoke checks. See [project status](docs/PROJECT_STATUS.md).
 
-## Phase 07 local review
+## Phase 09 Management Dashboard
+
+Verified managers can select **Management Dashboard** in My account or open `/dashboard`. Refresh to read the latest complete collection. The dashboard is read-only and independent of Manager Review filters.
+
+Weekly savings include only **In use** cases. Each case contributes its exact decimal hours to its own department and AI tool. Status and tool counts include every case once, including zero-hour cases and all four statuses. Tools are ranked by case count, with ties in the shared tool order. An unsuccessful load withholds figures until a successful retry. See the [local review results](docs/TEST_REPORT.md#phase-09-dashboard).
+
+## Phase 07 Manager Review
 
 Verified managers can open Manager access from My account or visit /manager. Manager Review lists all cases with author names. Department and status filters intersect. Use Review to change status, comment or both. Clear the comment to remove it. Reopen after a conflict to inspect the current values. My use cases remains personal for both roles.
 
-An interrupted save may still execute. Refresh checks current records without resending. A matching value alone cannot confirm completion. If the server outcome remains unknown, further review changes stay blocked in this session. Do not repeat the write. See [local results](docs/TEST_REPORT.md#phase-07-local-review) and [pending real checks](tests/managerReview/verification.md).
+An interrupted save may still execute. Refresh checks current records without resending. A matching value alone cannot confirm completion. If the server outcome remains unknown, further review changes stay blocked in this session. Do not repeat the write. See [local results](docs/TEST_REPORT.md#phase-07-local-review) and [hosted checks](docs/HOSTED_VERIFICATION.md#phase-07-live-api-verification).
 
 ## Official Requirements
 

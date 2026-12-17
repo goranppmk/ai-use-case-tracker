@@ -1,5 +1,36 @@
 # Hosted verification
 
+## Phase 09 focused dashboard verification
+
+The owner approved independent review with zero material defects and authorized two fictional accounts, six cases, role and status changes, authenticated reads and fixture cleanup on 17 December 2026 until 08:00 Europe/Skopje. The owner confirmed available Free capacity, enforced zero additional cost and isolation. Target was Supabase Free project `ljeazwtczjdmlegroeha`. No billing, dependency or schema changes.
+
+Before setup, verified branch `feature/management-dashboard`, base `e6aa0cdee080dc0fa6979332585100aec95de781`, archive SHA-256 `6E486401AD8946C3660AD845E581E4DD5EB224A9503C121BCC6634FAC67594A2`, all 14 reviewed project files, migration blob `af1558c11a45cfaf112c48e59846c83ffe8f21b4` and hosted migration entry 20261213000100. The development server was offline. A local production build of the reviewed source ran on loopback port 4519 with the existing pinned public key and HTTPS target. No application configuration checks were changed.
+
+All times below are Europe/Skopje (UTC+1) on 17 December. A and M identify separate Chrome contexts and their corresponding public SDK sessions. The CLI was used for configuration verification, inventory, role administration and account cleanup. All case operations used real authenticated sessions.
+
+| Time | Operation and result |
+|---|---|
+| 05:55:33 and 05:56:17 | Preflight and immediate pre-registration counts matched. Zero users, profiles, cases and sessions. All five department IDs and names matched the seed list. |
+| 05:56:19–23 | Two UI signups returned 200. Verified both identities and employee profiles. Promoted only M, one profile affected, then verified the manager role. |
+| 05:56:25 | M opened Management Dashboard from My account. Empty message visible. Total, all four status counts, all departments and all five tool rows were zero. |
+| 05:56:25–27 | A inserted six TC-02 cases (201, all Idea). M changed five statuses with conditional requests (200, one row each). Independent reads as A and M agreed on all six records. Reloaded dashboard matched every expected group. |
+| 05:56:27 | A had no dashboard link. Direct navigation displayed Access denied with no dashboard figures or dashboard data requests. |
+| 05:56:28–29 | M changed the seven-hour Quality Gemini case from Testing to In use (200, one row). Both sessions confirmed all six cases. Browser refresh showed the updated figures below. |
+| 05:56:31–38 | Reconciled IDs and ownership. A deleted exactly six owned cases (200, one each). M returned to employee. Both sign-outs returned 204. Confirmed zero cases and sessions before removing the two matched Auth users. Final counts and exact department rows matched the baseline. |
+
+| Dashboard measure | TC-02 | After status change |
+|---|---|---|
+| Weekly hours saved | 3.75 | 10.75 |
+| Idea / Testing / In use / Rejected | 1 / 1 / 3 / 1 | 1 / 0 / 4 / 1 |
+| Production / Quality weekly hours | 1.75 / 2 | 1.75 / 9 |
+| Logistics / Finance / HR weekly hours | 0 / 0 / 0 | 0 / 0 / 0 |
+| Gemini, cases / weekly hours | 3 / 0 | 3 / 7 |
+| ChatGPT, cases / weekly hours | 2 / 3.25 | 2 / 3.25 |
+| Claude, cases / weekly hours | 1 / 0.5 | 1 / 0.5 |
+| Copilot and Other, each | 0 / 0 | 0 / 0 |
+
+Tool rows appeared in the listed order before and after the update. Frequency counted all cases. Only In use contributed hours. All seven checks passed. This authorization is spent. No production deployment was tested. The [Phase 07 evidence](#phase-07-live-api-verification) remains applicable for unchanged authorization, pagination and isolation controls.
+
 ## Phase 07 live API verification
 
 On 2026-12-16 the owner approved independent code review and authorized the [live procedure](../tests/managerReview/verification.md) through 2026-12-17 01:30 Europe/Skopje. Target P07 was Supabase Free project `ljeazwtczjdmlegroeha` through localhost port 5173, branch `feature/manager-review`, base `2f7086ba173c09c8884557c35a140758fb50fdcd`. The uncommitted candidate matched the reviewed archive manifest before documentation changes. Archive SHA-256 `8040AACE84B2C3D3A480A0A0D8B39F39A5A84B33412DAFE7FE158AA322560F4B`. Verified migration Git blob `af1558c11a45cfaf112c48e59846c83ffe8f21b4`, one hosted history entry for 20261213000100 and approved publishable key fingerprint. Owner confirmed Free capacity. No billing change or added cost.
