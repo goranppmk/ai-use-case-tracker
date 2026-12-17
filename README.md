@@ -1,5 +1,7 @@
 # AI Use-Case Tracker
 
+The [Phase 10 sample inventory and operator guide](docs/SAMPLE_DATA.md) documents the provisioned shared demo. The Phase 10 login page shows the demo manager details. Sign out and choose Sign up for a separate employee account. Use only fictional data. Anyone with the public manager login can read all cases and change reviews.
+
 AI Use-Case Tracker is an educational web application for the AI Implementers Academy. It allows employees to record AI use cases and managers to review use cases and analyze weekly time savings.
 
 ## Current Project State

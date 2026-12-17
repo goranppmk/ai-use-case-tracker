@@ -1,5 +1,17 @@
 # Hosted verification
 
+## Phase 10 permanent samples
+
+17 December 2026, 17:47–17:53 Europe/Skopje. The owner authorized provisioning on ljeazwtczjdmlegroeha and confirmed Free capacity (database 0.027/0.5 GB, active users 15/50,000, egress 0.005/5 GB, storage 0/1 GB), no exceeded quota and no billed overages. No billing changes. Additional cost $0. Despite an incident notice, required calls succeeded.
+
+A loopback production build used the pinned public configuration. Preflight confirmed Auth signup and automatic confirmation, five matching departments and zero users, profiles, cases and sessions. Four isolated browser signups returned 200. Authenticated profiles and administrative records agreed on identity and initial employee role. A guarded administrative update via the Supabase CLI promoted only the verified Alex Vale ID. Fresh login verified manager access. Employee credentials are protected locally by Windows DPAPI. Keep the private ledger and encrypted store out of version control and archives.
+
+My use cases returned twelve 201 responses. Each read-back matched the approved fields, owner, Idea status and empty comment. Manager Review returned ten 200 responses, leaving P04 and L03 untouched. Verified authors, employee views and feedback, department and status filters and the [inventory](SAMPLE_DATA.md). A subsequent login and read-only inventory comparison confirmed four users, four profiles and twelve cases with zero pending actions. No cleanup or additional provisioning is required.
+
+The rendered dashboard showed 11 hours, distributed as Production 4, Quality 3.75, Logistics 3.25, Finance 0 and HR 0. Idea 2, Testing 2, In use 6, Rejected 2. Tool counts and active hours were ChatGPT 4/3.5, Copilot 3/3.75, Claude 2/3, Gemini 2/0.75 and Other 1/0. These are initial values. Public reviewers can change them.
+
+This verifies the hosted backend through the local application. Phase 11 will cover the deployed frontend after separate release approval.
+
 ## Phase 09 focused dashboard verification
 
 The owner approved independent review with zero material defects and authorized two fictional accounts, six cases, role and status changes, authenticated reads and fixture cleanup on 17 December 2026 until 08:00 Europe/Skopje. The owner confirmed available Free capacity, enforced zero additional cost and isolation. Target was Supabase Free project `ljeazwtczjdmlegroeha`. No billing, dependency or schema changes.

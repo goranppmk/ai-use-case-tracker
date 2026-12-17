@@ -1,5 +1,32 @@
 # Verification report
 
+## Phase 10 review
+
+### AC-06 individual evidence
+
+The targeted review archive contains vitest.json with all 223 assertion results from build/final10.json, using repository-relative filenames. Vitest was not rerun. The original Phase 10 Node summary lacked individual results, so only the offline diagnostics were repeated with `node --test --test-reporter=tap --test-reporter-destination=build/ac06-node.tap tests/database/diagnostics.test.ts tests/database/report.test.ts`. The archive includes the complete output as node.tap.
+
+Compare baseline.json against each Vitest file and full test name and each Node TAP test name. The 221 Phase 09 Vitest identities also matched the pre-change Phase 10 baseline. All 31 Phase 09 Node names matched the new TAP run. preservation.json lists the only two additions in tests/auth/demo.test.tsx. All 252 prior checks remain present. All 254 current checks passed with zero failures, skips or pending tests.
+
+17 December 2026. npm.cmd test -- --reporter=json --outputFile=build/final10.json passed 223/223 including all 221 baseline names. Two new checks cover manual login guidance and its absence on signup. node --test tests/database/diagnostics.test.ts tests/database/report.test.ts passed 31/31. Total 254 passed, zero failures or skips. npm.cmd run typecheck, npm.cmd run lint and npm.cmd run build passed with the existing Vite configuration warning.
+
+The private local operator used node build/live10.mjs in pre, setup, create, review and final modes. Do not replay setup or writes. [Hosted results](HOSTED_VERIFICATION.md#phase-10-permanent-samples) cover the permanent inventory. Chrome at 360 and 1280 CSS pixels verified document width and footer URL on home, register, login, account, personal cases, manager review and dashboard. Confirmed login-only guidance, displayed values matching the working demo pair, and email-to-password tab order. No production deployment or full accessibility audit. The only application diff is informational markup in AuthForm. Prior authorization evidence below still applies.
+
+## Phase 10 Step 1 offline baseline
+
+17 December 2026, feature/sample-data-ui at 6cb4811. No hosted calls or new authorization evidence. No source, migration or test changes.
+
+| Command | Observed result |
+|---|---|
+| npm.cmd test -- --reporter=json --outputFile=build/base10.json | 221 passed, zero failed or pending |
+| node --test tests/database/diagnostics.test.ts tests/database/report.test.ts | 31 passed, zero failed or skipped |
+| npm.cmd run typecheck, npm.cmd run lint, npm.cmd run build | Passed. Existing Vite native configuration warning about the extensionless config import remains |
+| node build/check10.mjs | Local one-time document preparation and rehearsal. Twelve unique codes, four per department. Six active cases. Department sums 4 + 3.75 + 3.25 and tool sums 3.5 + 3.75 + 3 + 0.75 + 0 both equal 11 hours. All nine synthetic decisions passed separately from the 252 checks |
+
+The offline rehearsal proposed 12 creates on empty input, 11 creates and one pending review after the first insert, and no actions for complete or subsequently reviewed data. Duplicate code, missing confirmed ID, wrong owner, unverified match and already changed pending review each stopped reconciliation. This checks the procedure only. Live repeatability remains pending.
+
+TC-04 evidence reuse follows [hosted verification](HOSTED_VERIFICATION.md) and [Phase 03 traceability](PHASE_03_TRACEABILITY.md). Git comparisons found migrations unchanged since db6911c. Phase 06 employee model and repository changed in Phase 07 for shared decoding and reads, retaining the owner check. Employee paths and auth match e6aa0cd and the only managerReview addition since then is dashboard.ts. No src, tests or supabase differences against Phase 09 at 6cb4811. Reuse Phase 03 database protections, Phase 06 ownership, Phase 07 manager restrictions and Phase 09 dashboard evidence for unchanged controls. Recheck the final diff before relying on this mapping.
+
 ## Phase 09 focused real API results
 
 17 December 2026. Independent review approved with zero material defects. **7/7 live checks passed** in a local Chrome preview against the existing Supabase Free project. See the [time-stamped record](HOSTED_VERIFICATION.md#phase-09-focused-dashboard-verification) for revision checks, exact results and verified cleanup. The one-time ignored harness ran as `node build/real09.mjs preflight` and `node build/real09.mjs run`. Authorization has ended.

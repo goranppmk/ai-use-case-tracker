@@ -55,6 +55,17 @@ export default function AuthForm({ signup }: { signup: boolean }) {
   return <section className="panel">
     <div className="eyebrow">AI Use-Case Tracker</div>
     <h1>{title}</h1>
+    {!signup && <aside aria-labelledby="demo-heading" className="mt-5 rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm">
+      <h2 id="demo-heading" className="text-base font-semibold">Demo manager</h2>
+      <p className="mt-2">Shared demo. Anyone using this manager login can read all cases and change reviews. Enter fictional data only.</p>
+      <dl className="my-3">
+        <dt className="font-semibold">Demo email</dt>
+        <dd><code>demo.manager@ljeazwtczjdmlegroeha.supabase.co</code></dd>
+        <dt className="mt-2 font-semibold">Demo password</dt>
+        <dd><code>qF5YxCdq1OC3qWdCA9!</code></dd>
+      </dl>
+      <p>Enter these details below to log in as a manager. To try the employee role, log out and choose Sign up to create a separate account.</p>
+    </aside>}
     <form noValidate onSubmit={send}>
       <fieldset disabled={busy}>
         {signup && control('name', 'Full name', 'name')}
