@@ -2,6 +2,15 @@
 
 ## Current status on 2026-12-17
 
+Phase 11 Final Validation & Submission on `feature/final-validation-submission`. The owner approved the [specification](../_specs/final-validation-submission.md) and [plan](../_plans/final-validation-submission.md). Phase 10 review was approved and PR #8 merged to main at 965f650. [Production publication](DEPLOYMENT.md#phase-11-release-audit) independently observed. The owner completed the production checklist after browser automation became unavailable.
+
+**Ready for owner review and functional submission under the accepted Codex equivalents.** [11/11 owner passes](ACCEPTANCE_CHECKLIST.md#phase-11-final-evaluation), [254 earlier passes](TEST_REPORT.md#phase-11-evidence-audit), [cleanup and preservation confirmed by owner](HOSTED_VERIFICATION.md#phase-11-owner-walkthrough). No known functional failure. Independent live coverage is partial. Literal assignment differences remain documented in the checklist. No new hosted actions or costs in the closing audit.
+
+Deadline 17 December 2026 at 20:30 Europe/Skopje supersedes earlier entries. Await owner approval. Submit only https://ai-use-case-tracker-gp.netlify.app and keep the project active through grading. Submission is unconfirmed. No Phase 11 commit, push, PR or deployment. Do not repeat cleanup or provisioning.
+
+## Historical Phase 10 pre-release status
+
+
 Phase 10 Sample Data & UI is on `feature/sample-data-ui` from synchronized main `6cb4811`. The owner approved the [specification](../_specs/sample-data-ui.md) and [plan](../_plans/sample-data-ui.md). Steps 1–5 are ready for independent review locally. The owner authorized permanent provisioning and the login change. [Hosted verification](HOSTED_VERIFICATION.md#phase-10-permanent-samples) confirmed four retained accounts and twelve cases with 11 weekly hours. Never recreate or clean up these records. The private local ledger and Windows-protected credentials are excluded from review. [Validation](TEST_REPORT.md#phase-10-review) passed 254 checks, types, lint and build with the existing Vite warning. Additional cost $0. No commit, push, PR or deployment. Next review build/Phase10-review.zip before any release action. Share the final production check with Phase 11. Deadline is 17 December 2026 at 19:00 Europe/Skopje.
 
 ## Phase 09 closure

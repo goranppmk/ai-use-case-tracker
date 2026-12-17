@@ -1,5 +1,11 @@
 # Initial Netlify Deployment
 
+## Phase 11 release audit
+
+17 December 2026. Independent observation of the Netlify production dialog showed Live, main, PR #8, commit `965f65035f8fa74899a14576d37299a7aa7d9acc`, deploy `6b2419093b610ee6ad71ef94`. The live site link pointed to https://ai-use-case-tracker-gp.netlify.app. This establishes publication at observation time. The owner later confirmed HTTPS login and successful refresh of all routes. No second provider inspection after cleanup.
+
+The tracked public/_redirects rule is `/* /index.html 200`. Reuse Phase 05 settings evidence below for automatic main publishing, VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY production scope, matching Site URL and owner-confirmed email confirmation off. Phase 10 observed automatic confirmation. Settings were not re-inspected in Phase 11. Current Free capacity was owner-confirmed for Netlify and Supabase. No paid actions, workflows or new publication requested. Availability through grading remains an owner responsibility.
+
 ## Phase 06 release
 
 Owner-confirmed closure on 2026-12-16. PR #5 merged at 2f7086ba173c09c8884557c35a140758fb50fdcd. The Netlify production publication displayed 21:36 with unverified timezone. Owner smoke checks passed 5/5. Local main was clean and synchronized (0 ahead, 0 behind).
